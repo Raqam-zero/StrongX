@@ -244,7 +244,7 @@ export function HeroSection() {
               label="See more"
               href="#our-services"
               showIcon={true}
-              rollOnHover={true}
+              rollOnHover={false}
               className={styles.heroCtaBtn}
             />
           </motion.div>
@@ -256,23 +256,16 @@ export function HeroSection() {
           <span className={styles.followLabel}>Follow us:</span>
           <div className={styles.socialIcons}>
             {SOCIAL_LINKS.map((item) => (
-              <motion.a
+              <a
                 key={item.name}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.name}
                 className={styles.socialIconLink}
-                whileHover={{ scale: 1.08, color: "var(--color-yellow)" }}
-                transition={{
-                  type: "spring",
-                  stiffness: 800,
-                  damping: 60,
-                  mass: 1,
-                }}
               >
                 {item.svg}
-              </motion.a>
+              </a>
             ))}
           </div>
           <div className={styles.railLineBottom} aria-hidden="true" />

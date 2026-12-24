@@ -87,7 +87,7 @@
   padding: 4px;
   border-radius: var(--radius-pill);
   background-color: rgba(255, 255, 255, 0.1);
-  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  border: none;
   box-shadow:
     0px 0.602px 1.084px -0.833px rgba(0, 0, 0, 0.05),
     0px 2.289px 4.119px -1.667px rgba(0, 0, 0, 0.05),
@@ -109,9 +109,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 16px;
+  height: 40px;
+  padding: 0 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: none;
   background: linear-gradient(
     180deg,
     rgb(255, 255, 255) 0%,
@@ -226,8 +227,16 @@
   width: 32px;
   height: 32px;
   color: var(--color-white);
+  background-color: transparent;
   transform: rotate(-90deg);
   flex-shrink: 0;
+  transition: background-color 0.2s var(--ease-framer), color 0.2s var(--ease-framer);
+}
+
+.socialIconLink:hover,
+.socialIconLink:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-black);
 }
 
 /* Tablet (810px - 1199px) */

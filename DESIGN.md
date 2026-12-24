@@ -236,3 +236,12 @@ Extracted directly from `https://strongx.framer.website` production HTML, inline
   8. `StrongX Texas` — `+259 (0) 256 215` — `V368+53 Las Colinas, Irving` — Map: `32.86059319890799, -96.93484022269477` — `/images/HJRDzDi84uefoHHZYsokhFiak.png` (`1920×1170`)
 - **Map Embed**: `<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(coords)}&z=15&output=embed" loading="lazy" ... />` (light-style default Google Maps embed matching reference).
 
+
+---
+
+## Hero & Header 4-Element Audit Measurements (Live Reference vs Prompt)
+Measured directly from `https://strongx.framer.website/` via Headless Chrome CDP & Framer JS bundles:
+1. **"Try for FREE" button (Header)**: `128×36px`, `border-radius: 8px` (`--radius-md`), `padding: 8px 8px 8px 12px`, `background-color: rgb(239, 217, 21)`, `color: rgb(18, 18, 18)`, `16px` Space Grotesk `700`, `line-height: 28.8px`. Hover lightens background to `rgb(240, 221, 53)` (`stiffness: 500, damping: 60`). Enters immediately with Header.
+2. **"Trusted by 100k+ clients" badge**: Outer `234.8×48px` (`padding: 4px`, `border-radius: 40px`, `rgba(255, 255, 255, 0.1)`, subtle `box-shadow`, animated `conic-gradient` shimmer border, `border: 0px none`); Inner `226.8×40px` (`padding: 0 18px`, `border-radius: 40px`, `linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.8) 100%)`, `border: 0px none`); Text `16px` Space Grotesk `700`, `rgb(18, 18, 18)`. Static (no hover state). Entrance: `y: 104 -> 0`, `opacity: 0.001 -> 1`, spring `stiffness: 100, damping: 30, delay: 0.1s`.
+3. **Hero Social Rail**: 4 icons (`X`, `Instagram`, `LinkedIn`, `YouTube`), `32×32px` each, `gap: 12px`, rotated `90deg` on bottom-left (`left: 16px`), visible on desktop, tablet, and mobile (`390×844`). Hover transitions glyph into white-square / black-glyph (`#ffffff` bg / `#000000` glyph, `0.2s`), no scaling.
+4. **"See more →" button**: `152×48px`, `border-radius: 8px`, `padding: 8px 8px 8px 12px`, `gap: 8px`, `background-color: rgb(239, 217, 21)`, `16px` Space Grotesk `700`, `20×20px` arrow. Hover lightens background to `rgb(240, 221, 53)` and fades arrow to `opacity: 0` while centering label. Entrance: `y: 104 -> 0`, `opacity: 0.001 -> 1`, spring `stiffness: 100, damping: 30, delay: 0.6s`.
