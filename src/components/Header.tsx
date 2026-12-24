@@ -13,11 +13,11 @@ interface HeaderProps {
 }
 
 const SERVICE_ITEMS = [
-  { label: "Gym", href: "/#service-gym" },
-  { label: "Yoga", href: "/#service-yoga" },
-  { label: "Kickfit", href: "/#service-kickfit" },
-  { label: "Group-X", href: "/#service-group-x" },
-  { label: "Swimming", href: "/#service-swimming" },
+  { label: "Gym", href: "/services/gym" },
+  { label: "Yoga", href: "/services/yoga" },
+  { label: "Kickfit", href: "/services/kickfit" },
+  { label: "Group-X", href: "/services/group-x" },
+  { label: "Swimming", href: "/services/swimming" },
 ];
 
 const DROPDOWN_SPRING = {

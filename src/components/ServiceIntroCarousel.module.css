@@ -1,0 +1,159 @@
+.section {
+  width: 100%;
+  background-color: var(--color-black);
+  padding: 72px 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  overflow: hidden;
+}
+
+.headerBlock {
+  max-width: 680px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+.description {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-off-white);
+  margin: 0;
+}
+
+.carouselOuter {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.carouselViewport {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  aspect-ratio: 16 / 9;
+}
+
+.slideCard {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.slideImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.arrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(18, 18, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.arrowBtn:hover {
+  background-color: var(--color-yellow);
+  color: #121212;
+}
+
+.arrowPrev {
+  left: 20px;
+}
+
+.arrowNext {
+  right: 20px;
+}
+
+.dotsRow {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dotActive {
+  background-color: var(--color-white);
+  transform: scale(1.25);
+}
+
+@media (max-width: 1199px) {
+  .carouselViewport {
+    max-width: 86vw;
+  }
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding: 56px 0 36px;
+    gap: 32px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .carouselViewport {
+    max-width: 92vw;
+  }
+
+  .arrowBtn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .arrowPrev {
+    left: 10px;
+  }
+
+  .arrowNext {
+    right: 10px;
+  }
+}
