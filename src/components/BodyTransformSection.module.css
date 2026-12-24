@@ -1,0 +1,575 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 72px 40px;
+}
+
+.heading {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.3;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  text-align: center;
+  max-width: 670px;
+  width: 100%;
+  margin: 0 0 80px;
+}
+
+.sliderOuter {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.viewportClip {
+  width: calc(100% + 96px);
+  margin: -64px -48px -16px;
+  padding: 64px 48px 16px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: 100%;
+  gap: 120px;
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  position: relative;
+}
+
+.watermark {
+  position: absolute;
+  left: -360px;
+  top: -63px;
+  width: 844px;
+  height: auto;
+  aspect-ratio: 3228 / 2848;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slideRow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* Left Stats Column */
+.statsCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 88px;
+  width: 416px;
+  flex: none;
+}
+
+.personHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.yellowBar {
+  width: 5px;
+  height: 72px;
+  background-color: var(--color-yellow);
+  flex: none;
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+}
+
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.metaLabel {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.metaValue {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--color-white);
+  margin: 0;
+}
+
+/* Metrics Table */
+.metricsBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+}
+
+.metricsHeaderWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.metricsHeaderRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 416px;
+}
+
+.pillCol {
+  width: 184px;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.durationPill {
+  width: 104px;
+  height: 40px;
+  border: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-white);
+  padding: 8px;
+  white-space: nowrap;
+}
+
+.colBefore {
+  width: 152px;
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.colAfter {
+  flex: 1 0 0px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #7c7c7c;
+}
+
+.metricRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 416px;
+}
+
+.metricLabelCol {
+  width: 184px;
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.metricValColBefore {
+  width: 152px;
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.metricValColAfter {
+  flex: 1 0 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.metricNum {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--color-white);
+}
+
+.metricUnit {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  padding-bottom: 3px;
+}
+
+/* Right Photos Column */
+.photosCol {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  flex: none;
+}
+
+.photoCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.photoFrame {
+  position: relative;
+  width: 296px;
+  aspect-ratio: 296 / 394;
+  overflow: hidden;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.photoCaption {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+/* Rotating Circular StrongX Certificate Badge */
+.badgeWrap {
+  position: absolute;
+  top: -34px;
+  right: -16px;
+  width: 80px;
+  height: 80px;
+  border-radius: 72px;
+  background: linear-gradient(180deg, rgb(235, 211, 0) 0%, rgb(237, 138, 9) 100%);
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgeLogo {
+  width: 48px;
+  height: 42px;
+}
+
+.badgeRing {
+  position: absolute;
+  inset: -20px;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+
+.badgeRingSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Arrow Buttons & Dots */
+.arrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.arrowBtn:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.arrowPrev {
+  left: -80px;
+}
+
+.arrowNext {
+  right: -80px;
+}
+
+.dotsRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 6px 10px;
+  border-radius: 50px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.dotBtn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: #ffffff;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.dotBtnActive {
+  opacity: 1;
+}
+
+@media (max-width: 1380px) and (min-width: 1200px) {
+  .arrowPrev {
+    left: -16px;
+  }
+
+  .arrowNext {
+    right: -16px;
+  }
+}
+
+/* Tablet breakpoint matching Framer (810px - 1199px) */
+@media (max-width: 1199px) and (min-width: 810px) {
+  .section {
+    padding: 48px 40px 32px;
+  }
+
+  .heading {
+    margin-bottom: 48px;
+  }
+
+  .slideRow {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 56px;
+  }
+
+  .statsCol {
+    gap: 56px;
+  }
+
+  .photosCol {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .photoCaption {
+    font-size: 24px;
+  }
+
+  .badgeWrap {
+    right: -24px;
+    top: -27px;
+  }
+
+  .watermark {
+    left: -386px;
+    top: -112px;
+    width: 923px;
+  }
+
+  .arrowPrev {
+    left: 16px;
+  }
+
+  .arrowNext {
+    right: 16px;
+  }
+}
+
+/* Mobile breakpoint matching Framer (<= 809px) */
+@media (max-width: 809px) {
+  .section {
+    padding: 32px 16px;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+
+  .viewportClip {
+    width: calc(100% + 32px);
+    margin: -48px -16px -16px;
+    padding: 48px 16px 16px;
+  }
+
+  .slideRow {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 40px;
+  }
+
+  .statsCol {
+    width: 100%;
+    gap: 40px;
+  }
+
+  .personHeader {
+    gap: 16px;
+    width: 100%;
+  }
+
+  .yellowBar {
+    height: 64px;
+  }
+
+  .personMeta {
+    gap: 32px;
+  }
+
+  .metricsHeaderRow,
+  .metricRow {
+    width: 100%;
+  }
+
+  .pillCol,
+  .metricLabelCol {
+    flex: 1 0 0px;
+    width: auto;
+  }
+
+  .colBefore,
+  .metricValColBefore {
+    width: 35%;
+    flex: none;
+  }
+
+  .colAfter,
+  .metricValColAfter {
+    width: 20%;
+    flex: none;
+  }
+
+  .metricNum {
+    font-size: 28px;
+  }
+
+  .photosCol {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .photoCard {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .photoFrame {
+    width: 100%;
+    max-width: 358px;
+  }
+
+  .photoCaption {
+    font-size: 24px;
+  }
+
+  .badgeWrap {
+    right: 0;
+    top: -24px;
+  }
+
+  .arrowBtn {
+    display: none;
+  }
+
+  .dotsRow {
+    gap: 6px;
+    margin-top: 24px;
+  }
+
+  .dotBtn {
+    width: 6px;
+    height: 6px;
+  }
+}

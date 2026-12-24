@@ -4,6 +4,10 @@ import { HeroSection } from "@/components/HeroSection";
 import { DoubleTicker } from "@/components/DoubleTicker";
 import { OurServices } from "@/components/OurServices";
 import { FeatureOneSection } from "@/components/FeatureOneSection";
+import { FeatureTwoSection } from "@/components/FeatureTwoSection";
+import { BodyTransformSection } from "@/components/BodyTransformSection";
+import { ExpertTrainersSection } from "@/components/ExpertTrainersSection";
+import { AllBranchesSection } from "@/components/AllBranchesSection";
 
 export default function HomePage() {
   return (
@@ -22,6 +26,18 @@ export default function HomePage() {
 
       {/* 5 & 6: Stats + Image carousel */}
       <FeatureOneSection />
+
+      {/* 7: 5-Star Premium Fitness Center */}
+      <FeatureTwoSection />
+
+      {/* 8: Body Transformation Slider */}
+      <BodyTransformSection />
+
+      {/* 9: Expert Trainers */}
+      <ExpertTrainersSection />
+
+      {/* 10: All Branchs + Live Map */}
+      <AllBranchesSection />
     </main>
   );
 }

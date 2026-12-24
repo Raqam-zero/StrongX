@@ -121,3 +121,118 @@ Extracted directly from `https://strongx.framer.website` production HTML, inline
 - `/images/JrDw3jtgKjcQOYfgKW5tggM5U.jpg` — `1902×3000` (Service #5 SWIMMING)
 - `/images/xi1UY2Vgw6DC8jegvqw9EfQio.png` — `3876×2792` (Carousel Slide #2 `pos: left top`)
 - `/images/jkmyDBHwY4QKHAcbt9zzaXIFQA.png` — `2000×1333` (Carousel Slide #3 `pos: left top`)
+
+---
+
+## Part 2 — Sections 7 to 10 (Extracted Specification)
+
+### Additional Colors & Surfaces
+- `--color-olive-tint`: `#3e3909` (`rgb(62, 57, 9)`) — Feature 2 icon square background
+- `--color-branch-selected-bg`: `#363105` (`rgb(54, 49, 5)`) — Selected branch row background (computed from Framer token `--token-c33221b8...`)
+- `--color-branch-selected-border`: `#efd915` (`rgb(239, 217, 21)`) — `1.5px solid` (Desktop) / `1px top & bottom` (Tablet/Mobile)
+- `--color-branch-panel-bg`: `#121212` (`rgb(18, 18, 18)`) — Scrollable branch list panel background
+- `--color-branch-card-bg`: `#1a1a1a` (`rgb(26, 26, 26)`) — Unselected branch card background
+- `--color-divider`: `#7c7c7c` (`rgb(124, 124, 124)`) — `1px` thin table divider in Body Transform
+- `--color-badge-gradient`: `linear-gradient(180deg, rgb(235, 211, 0) 0%, rgb(237, 138, 9) 100%)` — `80×80` circular StrongX certificate badge
+- `--color-hover-card-logo`: `rgb(227, 207, 27)` — Subtle StrongX emblem watermark inside yellow Trainer Info Card (`box-shadow: 0px 8px 16px 0px rgba(67, 61, 5, 0.5)`)
+
+---
+
+### Section 7 — "5-STAR PREMIUM FITNESS CENTER" (`FeatureTwoSection`)
+- **Section Container**: `padding: 96px 40px` (Desktop), `24px 32px 32px` (Tablet `810–1199px`), `16px 0 8px` (Mobile `<=809px`).
+- **Background Photo**: Full-bleed dark athlete/barbell photo positioned behind overlay (`rgba(0, 0, 0, 0.85)`):
+  - Desktop: `/images/2AmDHmcEtUuynT8pV9nsBLAMYeU.png` (`4000×1854`)
+  - Tablet: `/images/i6uKTIBELHVGJq1QWiJqLSVgy1Q.png` (`1705×1854`)
+  - Mobile: `/images/EL4yThdzsxP7vQqRvu9qxol0bjA.png` (`1558×1854`)
+- **Inner Wrapper (`max-width: 1280px`)**:
+  - Desktop (`>=1200px`): Horizontal row (`justify-content: space-between; align-items: center`), left text column (`max-width: 448px; gap: 40px`), right slideshow (`640×358px`, aspect-ratio `1.7877 / 1`).
+  - Tablet (`810–1199px`): Column (`gap: 40px`), left block centered (`max-width: 800px`), heading centered two lines (`5-star premium` / `fitness center`), 3 feature rows arranged horizontally in a 3-column row (`gap: 32px`, each feature row switched to vertical stack `gap: 20px` with centered/left icon on top), slideshow `100%` width below.
+  - Mobile (`<=809px`): Column (`gap: 40px`), heading centered (`h4` preset `32px`), features stacked vertically (`gap: 24px; max-width: 262px`, centered, icon on top + centered/left text), slideshow full width (`aspect-ratio: 1.7877 / 1`, `height ~219px`).
+- **Heading**: `"5-star premium fitness center"` (Orbitron H3 `48px` desktop/tablet, H4 `32px` mobile, `#efd915`, uppercase).
+- **3 Feature Rows** (`56×56px` rounded `8px` olive square `#3e3909` + thin yellow custom SVG icon `28–30px` + white/off-white `#efefef` text):
+  1. `"Modern facilities with full equipment. Spacious and comfortable space."`
+  2. `"Including showers, sauna & smart locker to enhance your post-exercise tranquility."`
+  3. `"Smart lockers keep your personal belongings safe and secure."`
+- **Facility Slideshow (`G9nI0_I88`)**:
+  - Vertical Framer slideshow (`direction: "bottom"`, `autoPlay: true`, `interval: 1.5s`, `gap: 24px`, `showArrows: false`, `showDots: false`, spring transition `stiffness: 200, damping: 40`, adjacent prev/next slides visible above/below at `opacity: 0.1`, `scale: 0.8` with overflow visible inside container clipped by section `overflow: hidden`).
+  - 3 images in exact order:
+    1. `/images/ZRkgdTk7bfC1Hb0kDHPt7vPLqOk.png` (`1280×853`) — Gym floor with machines
+    2. `/images/LBvpiw960P7eEQsfPGn4gM6p5s.png` (`1440×1080`) — Locker/shower sinks and mirrors
+    3. `/images/hhJrVbRqcHPwU6qm1bxtCr1NuXY.png` (`3000×2250`) — Wooden sauna
+- **Scroll Reveal**: Heading delay `0.1s`, rows staggered `0.2s`, `0.3s`, `0.4s`, slideshow delay `0.5s` (`y: 104 -> 0`, spring `stiffness: 100, damping: 30`, once on view).
+
+---
+
+### Section 8 — "LET'S SEE OUR STUDENTS HAVE TRANSFORMED" (`BodyTransformSection`)
+- **Container & Heading**:
+  - Section background `#000000`, `793px` height (`1200px` max-width slide area, `padding: 72px 40px` desktop, `48px 40px 32px` tablet, `32px 16px` mobile).
+  - Centered H3 yellow Orbitron heading (`max-width: 670px`): `"LET'S SEE OUR STUDENTS HAVE TRANSFORMED"` (2 lines on desktop/tablet, 3 lines on mobile).
+- **Watermark**:
+  - Giant faint olive StrongX mark behind the left stats column: `/images/5kkBdwI23n9LYVUgusefmERsHU.png` (`3228×2848`, `opacity: 0.07`, `width: 844px`, `left: -400px; top: -63px; bottom: -221px` desktop).
+- **Slide Data & Order**:
+  - Extracted directly from `home_page.mjs` (`IZ9KJAN5k` desktop vs `DXDIaRpN5`/`m1UHUOtZ3` tablet/mobile) & `VDv6fh3WZ.Dd9HaP8L.mjs`:
+    - Note on spelling: Live site uses `"Johnathan"` (with `h`) and `"Body fast"` (verbatim).
+    - Desktop order in live Framer bundle (`IZ9KJAN5k`):
+      1. **David** (`Age: 32`, `9 weeks`): Weight `84 kg → 75 kg`, Body fast `27% → 15%`, Before `/images/C1L73jv5kSygRY7CLsvDz5CD8.png` (`1536×1536`), After `/images/6SCzegXOUU039IxoWekc8Npd0A.png` (`1536×1536`).
+      2. **Jimmy** (`Age: 28`, `24 weeks`): Weight `80 kg → 78 kg`, Body fast `25% → 12%`, Before `/images/62A7xQmdViJaqb0zdQf0alCGBgE.png` (`1453×1536`), After `/images/DfZVAWUharKP1TLVdrdGLWV1Y.png` (`1536×1536`).
+      3. **Johnathan** (`Age: 25`, `36 weeks`): Weight `85 kg → 74 kg`, Body fast `35% → 15%`, Before `/images/1Qo2J0STBFnLSCmgXzgjSyQTF4.png` (`1384×1536`), After `/images/BmR2bK2QlcPCdG2Y7zi5uwQweIo.png` (`1424×1536`).
+    - (User prompt listed Jimmy first; desktop live DOM has David first and tablet/mobile has Johnathan first — we follow live site desktop order as extracted source of truth `[David, Jimmy, Johnathan]` and document this explicit difference.)
+- **Stats Block (Left Side)**:
+  - Header block: `5px × 72px` yellow bar + `"Name:"` / `"Age:"` (`20px` muted `#bdbdbd`?) with bold white values (`24px` Space Grotesk `700`).
+  - `88px` gap (`56px` tablet, `40px` mobile) below to table (`416px` width desktop, `100%` mobile):
+    - Header row: outlined box (`104×40px`, `border: 1px solid #efefef`) with duration pill text (`9 weeks` / `24 weeks` / `36 weeks`), column headers `"Before"` and `"After"`.
+    - `1px` thin divider (`#7c7c7c`).
+    - Rows `"Weight"` and `"Body fast"` with large Orbitron `36px` (`h3`/`h4`) white numbers and small muted `#bdbdbd` units (`kg` / `%`).
+- **Photos & Rotating Badge (Right Side)**:
+  - Two portrait photos (`296×394px`, aspect `0.751 / 1`, `gap: 24px`), stacked horizontally on Desktop (`1440px`) and stacked vertically on Tablet/Mobile (`<=1199px`).
+  - Below each photo: `"BEFORE"` / `"AFTER"` in yellow Orbitron (`36px` H3 desktop, `24px` H6 tablet/mobile).
+  - Overlapping top-right corner of AFTER photo (`top: -34px; right: -16px; width: 80px; height: 80px`): orange-yellow gradient circle (`border-radius: 72px`), centered white StrongX mark (`48×42px`), surrounded (`inset: -20px`) by continuously spinning circular SVG text `"TRAINED BY STRONGX · TRAINED BY STRONGX"` (`duration: 16s`, linear `infinite`).
+- **Slider Controls**:
+  - `autoPlayControl: true, intervalControl: 5s` on all breakpoints; spring slide (`stiffness: 200, damping: 40`).
+  - Left/Right circular `40×40px` dark buttons (`rgba(0, 0, 0, 0.2)`, `backdropFilter` / subtle border, white chevrons) on Desktop & Tablet (hidden on Mobile).
+  - 3 dot indicators centered at bottom (`10px` desktop/tablet, `6px` mobile; active `opacity: 1`, inactive `opacity: 0.5`, `#ffffff`).
+
+---
+
+### Section 9 — "EXPERT TRAINERS" (`ExpertTrainersSection`)
+- **Container & Background**:
+  - Background portrait photo `/images/A1Yi2CbcmDfGLrAKZpFKVI8A4.jpg` (`1707×2560`) under `#000000` `opacity: 0.8` overlay.
+  - `padding: 64px 0 56px` (Desktop), `48px 32px` (Tablet), `16px 16px 24px` (Mobile).
+- **Heading & Subtext**:
+  - Yellow Orbitron H3 `"EXPERT TRAINERS"`, muted `#efefef` paragraph (`max-width: 504px`): `"Achieve your fitness goals with our experienced and passionate trainers at strongX."` (verbatim lowercase `"strongX"`).
+- **Staggered 2-Column Grid**:
+  - Desktop: `gap: 88px` between Left col (`padding-bottom: 88px`) and Right col (`padding-top: 88px`); `gap: 88px` vertically between cards in each column (`417×600px` portrait images, `aspect-ratio: 0.695 / 1`).
+  - Tablet (`810–1199px`): `gap: 48px` columns, `64px` stagger offset (`padding-bottom: 64px` left, `padding-top: 64px` right), `gap: 32px` vertical.
+  - Mobile (`<=809px`): 1-column vertical stack (`gap: 32px`, `width: 320px` / `100%`).
+- **Trainer Card Structure (`framer-pPf1h`)**:
+  - Portrait photo (`417×600px` desktop) with top-left (`24px, 24px`, mobile `16px`) vertical stack (`gap: 10px`) of three `32×32px` white square social buttons (X, Instagram, LinkedIn) linking to their respective URLs.
+  - Right-hand vertical label block (`67px` wide desktop, `50px` tablet/mobile), rotated `90deg` (top-to-bottom reading direction!): `5×67px` yellow vertical accent bar + `16px` gap + role in white Orbitron `24px` + name in yellow Orbitron `36px`.
+- **Hover / Tap Info Card (`Framerag2bO84HJ` / `.framer-D7QnV`)**:
+  - On Framer Desktop, uses `useCustomCursors` floating card (`eygNgYWAI` / `w3QCbQgkd` / `dk5jXv1Vo` / `rzoSyV2qf`); per spec, appears anchored cleanly over the lower portion of the trainer card on hover (and toggles on tap on touch devices) with yellow `#efd915` fill, `12px` radius, `24px` padding, `box-shadow: 0px 8px 16px 0px rgba(67, 61, 5, 0.5)`, subtle StrongX emblem watermark (`rgb(227, 207, 27)`), black `#121212` text.
+  - Exact extracted 4 trainers (note live text uses `"yoga"` instead of prompt's `"goga"`, and intentional name mismatches between vertical label & bio card):
+    1. Left-Top: Vertical `"GYM TRAINER"` / `"LIAM DANIEL"` | Img `/images/0cLxYA4WrWZauEbVxzvhnZnEeMA.jpg` (`2000×3000`) | Hover Card: `"David Smith"` — `"Gym Trainer"` — `"David is a gym trainer with 15 years of experience, holds an ISSA-CPT certification, and has helped hundreds of students transform their bodies."`
+    2. Right-Top: Vertical `"YOGA TRAINER"` / `"AMELIA ROSE"` | Img `/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg` (`928×1111`) | Hover Card: `"amelia rose"` — `"Yoga Trainer"` — `"Maya Rose is a yoga teacher with 8 years of experience, holds a C-IYTY certification, and has taught hundreds of yoga classes at StrongX."`
+    3. Left-Bottom: Vertical `"KICKFIT TRAINER"` / `"WILLIAM GARCIA"` | Img `/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg` (`2000×3000`) | Hover Card: `"omma amir"` — `"Kickfit Trainer"` — `"Omma Amir is a kickfit instructor with over 10 years of experience, ISSA-CPT certified, and has successfully trained thousands of students."`
+    4. Right-Bottom: Vertical `"GROUP-X TRAINER"` / `"EVELYN CLARKE"` | Img `/images/jzrHysSekMuteP7XfXiBXwbPvBI.png` (`1652×1500`, `object-position: 58.4% 48.6%`) | Hover Card: `"EVELYN CLARKE"` — `"Group-X Trainer"` — `"Evelyn Clarke is a Group-X instructor with over 8 years of experience, holds a Les Mills Master Trainer certification, and has taught thousands of Group-X classes in various formats."`
+
+---
+
+### Section 10 — "ALL BRANCHS" (`AllBranchesSection`)
+- **Heading & Subtext**:
+  - `"ALL BRANCHS"` (verbatim spelling, Orbitron H3 `#efd915`), `"We have 8 branchs across the United States for your convenience to choose the one closest to you."` (`#efefef`).
+- **Two-Panel Container (`.framer-7D5qy`)**:
+  - Desktop (`>=1200px`): `max-width: 1280px; height: 656px; border-radius: 16px; overflow: hidden; flex-direction: row`. Left branch list (`width: 672px` = `52.5%`, `bg: #121212`, `padding: 32px`, `gap: 24px`, `overflow-y: auto`), Right Google Map (`flex: 1`, `47.5%`).
+  - Tablet (`810–1199px`): Column (`width: 100%; height: 1048px`), Map on top (`order: 0; height: 400px`), List below (`order: 1; flex: 1`, flat full-width rows, `gap: 0`, `border-radius: 0`).
+  - Mobile (`<=809px`): Column (`width: 100%; height: 600px`), Map on top (`order: 0; height: 200px`), List below (`order: 1; flex: 1; padding: 24px 0; gap: 16px`, flat rows `height: 96px`, thumb `104px` wide, `border-radius: 0`).
+- **Interaction**: Click (`onTap`) selects a branch (default: `StrongX New York`). Selected card gets `background: #363105` + `border: 1.5px solid #efd915` (desktop) / `1px top & bottom` (tablet/mobile). Unselected cards have `background: #1a1a1a` (desktop). Thumbnails subtly zoom on hover (`scale` / expand `-12px` inset in Framer).
+- **8 Branches (Exact Live Site Order & Coordinates)**:
+  1. `StrongX New York` — `+259 (0) 256 215` — `159 Pioneer St, Brooklyn` — Map: `40.67961426595616, -74.01214777429227` — `/images/W1L5fI4RpqurtydbmGY5crv0ItM.jpg` (`2500×1666`)
+  2. `StrongX Washington` — `+259 (0) 256 215` — `2801 14th St NW, Washington` (desktop) / `2801 14th St NW, Washington, DC 20009` — Map: `38.92615866172783, -77.03209700639546` — `/images/LsEJrnNgbBAk08pLHwNcDRF4oLo.jpeg` (`2000×1334`)
+  3. `StrongX California` — `+259 (0) 256 215` — `28345 Industrial Blvd, Hayward` — Map: `37.61692406876003, -122.09385068704385` — `/images/LMf0H8b1MNKO0RwpkoYqfCtUaOg.jpeg` (`2750×1833`)
+  4. `StrongX Montana` — `+259 (0) 256 215` — `1921 Wichman Rd, Moore` — Map: `47.022857752943935, -109.67555150774155` — `/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg` (`1000×667`)
+  5. `StrongX Arizona` — `+259 (0) 256 215` — `2043 S 3rd Dr, Phoenix` — Map: `33.42854695330698, -112.07816039976409` — `/images/LCCMMGLq0ltGKumFa9u0MHb5o.jpg` (`2121×1414`)
+  6. `StrongX New Mexico` — `+259 (0) 256 215` — `HC 77 Box 1A, Budville` — Map: `35.06990608292031, -107.52570950715341` — `/images/PGAbUTA6vfEEZzEnxTdQDESoOU.png` (`1500×1000`)
+  7. `StrongX Colorado` — `+259 (0) 256 215` — `1050 W Hampden Ave Ste 100` — Map: `39.650485508418164, -104.99957328866677` — `/images/DOzktr1SJvtZ2JWlN1robGanA.jpg` (`2121×1414`)
+  8. `StrongX Texas` — `+259 (0) 256 215` — `V368+53 Las Colinas, Irving` — Map: `32.86059319890799, -96.93484022269477` — `/images/HJRDzDi84uefoHHZYsokhFiak.png` (`1920×1170`)
+- **Map Embed**: `<iframe src="https://maps.google.com/maps?q=${encodeURIComponent(coords)}&z=15&output=embed" loading="lazy" ... />` (light-style default Google Maps embed matching reference).
+
