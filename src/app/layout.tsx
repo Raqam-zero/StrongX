@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description:
     "Power Gym is a template for the fitness industry, with a luxurious dark mode interface. The template will help you design a website conveniently, quickly, and attract customers for you.",
   icons: {
-    icon: "/images/Xn9VaEkukYNoKAQuRodrlpNMwK4.png",
+    icon: "/images/powergym/logo-yellow.png",
   },
   openGraph: {
     title: "Power Gym - Fitness website template",
