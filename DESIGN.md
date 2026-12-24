@@ -348,3 +348,33 @@ Extracted directly from `https://strongx.framer.website/{gym,yoga,kickfit,group-
 - **Header row**: Empty time header cell + `Monday`, `Tuesday`, `wednesday` (verbatim lowercase), `Thursday`, `Friday`, `Saturday`, `Sunday` over olive-yellow `#5c5409` → `#6e640b` bar.
 - **Time rows**: 6 slots (`5:00 - 6:00`, `6:00 - 7:00`, `13:00 - 14:00`, `14:00 - 15:00`, `17:00 - 18:00`, `18:00 - 19:00`).
 - **Branch switching**: Swaps the entire schedule matrix (classes, instructors, and left bar colors) for the selected branch.
+
+---
+
+## Part 5: Blog, Contact Us & Support Pages
+
+Extracted directly from `https://strongx.framer.website/{blog,blog/*,contact-us,support/*}` via Headless Chrome CDP.
+
+### `/blog` & `/blog/[slug]`
+- **Hero image**: `/images/XYhhdydDWNLISWdBY9PbjRcsjU.png`, title `"BLOG"`.
+- **Total posts**: 12 posts (4 `Excersice` `#e02d2d`, 4 `Weight loss` `#e3670e`, 4 `Nutrition` `#2a990b`).
+- **Load More**: Initially shows 8 posts (3 featured in `OUR LATEST BLOGS` + 5 rows in `ALL BLOGS`). One click on `"Load More"` reveals the remaining 4 rows (`8 -> 12`), and the button hides once all 12 posts are visible.
+- **Related Blogs**: Shows the other 3 posts in the same category as the current article, in chronological order.
+
+### `/contact-us`
+- **Hero image**: `/images/XYhhdydDWNLISWdBY9PbjRcsjU.png`, title `"CONTACT US"`.
+- **Form**:
+  - `Name` (`text`, required, placeholder `"Johnathan Michael"`)
+  - `Email` (`email`, required, placeholder `"Johnathan@gmail.com"`)
+  - `Message` (`textarea`, required, placeholder `"Enter your messages"`)
+  - Submit button: `"Send message"`, `#efd915` background, `#000000` text, `8px` radius.
+- **Contact Cards**: Phone (`+259 (0) 256 215`), `Email adress` (`contact@strongx.com`), `Adress` (`123 Main Street, Cityville, Stateville, ZIP Code`).
+- **FIND US ON MAP**: `https://maps.google.com/maps?q=40.652886%2C%20-73.831144&z=15&output=embed` (Howard Beach, NY).
+- **ALL BRANCHS**: Reuses [`AllBranchesSection`](file:///home/antigravity/src/components/AllBranchesSection.tsx).
+
+### `/support/terms-of-service`, `/support/privacy-policy`, `/support/refund-policy`
+- **Hero images**:
+  - Terms of Service: `/images/LCCMMGLq0ltGKumFa9u0MHb5o.jpg` (`"TERMS OF SERVICE"`)
+  - Privacy Policy: `/images/W1L5fI4RpqurtydbmGY5crv0ItM.jpg` (`"PRIVACY POLICY"`)
+  - Refund Policy: `/images/1sh79MINUSAwLetWnCEDJw2Ukk.jpg` (`"REFUND POLICY"`)
+- **Effective dates**: `MARCH 20, 2020` (Terms), `MAR 20, 2020` (Privacy & Refund).

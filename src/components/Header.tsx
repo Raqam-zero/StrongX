@@ -245,10 +245,10 @@ export function Header({ variant }: HeaderProps) {
                   </AnimatePresence>
                 </div>
 
-                <Link href="/#blog" className={styles.navLink}>
+                <Link href="/blog" className={styles.navLink}>
                   Blog
                 </Link>
-                <Link href="/#all-branchs" className={styles.navLink}>
+                <Link href="/contact-us" className={styles.navLink}>
                   Contact us
                 </Link>
               </div>
@@ -358,7 +358,7 @@ export function Header({ variant }: HeaderProps) {
                   <div className={styles.mobileDivider} />
 
                   <Link
-                    href="/#blog"
+                    href="/blog"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -367,7 +367,7 @@ export function Header({ variant }: HeaderProps) {
                   <div className={styles.mobileDivider} />
 
                   <Link
-                    href="/#all-branchs"
+                    href="/contact-us"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >

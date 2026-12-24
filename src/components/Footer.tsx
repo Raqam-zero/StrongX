@@ -62,17 +62,17 @@ export function Footer() {
             <h3 className={styles.colHeading}>Support</h3>
             <ul className={styles.linkList}>
               <li>
-                <Link href="/terms-of-service" prefetch={false} className={styles.link}>
+                <Link href="/support/terms-of-service" prefetch={false} className={styles.link}>
                   Terms of service
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" prefetch={false} className={styles.link}>
+                <Link href="/support/privacy-policy" prefetch={false} className={styles.link}>
                   Privacy policy
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" prefetch={false} className={styles.link}>
+                <Link href="/support/refund-policy" prefetch={false} className={styles.link}>
                   Refund policy
                 </Link>
               </li>
