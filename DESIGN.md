@@ -245,3 +245,53 @@ Measured directly from `https://strongx.framer.website/` via Headless Chrome CDP
 2. **"Trusted by 100k+ clients" badge**: Outer `234.8×48px` (`padding: 4px`, `border-radius: 40px`, `rgba(255, 255, 255, 0.1)`, subtle `box-shadow`, animated `conic-gradient` shimmer border, `border: 0px none`); Inner `226.8×40px` (`padding: 0 18px`, `border-radius: 40px`, `linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.8) 100%)`, `border: 0px none`); Text `16px` Space Grotesk `700`, `rgb(18, 18, 18)`. Static (no hover state). Entrance: `y: 104 -> 0`, `opacity: 0.001 -> 1`, spring `stiffness: 100, damping: 30, delay: 0.1s`.
 3. **Hero Social Rail**: 4 icons (`X`, `Instagram`, `LinkedIn`, `YouTube`), `32×32px` each, `gap: 12px`, rotated `90deg` on bottom-left (`left: 16px`), visible on desktop, tablet, and mobile (`390×844`). Hover transitions glyph into white-square / black-glyph (`#ffffff` bg / `#000000` glyph, `0.2s`), no scaling.
 4. **"See more →" button**: `152×48px`, `border-radius: 8px`, `padding: 8px 8px 8px 12px`, `gap: 8px`, `background-color: rgb(239, 217, 21)`, `16px` Space Grotesk `700`, `20×20px` arrow. Hover lightens background to `rgb(240, 221, 53)` and fades arrow to `opacity: 0` while centering label. Entrance: `y: 104 -> 0`, `opacity: 0.001 -> 1`, spring `stiffness: 100, damping: 30, delay: 0.6s`.
+
+---
+
+## Part 3 — Sections 11 to 16 (Extracted Specification)
+
+### Section 11 — "WHAT PEOPLE SAY" (`TestimonialsSection`)
+- **Background**: `/images/yttWCBVmkuYjgs1AdJTHGUhN1Ho.png` (`2560×1704`) under `#000000` `opacity: 0.8` overlay.
+- **Heading**: Centered **WHITE** (`#ffffff`) Orbitron H3 (`36px` desktop/tablet, `28px` mobile): `"WHAT PEOPLE SAY"`.
+- **Marquee**: Infinite horizontal marquee moving left (`speed: 50` px/s, linear, seamless loop, clipped horizontally with `overflow: hidden` on section).
+- **3 Testimonial Cards** (`688×296px` desktop, `border-radius: 16px`, `overflow: hidden`, left portrait `256px` wide, right panel `#1a1a1a` with 5 yellow `32×32` stars, quote, bold white name, muted `— Role`, subtle quote mark watermark):
+  1. `Angelia Jolie` — `Model` — `"Amazing gym! Knowledgeable trainers, top-notch facilities, fun classes. I've seen great results and love the strongX community."` — `/images/gz8DYuXQJkafhmkIKWE5O78LIW4.png` (`1024×786`) or `/images/KSrnaluwROLXwx2D1UTBl9R0.jpg` (`1608×1030`)
+  2. `Michael Field` — `Software engineer` — `"Overcame gym intimidation with strongX's friendly atmosphere. Personalized training plan helped me reach my fitness goals. Feeling stronger and more confident!"` — `/images/JeJN77ttZoOUDbe5pEfbUU9Vsi0.png` (`1590×1706`)
+  3. `David Leo` — `Designer` — `"Tried many diets and workouts, but nothing worked like strongX. Finally in the shape I've always wanted to be!"` — `/images/YLe9Kg9K38qGqirQAuXQXBV6Xs.png` (`980×1233`)
+
+### Section 12 — "PRICING" (`PricingSection`)
+- **Background**: `#000000` with giant faint olive `$` watermarks (`#3e3909`, `opacity: 0.35`).
+- **Heading**: Centered yellow Orbitron H3 `"PRICING"`.
+- **Controls**:
+  - `"Choose service:"` + dark dropdown (`#1a1a1a`, `border-radius: 8px`, chevron) listing `Gym`, `Yoga`, `Kickfit`, `Group-X`, `Swimming` (default `Gym`). Absolute menu (`#1a1a1a`) does not shift layout.
+  - `"Monthly billing"` + pill toggle switch (yellow track `#efd915`, white knob, default **Annual Billing** ON) + `"Annual Billing"` + dark-olive badge `"Save 20%"` (`#363105`, `#efd915` text).
+- **Extracted Pricing Matrix (Service × Billing)**:
+  - **Gym**: Annual `$24/mo` | Monthly `$30/mo` | Personal Trainer `$20+/session`
+  - **Yoga**: Annual `$20/mo` | Monthly `$25/mo` | Personal Trainer `$18+/session`
+  - **Kickfit**: Annual `$24/mo` | Monthly `$30/mo` | Personal Trainer `$16+/session`
+  - **Group-X**: Annual `$16/mo` | Monthly `$20/mo` | Personal Trainer `$20+/session`
+  - **Swimming**: Annual `$15/mo` | Monthly `$20/mo` | Personal Trainer `$16+/session`
+  - **Full Services (Center Card)**: Annual `$48/mo` | Monthly `$64/mo` (all services)
+- **Links**: Plan buttons -> `https://stripe.com/`, Book a call -> `https://calendly.com/hello-truonghuy/personal-trainer-at-strongx`.
+- **Card Styling**: `border-radius: 18px`, side cards `#121212` with subtle yellow bottom/side accent border, center card solid `#efd915` with `#121212` text and dark button (`#1a1a1a`, `#ffffff` text), side card buttons dark olive (`#363105`, `#efd915` text) with text-roll hover.
+
+### Section 13 — "OUR LATEST BLOGS" (`LatestBlogsSection`)
+- **Grid**: Left large card (`65%` width, `530px` height) + Right stack (`35%` width, two `249px` cards, `32px` gap). `border-radius: 16px`, bottom dark gradient overlay, image zoom on hover.
+- **Cards**:
+  1. `"Excersice"` (`rgb(224, 45, 45)`) — `"CONQUERING CONSISTENCY: HOW TO MAKE EXERCISE A HABIT YOU LOVE"` — `Jun 28, 2024` — `Benjamin` (`/images/HH8KrojyxZx6X20z1r13CSwiiWE.jpg`) — Cover `/images/M5XUWRiN6b0DnOOtZSIYrDN5TQ.jpg` — `/blog/conquering-consistency-how-to-make-exercise-a-habit-you-love`
+  2. `"Weight loss"` (`rgb(227, 103, 14)`) — `"WEIGHT LOSS: A SUSTAINABLE APPROACH FOR A HEALTHIER YOU"` — `Jun 26, 2024` — `Jessica` (`/images/G1bC6MQnKLl8c7ZyjwpJlVGuw.jpg`) — Cover `/images/1truMc5QP39C9H84qQJEuMaH3M.jpg` — `/blog/weight-loss-a-sustainable-approach-for-a-healthier-you`
+  3. `"Nutrition"` (`rgb(42, 153, 11)`) — `"FUEL YOUR FITNESS: A GUIDE TO NUTRITION FOR PEAK PERFORMANCE"` — `Jun 23, 2024` — `David` (`/images/5P0eN6qtSxQg8Lrk6rw2GR9e7eI.jpg`) — Cover `/images/AwxeZHpMMezuJ65PAsOHYslnNg.jpg` — `/blog/fuel-your-fitness-a-guide-to-nutrition-for-peak-performance`
+
+### Section 14 — "FREQUENTLY ASKED QUESTIONS" (`FaqSection`)
+- **Background**: Solid `#efd915` with large faint darker-yellow (`rgb(232, 213, 44)`) StrongX watermark on right.
+- **Heading**: Black (`#1c1c1c`) Orbitron H3: `"FREQUENTLY"` / `"ASKED QUESTIONS"`.
+- **Accordion**: `max-width: 696px`, 5 items, `gap: 16px`, transparent bg, `1px solid rgba(28, 28, 28, 0.4)` border, `border-radius: 12px`, `+` rotates `45deg` into `×` when open, single-open accordion (opening one closes others).
+
+### Section 15 — "FREE 7-DAY TRIAL SIGNUP" (`TrialSignupSection`)
+- **Background**: `/images/kmAvjr5zErm9krQKCtONNEZmxI4.png` (`2000×1333`) with dark translucent centered card (`rgba(0, 0, 0, 0.78)`, `backdrop-filter: blur(12px)`, `border-radius: 16px`).
+- **Left Column**: `"FREE 7-DAY TRIAL"` / `"SIGNUP"` (yellow Orbitron), `"Sign up for free 7-day trial with us and experience all of our services for free at StrongX."`, thin divider + yellow StrongX logo.
+- **Right Column**: `"Name"` (`"William Henry"`), `"Phone number"` (`"12024561414"`), `"Email"` (`"william@gmail.com"`), `"Sevices"` select (`Gym`, `Yoga`, `Kickfit`, `Group-X`, `Swimming`), `"Branch"` select (`New York`, `Washington`, `California`, `Montana`, `Arizona`, `New Mexico`, `Colorado`, `Texas`), full-width yellow `"Submit"` button -> loading spinner -> dark olive circle with yellow check + `"Thank you for submit!"` + `"We'll reach out soon."`.
+
+### Section 16 — `Footer`
+- **4 Columns**: Brand logo + `"We are a leading fitness system in the United State, with 10 years of experience in the fitness industry and trusted by over 100.000 customers."`, `Support` (`Terms of service` `/terms-of-service`, `Privacy policy` `/privacy-policy`, `Refund policy` `/refund-policy`), `Contact` (`+259 (0) 256 215`, `contact@strongx.com`, `123 Main Street, Cityville, Stateville, ZIP Code`), `Social media` (4 white square buttons with black X, Instagram, LinkedIn, YouTube icons).
+- **Bottom Bar**: `"© Copyright 2024. All rights Reserved"` (left), `"Created by Truong Huy in Framer"` (right, with links).

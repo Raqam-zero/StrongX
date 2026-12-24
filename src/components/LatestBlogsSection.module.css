@@ -1,0 +1,249 @@
+.section {
+  width: 100%;
+  background-color: #0d0d0d;
+  padding: 96px 40px;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.heading {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #efd915;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.grid {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #161616;
+}
+
+.featuredCard {
+  flex: 1 1 65%;
+  min-height: 530px;
+}
+
+.rightColumn {
+  flex: 1 1 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.secondaryCard {
+  height: 249px;
+}
+
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.coverImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .coverImage,
+.card:focus-visible .coverImage {
+  transform: scale(1.06);
+}
+
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.35) 48%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.cardTitle {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.featuredCard .cardTitle {
+  font-size: 20px;
+}
+
+.secondaryCard .cardTitle {
+  font-size: 15px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendarIcon {
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  flex-shrink: 0;
+}
+
+.metaDivider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.avatarWrap {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding: 80px 32px;
+  }
+
+  .grid {
+    gap: 24px;
+  }
+
+  .rightColumn {
+    gap: 24px;
+  }
+
+  .featuredCard {
+    min-height: 460px;
+  }
+
+  .secondaryCard {
+    height: 218px;
+  }
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .container {
+    gap: 32px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .featuredCard,
+  .secondaryCard {
+    flex: none;
+    width: 100%;
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .rightColumn {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .featuredCard .cardTitle,
+  .secondaryCard .cardTitle {
+    font-size: 16px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverImage {
+    transition: none;
+  }
+
+  .card:hover .coverImage,
+  .card:focus-visible .coverImage {
+    transform: none;
+  }
+}

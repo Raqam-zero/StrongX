@@ -8,6 +8,12 @@ import { FeatureTwoSection } from "@/components/FeatureTwoSection";
 import { BodyTransformSection } from "@/components/BodyTransformSection";
 import { ExpertTrainersSection } from "@/components/ExpertTrainersSection";
 import { AllBranchesSection } from "@/components/AllBranchesSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { PricingSection } from "@/components/PricingSection";
+import { LatestBlogsSection } from "@/components/LatestBlogsSection";
+import { FaqSection } from "@/components/FaqSection";
+import { TrialSignupSection } from "@/components/TrialSignupSection";
+import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
@@ -38,6 +44,24 @@ export default function HomePage() {
 
       {/* 10: All Branchs + Live Map */}
       <AllBranchesSection />
+
+      {/* 11: What People Say — Testimonials Marquee */}
+      <TestimonialsSection />
+
+      {/* 12: Pricing */}
+      <PricingSection />
+
+      {/* 13: Our Latest Blogs */}
+      <LatestBlogsSection />
+
+      {/* 14: Frequently Asked Questions */}
+      <FaqSection />
+
+      {/* 15: Free 7-Day Trial Signup */}
+      <TrialSignupSection />
+
+      {/* 16: Footer */}
+      <Footer />
     </main>
   );
 }
