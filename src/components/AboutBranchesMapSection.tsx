@@ -1,23 +1,90 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Phone, MapPin } from "lucide-react";
 import styles from "./AboutBranchesMapSection.module.css";
 
-const MAP_DOTS = [
-  { name: "Washington", left: "14.5%", top: "24%" },
-  { name: "California", left: "10.5%", top: "45%" },
-  { name: "Montana", left: "31%", top: "17%" },
-  { name: "Arizona", left: "29%", top: "59%" },
-  { name: "Colorado", left: "38.5%", top: "48%" },
-  { name: "New Mexico", left: "38.5%", top: "64%" },
-  { name: "Texas", left: "48.5%", top: "73%" },
-  { name: "New York", left: "77%", top: "30%" },
+interface BranchDot {
+  id: string;
+  name: string;
+  phone: string;
+  address: string;
+  left: string;
+  top: string;
+}
+
+const MAP_DOTS: BranchDot[] = [
+  {
+    id: "washington",
+    name: "StrongX Washington",
+    phone: "+259 (0) 256 215",
+    address: "2801 14th St NW, Washington, DC 20009",
+    left: "14.5%",
+    top: "24%",
+  },
+  {
+    id: "california",
+    name: "StrongX California",
+    phone: "+259 (0) 256 215",
+    address: "28345 Industrial Blvd, Hayward, CA 94545",
+    left: "10.5%",
+    top: "45%",
+  },
+  {
+    id: "montana",
+    name: "StrongX Montana",
+    phone: "+259 (0) 256 215",
+    address: "1921 Wichman Rd, Moore, MT 59464",
+    left: "31%",
+    top: "17%",
+  },
+  {
+    id: "arizona",
+    name: "StrongX Arizona",
+    phone: "+259 (0) 256 215",
+    address: "1921 Wichman Rd, Phoenix, AZ 85001",
+    left: "29%",
+    top: "59%",
+  },
+  {
+    id: "colorado",
+    name: "StrongX Colorado",
+    phone: "+259 (0) 256 215",
+    address: "1600 Broadway, Denver, CO 80202",
+    left: "38.5%",
+    top: "48%",
+  },
+  {
+    id: "new-mexico",
+    name: "StrongX New Mexico",
+    phone: "+259 (0) 256 215",
+    address: "400 Tijeras Ave NW, Albuquerque, NM 87102",
+    left: "38.5%",
+    top: "64%",
+  },
+  {
+    id: "texas",
+    name: "StrongX Texas",
+    phone: "+259 (0) 256 215",
+    address: "1500 Main St, Dallas, TX 75201",
+    left: "48.5%",
+    top: "73%",
+  },
+  {
+    id: "new-york",
+    name: "StrongX New York",
+    phone: "+259 (0) 256 215",
+    address: "159 Pioneer St, Brooklyn, NY 11231",
+    left: "77%",
+    top: "30%",
+  },
 ];
 
 export function AboutBranchesMapSection() {
   const prefersReduced = useReducedMotion();
+  const [activeDotId, setActiveDotId] = useState<string | null>(null);
 
   return (
     <section className={styles.section} aria-labelledby="about-branches-heading">
@@ -53,15 +120,63 @@ export function AboutBranchesMapSection() {
             sizes="(max-width: 1199px) 100vw, 1120px"
             className={styles.mapImg}
           />
-          {MAP_DOTS.map((dot) => (
-            <span
-              key={dot.name}
-              className={styles.mapDot}
-              style={{ left: dot.left, top: dot.top }}
-              title={`StrongX ${dot.name}`}
-              aria-hidden="true"
-            />
-          ))}
+
+          {MAP_DOTS.map((dot) => {
+            const isOpen = activeDotId === dot.id;
+            return (
+              <div
+                key={dot.id}
+                className={styles.dotAnchor}
+                style={{ left: dot.left, top: dot.top }}
+                onMouseEnter={() => setActiveDotId(dot.id)}
+                onMouseLeave={() =>
+                  setActiveDotId((prev) => (prev === dot.id ? null : prev))
+                }
+              >
+                <button
+                  type="button"
+                  className={styles.dotButton}
+                  aria-label={dot.name}
+                  aria-expanded={isOpen}
+                  onClick={() =>
+                    setActiveDotId((prev) => (prev === dot.id ? null : dot.id))
+                  }
+                >
+                  <span className={styles.dotPulse} aria-hidden="true" />
+                  <span className={styles.dotCore} aria-hidden="true" />
+                </button>
+
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      className={styles.tooltip}
+                      role="tooltip"
+                      initial={
+                        prefersReduced ? false : { opacity: 0, y: 8, scale: 0.94 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        prefersReduced
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: 6, scale: 0.94 }
+                      }
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <p className={styles.tooltipTitle}>{dot.name}</p>
+                      <div className={styles.tooltipRow}>
+                        <Phone size={12} className={styles.tooltipIcon} aria-hidden="true" />
+                        <span>{dot.phone}</span>
+                      </div>
+                      <div className={styles.tooltipRow}>
+                        <MapPin size={12} className={styles.tooltipIcon} aria-hidden="true" />
+                        <span>{dot.address}</span>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

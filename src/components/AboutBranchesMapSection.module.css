@@ -54,15 +54,104 @@
   opacity: 0.22;
 }
 
-.mapDot {
+.dotAnchor {
   position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.dotButton {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dotPulse {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgba(239, 217, 21, 0.45);
+  animation: pulseBranchHalo 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulseBranchHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.dotCore {
+  position: relative;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: var(--color-yellow);
-  box-shadow: 0 0 0 8px rgba(239, 217, 21, 0.18), 0 0 16px rgba(239, 217, 21, 0.6);
-  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(239, 217, 21, 0.8);
+  transition: transform 0.2s ease;
+}
+
+.dotButton:hover .dotCore,
+.dotButton:focus-visible .dotCore {
+  transform: scale(1.3);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #161616;
+  border: 1px solid rgba(239, 217, 21, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   pointer-events: none;
+}
+
+.tooltipTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-off-white);
+}
+
+.tooltipIcon {
+  color: var(--color-yellow);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 @media (max-width: 1199px) {
@@ -82,5 +171,18 @@
 
   .heading {
     font-size: 28px;
+  }
+
+  .tooltip {
+    width: 200px;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dotPulse {
+    animation: none;
+    transform: scale(1.6);
+    opacity: 0.25;
   }
 }

@@ -52,6 +52,14 @@
   position: relative;
   width: 100%;
   height: 508px;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.cardMedia {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background-color: #161616;
   display: flex;
@@ -100,7 +108,6 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: background-color 0.25s ease;
 }
 
 .socialIconMask {
@@ -125,11 +132,7 @@
   flex-shrink: 0;
 }
 
-.socialBtn:hover,
-.socialBtn:focus-visible {
-  background-color: var(--color-yellow);
-}
-
+/* Keep background white on hover; only animate the icon roll */
 .socialBtn:hover .socialIconTrack,
 .socialBtn:focus-visible .socialIconTrack {
   transform: translateY(-32px);
@@ -174,6 +177,54 @@
   font-size: 14px;
   line-height: 1.4;
   color: var(--color-off-white);
+  margin: 0;
+}
+
+/* Mouse-following yellow bio card */
+.infoCard {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 310px;
+  max-width: calc(100% + 24px);
+  background-color: var(--color-yellow);
+  border-radius: 12px;
+  box-shadow: 0px 8px 16px 0px rgba(67, 61, 5, 0.5);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.infoName {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #121212;
+  margin: 0;
+}
+
+.infoRole {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #121212;
+  margin: 0;
+}
+
+.infoBio {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #121212;
   margin: 0;
 }
 

@@ -70,10 +70,16 @@
   background-color: #161616;
 }
 
+.slideshowViewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .slideItem {
   position: absolute;
   inset: 0;
-  transition: opacity 0.65s ease;
+  will-change: transform, opacity;
 }
 
 .slideImg {

@@ -57,17 +57,28 @@ const MISSION_PILLARS = [
   },
 ];
 
+const SLIDE_SPRING = {
+  type: "spring" as const,
+  stiffness: 200,
+  damping: 40,
+  mass: 1,
+};
+
 export function OurMissionSection() {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || isHovered) return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % MISSION_SLIDES.length);
-    }, 2200);
+    }, 1800);
     return () => window.clearInterval(id);
-  }, [prefersReduced]);
+  }, [prefersReduced, isHovered]);
+
+  const total = MISSION_SLIDES.length;
+  const prevIndex = (activeIndex - 1 + total) % total;
 
   return (
     <section className={styles.section} aria-labelledby="our-mission-heading">
@@ -109,25 +120,49 @@ export function OurMissionSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
           >
-            {MISSION_SLIDES.map((slide, idx) => (
-              <div
-                key={slide.src}
-                className={styles.slideItem}
-                style={{
-                  opacity: idx === activeIndex ? 1 : 0,
-                  zIndex: idx === activeIndex ? 2 : 1,
-                }}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  sizes="(max-width: 1199px) 100vw, 576px"
-                  className={styles.slideImg}
-                />
-              </div>
-            ))}
+            <div className={styles.slideshowViewport}>
+              {MISSION_SLIDES.map((slide, i) => {
+                let offset = activeIndex - i;
+                if (offset > Math.floor(total / 2)) offset -= total;
+                if (offset < -Math.floor(total / 2)) offset += total;
+
+                let prevOffset = prevIndex - i;
+                if (prevOffset > Math.floor(total / 2)) prevOffset -= total;
+                if (prevOffset < -Math.floor(total / 2)) prevOffset += total;
+
+                const isCenter = offset === 0;
+                const isWrapping = prevOffset >= 1 && offset <= -1;
+                const translateY = `calc(${offset * 100}% + ${offset * 24}px)`;
+
+                return (
+                  <motion.div
+                    key={slide.src}
+                    className={styles.slideItem}
+                    aria-hidden={!isCenter}
+                    initial={false}
+                    animate={{
+                      y: translateY,
+                      opacity: isCenter ? 1 : 0.1,
+                      scale: isCenter ? 1 : 0.8,
+                    }}
+                    transition={
+                      prefersReduced || isWrapping ? { duration: 0 } : SLIDE_SPRING
+                    }
+                  >
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="(max-width: 1199px) 100vw, 576px"
+                      className={styles.slideImg}
+                    />
+                  </motion.div>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
 

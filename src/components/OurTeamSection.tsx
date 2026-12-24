@@ -1,14 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import styles from "./OurTeamSection.module.css";
 
 interface TeamMember {
   id: string;
   name: string;
   role: string;
+  bio: string;
   image: string;
   xUrl: string;
   instagramUrl: string;
@@ -20,6 +27,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "william-johnson",
     name: "WILLIAM JOHNSON",
     role: "CEO of StrongX",
+    bio: "William founded StrongX with a vision to build welcoming, high-performance fitness communities across the United States.",
     image: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
     xUrl: "https://twitter.com/",
     instagramUrl: "https://www.instagram.com/",
@@ -29,6 +37,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "james-smith",
     name: "JAMES SMITH",
     role: "Head Coach of StrongX",
+    bio: "James leads our coaching standards and personalized training programs with over 12 years of strength and conditioning experience.",
     image: "/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg",
     xUrl: "https://twitter.com/",
     instagramUrl: "https://www.instagram.com/",
@@ -38,6 +47,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "emma-davis",
     name: "EMMA DAVIS",
     role: "Nutritionist of StrongX",
+    bio: "Emma designs sustainable nutrition plans tailored to each member's training goals, recovery, and everyday lifestyle.",
     image: "/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg",
     xUrl: "https://twitter.com/",
     instagramUrl: "https://www.instagram.com/",
@@ -71,6 +81,157 @@ function LinkedInIcon() {
   );
 }
 
+function TeamMemberCard({
+  member,
+  idx,
+  prefersReduced,
+}: {
+  member: TeamMember;
+  idx: number;
+  prefersReduced: boolean | null;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [hasPointer, setHasPointer] = useState(false);
+
+  const rawX = useMotionValue(20);
+  const rawY = useMotionValue(200);
+  const springX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 });
+  const springY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 });
+
+  const updatePointer = (clientX: number, clientY: number) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = Math.max(-12, Math.min(rect.width - 160, clientX - rect.left + 14));
+    const y = Math.max(16, Math.min(rect.height - 140, clientY - rect.top + 14));
+    rawX.set(x);
+    rawY.set(y);
+  };
+
+  return (
+    <motion.article
+      ref={cardRef}
+      className={styles.card}
+      initial={prefersReduced ? false : { opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.55,
+        delay: idx * 0.1,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      onMouseEnter={(e) => {
+        setHasPointer(true);
+        updatePointer(e.clientX, e.clientY);
+        setIsOpen(true);
+      }}
+      onMouseMove={(e) => {
+        if (!hasPointer) setHasPointer(true);
+        updatePointer(e.clientX, e.clientY);
+      }}
+      onMouseLeave={() => {
+        setIsOpen(false);
+        setHasPointer(false);
+      }}
+      onClick={() => setIsOpen((prev) => !prev)}
+      data-team-card={member.id}
+    >
+      <div className={styles.cardMedia}>
+        <Image
+          src={member.image}
+          alt={`${member.name} — ${member.role}`}
+          fill
+          sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 352px"
+          className={styles.portrait}
+        />
+        <div className={styles.gradientOverlay} aria-hidden="true" />
+
+        {/* Social buttons top-right (white background stays white on hover; icon rolls up) */}
+        <div className={styles.socialRail}>
+          <a
+            href={member.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialBtn}
+            aria-label={`${member.name} on X`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className={styles.socialIconMask}>
+              <span className={styles.socialIconTrack}>
+                <span className={styles.socialIconGlyph}><XIcon /></span>
+                <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
+              </span>
+            </span>
+          </a>
+          <a
+            href={member.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialBtn}
+            aria-label={`${member.name} on Instagram`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className={styles.socialIconMask}>
+              <span className={styles.socialIconTrack}>
+                <span className={styles.socialIconGlyph}><InstagramIcon /></span>
+                <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
+              </span>
+            </span>
+          </a>
+          <a
+            href={member.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialBtn}
+            aria-label={`${member.name} on LinkedIn`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className={styles.socialIconMask}>
+              <span className={styles.socialIconTrack}>
+                <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
+                <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
+              </span>
+            </span>
+          </a>
+        </div>
+
+        {/* Bottom-left name & role with yellow vertical bar */}
+        <div className={styles.cardFooter}>
+          <div className={styles.yellowBar} aria-hidden="true" />
+          <div className={styles.cardMeta}>
+            <h3 className={styles.memberName}>{member.name}</h3>
+            <p className={styles.memberRole}>{member.role}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Mouse-following yellow bio popup card with smooth scale */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className={styles.infoCard}
+            role="region"
+            aria-label={`${member.name} details`}
+            style={
+              hasPointer && !prefersReduced
+                ? { left: 0, top: 0, bottom: "auto", x: springX, y: springY }
+                : undefined
+            }
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h4 className={styles.infoName}>{member.name}</h4>
+            <p className={styles.infoRole}>{member.role}</p>
+            <p className={styles.infoBio}>{member.bio}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.article>
+  );
+}
+
 export function OurTeamSection() {
   const prefersReduced = useReducedMotion();
 
@@ -95,82 +256,12 @@ export function OurTeamSection() {
 
         <div className={styles.grid}>
           {TEAM_MEMBERS.map((member, idx) => (
-            <motion.article
+            <TeamMemberCard
               key={member.id}
-              className={styles.card}
-              initial={prefersReduced ? false : { opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.55,
-                delay: idx * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <Image
-                src={member.image}
-                alt={`${member.name} — ${member.role}`}
-                fill
-                sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 352px"
-                className={styles.portrait}
-              />
-              <div className={styles.gradientOverlay} aria-hidden="true" />
-
-              {/* Social buttons top-right */}
-              <div className={styles.socialRail}>
-                <a
-                  href={member.xUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialBtn}
-                  aria-label={`${member.name} on X`}
-                >
-                  <span className={styles.socialIconMask}>
-                    <span className={styles.socialIconTrack}>
-                      <span className={styles.socialIconGlyph}><XIcon /></span>
-                      <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
-                    </span>
-                  </span>
-                </a>
-                <a
-                  href={member.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialBtn}
-                  aria-label={`${member.name} on Instagram`}
-                >
-                  <span className={styles.socialIconMask}>
-                    <span className={styles.socialIconTrack}>
-                      <span className={styles.socialIconGlyph}><InstagramIcon /></span>
-                      <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
-                    </span>
-                  </span>
-                </a>
-                <a
-                  href={member.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialBtn}
-                  aria-label={`${member.name} on LinkedIn`}
-                >
-                  <span className={styles.socialIconMask}>
-                    <span className={styles.socialIconTrack}>
-                      <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
-                      <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
-                    </span>
-                  </span>
-                </a>
-              </div>
-
-              {/* Bottom-left name & role with yellow vertical bar */}
-              <div className={styles.cardFooter}>
-                <div className={styles.yellowBar} aria-hidden="true" />
-                <div className={styles.cardMeta}>
-                  <h3 className={styles.memberName}>{member.name}</h3>
-                  <p className={styles.memberRole}>{member.role}</p>
-                </div>
-              </div>
-            </motion.article>
+              member={member}
+              idx={idx}
+              prefersReduced={prefersReduced}
+            />
           ))}
         </div>
       </div>

@@ -13,11 +13,11 @@ interface HeaderProps {
 }
 
 const SERVICE_ITEMS = [
-  { label: "Gym", href: "#service-gym" },
-  { label: "Yoga", href: "#service-yoga" },
-  { label: "Kickfit", href: "#service-kickfit" },
-  { label: "Group-X", href: "#service-group-x" },
-  { label: "Swimming", href: "#service-swimming" },
+  { label: "Gym", href: "/#service-gym" },
+  { label: "Yoga", href: "/#service-yoga" },
+  { label: "Kickfit", href: "/#service-kickfit" },
+  { label: "Group-X", href: "/#service-group-x" },
+  { label: "Swimming", href: "/#service-swimming" },
 ];
 
 const DROPDOWN_SPRING = {
@@ -179,10 +179,10 @@ export function Header({ variant }: HeaderProps) {
 
             <nav className={styles.navBar} aria-label="Main navigation">
               <div className={styles.navMenu}>
-                <Link href="#hero-section" className={styles.navLink}>
+                <Link href="/" className={styles.navLink}>
                   Home
                 </Link>
-                <Link href="#feature-1" className={styles.navLink}>
+                <Link href="/about-us" className={styles.navLink}>
                   About us
                 </Link>
 
@@ -245,10 +245,10 @@ export function Header({ variant }: HeaderProps) {
                   </AnimatePresence>
                 </div>
 
-                <Link href="#blog" className={styles.navLink}>
+                <Link href="/#blog" className={styles.navLink}>
                   Blog
                 </Link>
-                <Link href="#all-branchs" className={styles.navLink}>
+                <Link href="/#all-branchs" className={styles.navLink}>
                   Contact us
                 </Link>
               </div>
@@ -256,7 +256,7 @@ export function Header({ variant }: HeaderProps) {
               <div className={styles.ctaSlot}>
                 <PrimaryButton
                   label="Try for FREE"
-                  href="#sign-up"
+                  href="/#sign-up"
                   showIcon={false}
                   className={styles.headerCta}
                 />
@@ -321,7 +321,7 @@ export function Header({ variant }: HeaderProps) {
                   aria-label="Mobile navigation"
                 >
                   <Link
-                    href="#hero-section"
+                    href="/"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -330,7 +330,7 @@ export function Header({ variant }: HeaderProps) {
                   <div className={styles.mobileDivider} />
 
                   <Link
-                    href="#feature-1"
+                    href="/about-us"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -358,7 +358,7 @@ export function Header({ variant }: HeaderProps) {
                   <div className={styles.mobileDivider} />
 
                   <Link
-                    href="#blog"
+                    href="/#blog"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -367,7 +367,7 @@ export function Header({ variant }: HeaderProps) {
                   <div className={styles.mobileDivider} />
 
                   <Link
-                    href="#all-branchs"
+                    href="/#all-branchs"
                     className={styles.mobileNavLink}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -378,7 +378,7 @@ export function Header({ variant }: HeaderProps) {
                 <div className={styles.mobileCtaWrap}>
                   <PrimaryButton
                     label="Try for FREE"
-                    href="#sign-up"
+                    href="/#sign-up"
                     showIcon={false}
                     fullWidth
                     className={styles.mobileCtaBtn}
