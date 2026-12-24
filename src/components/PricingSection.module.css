@@ -9,37 +9,58 @@
   overflow: hidden;
 }
 
-/* Faint Olive Dollar Watermarks */
-.dollarLeft,
-.dollarCenter,
-.dollarRight {
+/* Faint Olive Dollar Watermarks (Space Grotesk) */
+.bgDollars {
   position: absolute;
-  font-family: var(--font-display);
-  font-weight: 900;
-  color: rgba(62, 57, 9, 0.35);
+  inset: 0;
   pointer-events: none;
-  user-select: none;
-  line-height: 1;
   z-index: 0;
+  overflow: hidden;
+  opacity: 0.1;
 }
 
-.dollarLeft {
-  font-size: 380px;
-  left: 6%;
-  top: 70px;
+.dollarTopLeft,
+.dollarTopCenter,
+.dollarTopRight,
+.dollarBottomLeft,
+.dollarBottomRight {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(239, 217, 21);
+  user-select: none;
 }
 
-.dollarCenter {
-  font-size: 460px;
+.dollarTopLeft {
+  font-size: 315.76px;
+  left: 15.4%;
+  top: 7px;
+}
+
+.dollarTopCenter {
+  font-size: 498.65px;
   left: 50%;
-  top: 30px;
   transform: translateX(-50%);
+  top: -187px;
 }
 
-.dollarRight {
-  font-size: 380px;
-  right: 6%;
-  top: 70px;
+.dollarTopRight {
+  font-size: 335.76px;
+  left: 68.7%;
+  top: -9px;
+}
+
+.dollarBottomLeft {
+  font-size: 315.76px;
+  left: 22.7%;
+  top: 668px;
+}
+
+.dollarBottomRight {
+  font-size: 315.76px;
+  left: 56.5%;
+  top: 643px;
 }
 
 .inner {
@@ -201,11 +222,11 @@
 /* 3 Plan Cards Grid */
 .cardsGrid {
   width: 100%;
-  display: flex;
-  flex-direction: row;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  justify-content: center;
-  gap: 24px;
+  gap: 32px;
   margin-top: 16px;
 }
 
@@ -482,8 +503,8 @@
   }
 
   .cardsGrid {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
     gap: 24px;
   }
 

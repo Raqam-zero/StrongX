@@ -212,9 +212,14 @@ export function PricingSection() {
       data-section="pricing"
       aria-label="Pricing"
     >
-      <span className={styles.dollarLeft} aria-hidden="true">$</span>
-      <span className={styles.dollarCenter} aria-hidden="true">$</span>
-      <span className={styles.dollarRight} aria-hidden="true">$</span>
+      {/* Faint Olive Dollar Watermarks (Space Grotesk, matching reference positions & sizes) */}
+      <div className={styles.bgDollars} aria-hidden="true">
+        <span className={styles.dollarTopLeft}>$</span>
+        <span className={styles.dollarTopCenter}>$</span>
+        <span className={styles.dollarTopRight}>$</span>
+        <span className={styles.dollarBottomLeft}>$</span>
+        <span className={styles.dollarBottomRight}>$</span>
+      </div>
 
       <div className={styles.inner}>
         <motion.h3
