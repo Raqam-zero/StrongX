@@ -2,7 +2,7 @@
 
 import React from "react";
 import { getImageProps } from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
@@ -98,6 +98,9 @@ const SOCIAL_LINKS = [
 ];
 
 export function HeroSection() {
+  const prefersReduced = useReducedMotion();
+  const initialVariant = prefersReduced ? false : HERO_INITIAL;
+
   const common = {
     alt: "StrongX athlete training with cable rope in gym",
     sizes: "100vw",
@@ -166,22 +169,24 @@ export function HeroSection() {
             <div className={styles.badgeGroup}>
               <motion.div
                 className={styles.badgeOuter}
-                initial={HERO_INITIAL}
+                initial={initialVariant}
                 animate={HERO_ANIMATE}
                 transition={springDelay(0.1)}
               >
-                <motion.div
-                  aria-hidden="true"
-                  className={styles.badgeShimmer}
-                  animate={{ background: BADGE_SHIMMER_FRAMES }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    repeatType: "loop",
-                    ease: "linear",
-                    times: [0, 0.25, 0.5, 0.75, 1],
-                  }}
-                />
+                {!prefersReduced && (
+                  <motion.div
+                    aria-hidden="true"
+                    className={styles.badgeShimmer}
+                    animate={{ background: BADGE_SHIMMER_FRAMES }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      repeatType: "loop",
+                      ease: "linear",
+                      times: [0, 0.25, 0.5, 0.75, 1],
+                    }}
+                  />
+                )}
                 <div className={styles.badgeInner}>
                   <span className={styles.badgeText}>
                     Trusted by 100k+ clients
@@ -192,7 +197,7 @@ export function HeroSection() {
               <h1 className={styles.headline}>
                 <motion.span
                   className={`${styles.headlineLine} ${styles.headlineWhite}`}
-                  initial={HERO_INITIAL}
+                  initial={initialVariant}
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.2)}
                 >
@@ -200,7 +205,7 @@ export function HeroSection() {
                 </motion.span>
                 <motion.span
                   className={`${styles.headlineLine} ${styles.headlineYellow}`}
-                  initial={HERO_INITIAL}
+                  initial={initialVariant}
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.3)}
                 >
@@ -208,7 +213,7 @@ export function HeroSection() {
                 </motion.span>
                 <motion.span
                   className={`${styles.headlineLine} ${styles.headlineWhite}`}
-                  initial={HERO_INITIAL}
+                  initial={initialVariant}
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.4)}
                 >
@@ -219,7 +224,7 @@ export function HeroSection() {
 
             <motion.p
               className={styles.subtitle}
-              initial={HERO_INITIAL}
+              initial={initialVariant}
               animate={HERO_ANIMATE}
               transition={springDelay(0.5)}
             >
@@ -231,7 +236,7 @@ export function HeroSection() {
 
           <motion.div
             className={styles.ctaWrap}
-            initial={HERO_INITIAL}
+            initial={initialVariant}
             animate={HERO_ANIMATE}
             transition={springDelay(0.6)}
           >
@@ -239,6 +244,7 @@ export function HeroSection() {
               label="See more"
               href="#our-services"
               showIcon={true}
+              rollOnHover={true}
               className={styles.heroCtaBtn}
             />
           </motion.div>

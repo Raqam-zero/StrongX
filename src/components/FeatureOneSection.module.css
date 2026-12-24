@@ -1,0 +1,290 @@
+.section {
+  width: 100%;
+  background-color: var(--color-black);
+  padding: 24px 0 88px;
+  scroll-margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  overflow: hidden;
+}
+
+.headerBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.heading {
+  width: 100%;
+  max-width: 752px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 130%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-yellow);
+}
+
+.subtext {
+  width: 100%;
+  max-width: 524px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 160%;
+  text-align: center;
+  color: var(--color-off-white);
+}
+
+/* 4 Counters */
+.statsRow {
+  width: 1080px;
+  max-width: calc(100% - 80px);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 192px;
+}
+
+.statsPair {
+  flex: 1 0 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.statNumber {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-yellow);
+  white-space: nowrap;
+}
+
+.statLabel {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 160%;
+  text-align: center;
+  color: var(--color-off-white);
+  white-space: nowrap;
+}
+
+/* Image Carousel */
+.carouselViewport {
+  position: relative;
+  width: 1080px;
+  max-width: calc(100% - 80px);
+  aspect-ratio: 1.77631579 / 1;
+  z-index: 1;
+  user-select: none;
+}
+
+.slidesTrack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.slideItem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+  touch-action: pan-y;
+}
+
+.slideImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+  pointer-events: none;
+}
+
+.arrowsLayer {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arrowBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  background-color: rgba(0, 0, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  border: none;
+  padding: 0;
+}
+
+.dotsContainer {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-radius: 50px;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 6px 5px;
+  z-index: 3;
+}
+
+.dotButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.dotCircle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgb(255, 255, 255);
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.dotActive {
+  opacity: 1;
+}
+
+/* Tablet (810px - 1199px) */
+@media (max-width: 1199px) {
+  .section {
+    padding: 24px 0 40px;
+  }
+
+  .statsRow {
+    width: 746px;
+    max-width: calc(100% - 64px);
+    gap: 80px;
+  }
+
+  .statNumber {
+    font-size: 36px;
+    line-height: 130%;
+  }
+
+  .carouselViewport {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: unset;
+    height: 456px;
+  }
+}
+
+/* Mobile (<= 809px) */
+@media (max-width: 809px) {
+  .section {
+    padding: 24px 0 24px;
+    gap: 40px;
+  }
+
+  .headerBlock {
+    padding: 0 16px;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 120%;
+  }
+
+  .subtext {
+    font-size: 16px;
+    line-height: 180%;
+  }
+
+  .statsRow {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .statsPair {
+    width: 100%;
+    flex: none;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .statItem {
+    width: 130px;
+    justify-content: flex-start;
+  }
+
+  .statLabel {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .carouselViewport {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: unset;
+    height: 220px;
+  }
+
+  .arrowsLayer {
+    display: none;
+  }
+
+  .dotsContainer {
+    bottom: 4px;
+    padding: 4px;
+  }
+
+  .dotButton {
+    padding: 4px;
+  }
+
+  .dotCircle {
+    width: 8px;
+    height: 8px;
+  }
+}

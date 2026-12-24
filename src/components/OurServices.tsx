@@ -1,0 +1,236 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import Image, { getImageProps } from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import styles from "./OurServices.module.css";
+
+interface ServiceItem {
+  id: string;
+  label: string;
+  href: string;
+  src: string;
+  mobileSrc?: string;
+  width: number;
+  height: number;
+  mobileWidth?: number;
+  mobileHeight?: number;
+  objectPosition?: string;
+  delay: number;
+}
+
+const SERVICES: ServiceItem[] = [
+  {
+    id: "service-gym",
+    label: "GYM",
+    href: "#service-gym",
+    src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
+    width: 2000,
+    height: 1334,
+    mobileSrc: "/images/8pjYdTm9Om62CflNUsF8dHqkrlQ.png",
+    mobileWidth: 1620,
+    mobileHeight: 1334,
+    objectPosition: "60% 47.4%",
+    delay: 0.3,
+  },
+  {
+    id: "service-yoga",
+    label: "YOGA",
+    href: "#service-yoga",
+    src: "/images/LqURARtPkDasnz8xNZRw6V7LVc.png",
+    width: 989,
+    height: 1033,
+    objectPosition: "50% 50%",
+    delay: 0.4,
+  },
+  {
+    id: "service-kickfit",
+    label: "KICKFIT",
+    href: "#service-kickfit",
+    src: "/images/ZiSz1ONCwWlZSSTVgpW4sZm1hI.png",
+    width: 714,
+    height: 1200,
+    objectPosition: "50% 50%",
+    delay: 0.5,
+  },
+  {
+    id: "service-group-x",
+    label: "GROUP-X",
+    href: "#service-group-x",
+    src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
+    width: 836,
+    height: 865,
+    objectPosition: "50% 50%",
+    delay: 0.6,
+  },
+  {
+    id: "service-swimming",
+    label: "SWIMMING",
+    href: "#service-swimming",
+    src: "/images/JrDw3jtgKjcQOYfgKW5tggM5U.jpg",
+    width: 1902,
+    height: 3000,
+    objectPosition: "50% 50%",
+    delay: 0.7,
+  },
+];
+
+function springDelay(delay: number) {
+  return {
+    type: "spring" as const,
+    stiffness: 100,
+    damping: 30,
+    mass: 1,
+    delay,
+  };
+}
+
+function ServiceColumn({
+  service,
+  prefersReduced,
+}: {
+  service: ServiceItem;
+  prefersReduced: boolean | null;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  const renderImage = () => {
+    if (service.mobileSrc && service.mobileWidth && service.mobileHeight) {
+      const {
+        props: { srcSet: desktopSrcSet },
+      } = getImageProps({
+        alt: service.label,
+        src: service.src,
+        width: service.width,
+        height: service.height,
+        sizes: "(min-width: 810px) 20vw, 100vw",
+      });
+
+      const {
+        props: { srcSet: mobileSrcSet, ...mobileRest },
+      } = getImageProps({
+        alt: service.label,
+        src: service.mobileSrc,
+        width: service.mobileWidth,
+        height: service.mobileHeight,
+        sizes: "(min-width: 810px) 20vw, 100vw",
+      });
+
+      return (
+        <picture className={styles.picture}>
+          <source media="(min-width: 810px)" srcSet={desktopSrcSet} />
+          <img
+            {...mobileRest}
+            srcSet={mobileSrcSet}
+            alt={service.label}
+            className={styles.image}
+            style={{ objectPosition: service.objectPosition }}
+          />
+        </picture>
+      );
+    }
+
+    return (
+      <Image
+        src={service.src}
+        alt={service.label}
+        width={service.width}
+        height={service.height}
+        sizes="(min-width: 810px) 20vw, 100vw"
+        className={styles.image}
+        style={{ objectPosition: service.objectPosition }}
+      />
+    );
+  };
+
+  return (
+    <motion.div
+      id={service.id}
+      className={styles.columnOuter}
+      initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={springDelay(service.delay)}
+    >
+      <Link
+        href={service.href}
+        className={styles.columnLink}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <motion.div
+          className={styles.imageWrap}
+          animate={{ scale: !prefersReduced && hovered ? 1.07 : 1 }}
+          transition={{
+            type: "spring",
+            stiffness: 700,
+            damping: 60,
+            mass: 1,
+          }}
+        >
+          {renderImage()}
+        </motion.div>
+
+        <motion.div
+          className={styles.overlay}
+          aria-hidden="true"
+          animate={{ opacity: hovered ? 0.28 : 0.4 }}
+          transition={{
+            type: "spring",
+            stiffness: 700,
+            damping: 60,
+            mass: 1,
+          }}
+        />
+
+        <span className={styles.label}>{service.label}</span>
+      </Link>
+    </motion.div>
+  );
+}
+
+export function OurServices() {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <section
+      id="our-services"
+      className={styles.section}
+      aria-label="Our services"
+    >
+      <div className={styles.headerBlock}>
+        <motion.h2
+          className={styles.heading}
+          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={springDelay(0.1)}
+        >
+          Our services
+        </motion.h2>
+
+        <motion.p
+          className={styles.subtext}
+          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={springDelay(0.2)}
+        >
+          StrongX offers 5 popular services to help you make comfortable choices
+          that suit your needs.
+        </motion.p>
+      </div>
+
+      <div className={styles.columns}>
+        {SERVICES.map((service) => (
+          <ServiceColumn
+            key={service.id}
+            service={service}
+            prefersReduced={prefersReduced}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

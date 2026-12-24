@@ -39,6 +39,29 @@
   color: rgb(18, 18, 18);
 }
 
+.rollViewport {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  height: 28px;
+  line-height: 28px;
+}
+
+.rollText,
+.rollTextDuplicate {
+  display: block;
+  color: rgb(18, 18, 18);
+  line-height: 28px;
+}
+
+.rollTextDuplicate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
 .iconWrap {
   display: inline-flex;
   align-items: center;

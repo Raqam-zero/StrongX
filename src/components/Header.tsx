@@ -13,11 +13,11 @@ interface HeaderProps {
 }
 
 const SERVICE_ITEMS = [
-  { label: "Gym", href: "#our-services" },
-  { label: "Yoga", href: "#our-services" },
-  { label: "Kickfit", href: "#our-services" },
-  { label: "Group-X", href: "#our-services" },
-  { label: "Swimming", href: "#our-services" },
+  { label: "Gym", href: "#service-gym" },
+  { label: "Yoga", href: "#service-yoga" },
+  { label: "Kickfit", href: "#service-kickfit" },
+  { label: "Group-X", href: "#service-group-x" },
+  { label: "Swimming", href: "#service-swimming" },
 ];
 
 const DROPDOWN_SPRING = {
@@ -39,11 +39,33 @@ export function Header({ variant }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openServices = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServices = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setServicesOpen(false);
+    }, 120);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (variant !== "sticky") return;
     function onScroll() {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY >= 50);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -164,11 +186,24 @@ export function Header({ variant }: HeaderProps) {
                   About us
                 </Link>
 
-                <div className={styles.servicesWrap} ref={servicesRef}>
+                <div
+                  className={styles.servicesWrap}
+                  ref={servicesRef}
+                  onMouseEnter={openServices}
+                  onMouseLeave={scheduleCloseServices}
+                  onBlur={(e) => {
+                    if (
+                      !servicesRef.current?.contains(e.relatedTarget as Node)
+                    ) {
+                      setServicesOpen(false);
+                    }
+                  }}
+                >
                   <button
                     type="button"
                     className={styles.servicesTrigger}
                     onClick={() => setServicesOpen((prev) => !prev)}
+                    onFocus={openServices}
                     aria-expanded={servicesOpen}
                     aria-haspopup="menu"
                   >

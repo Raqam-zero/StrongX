@@ -1,0 +1,138 @@
+.section {
+  width: 100%;
+  padding: 40px 0 0;
+  scroll-margin-top: 64px;
+  background-color: var(--color-black);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.ribbon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.whiteRibbon {
+  background-color: var(--color-white);
+  z-index: 1;
+  transform: translate(-50%, -50%) rotate(5deg);
+}
+
+.yellowRibbon {
+  background-color: var(--color-yellow);
+  z-index: 2;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+
+.track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.trackStatic {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: max-content;
+}
+
+.half {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sequence {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  height: 64px;
+  padding-left: 48px;
+  flex-shrink: 0;
+}
+
+.itemText {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 140%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: rgb(13, 13, 13);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background-color: rgb(13, 13, 13);
+  flex-shrink: 0;
+}
+
+/* Tablet (810px - 1199px) */
+@media (max-width: 1199px) {
+  .stage {
+    height: 152px;
+  }
+
+  .ribbon {
+    height: 56px;
+  }
+
+  .whiteRibbon {
+    transform: translate(-50%, -50%) rotate(6deg);
+  }
+
+  .yellowRibbon {
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+}
+
+/* Mobile (<= 809px) */
+@media (max-width: 809px) {
+  .section {
+    padding: 24px 0 0;
+  }
+
+  .stage {
+    height: 144px;
+  }
+
+  .ribbon {
+    width: 120%;
+    height: 48px;
+  }
+
+  .whiteRibbon {
+    transform: translate(-50%, -50%) rotate(10deg);
+  }
+
+  .yellowRibbon {
+    transform: translate(-50%, -50%) rotate(-10deg);
+  }
+}

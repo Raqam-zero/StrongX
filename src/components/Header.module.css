@@ -14,7 +14,6 @@
   left: 0;
   z-index: 30;
   border-bottom: 1px solid var(--color-surface);
-  transition: opacity 0.2s var(--ease-framer);
 }
 
 @media (min-width: 1200px) {
@@ -228,9 +227,10 @@
 
 .dropdownPositioner {
   position: absolute;
-  top: calc(100% + 10px);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
+  padding-top: 10px;
   z-index: 60;
 }
 

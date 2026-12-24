@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     ".local/**",
     ".config/**",
     ".npm/**",
+    "Raqam-zero/**",
   ]),
 ]);
 
