@@ -191,6 +191,24 @@ function TrainerCard({
   setActiveCardId: React.Dispatch<React.SetStateAction<string | null>>;
 }) {
   const isOpen = activeCardId === trainer.id;
+  const photoBoxRef = useRef<HTMLDivElement>(null);
+  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(
+    null
+  );
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = photoBoxRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = Math.max(
+      -16,
+      Math.min(rect.width - 180, e.clientX - rect.left + 16)
+    );
+    const y = Math.max(
+      16,
+      Math.min(rect.height - 140, e.clientY - rect.top + 16)
+    );
+    setCursorPos({ x, y });
+  };
 
   return (
     <motion.article
@@ -204,15 +222,20 @@ function TrainerCard({
         delay: trainer.delay,
       }}
       onMouseEnter={() => setActiveCardId(trainer.id)}
-      onMouseLeave={() =>
-        setActiveCardId((prev) => (prev === trainer.id ? null : prev))
-      }
+      onMouseLeave={() => {
+        setActiveCardId((prev) => (prev === trainer.id ? null : prev));
+        setCursorPos(null);
+      }}
       onClick={() =>
         setActiveCardId((prev) => (prev === trainer.id ? null : trainer.id))
       }
       data-trainer-card={trainer.id}
     >
-      <div className={styles.photoBox}>
+      <div
+        ref={photoBoxRef}
+        className={styles.photoBox}
+        onMouseMove={handleMouseMove}
+      >
         <div className={styles.photoInner}>
           {/* Social links top-left */}
           <div className={styles.socialRail}>
@@ -263,16 +286,21 @@ function TrainerCard({
           />
         </div>
 
-        {/* Hover / Tap Yellow Bio Card */}
+        {/* Hover / Tap Yellow Bio Card (follows mouse cursor on hover) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               className={styles.infoCard}
               role="region"
               aria-label={`${trainer.hoverName} details`}
-              initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.94 }}
+              style={
+                cursorPos
+                  ? { left: cursorPos.x, top: cursorPos.y, bottom: "auto" }
+                  : undefined
+              }
+              initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 300, damping: 40 }}
             >
               <InfoCardWatermark />

@@ -8,10 +8,11 @@
 
 .watermark {
   position: absolute;
-  right: -40px;
-  bottom: -20px;
-  width: 436px;
-  height: 377px;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 460px;
+  height: 398px;
   color: rgb(232, 213, 44);
   pointer-events: none;
   user-select: none;

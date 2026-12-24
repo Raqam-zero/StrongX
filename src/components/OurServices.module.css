@@ -1,4 +1,6 @@
 .section {
+  position: relative;
+  z-index: 1;
   width: 100%;
   background-color: var(--color-black);
   padding: 48px 0 64px;

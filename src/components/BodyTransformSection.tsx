@@ -247,6 +247,16 @@ export function BodyTransformSection() {
       data-section="body-transform"
       aria-label="Student transformations"
     >
+      {/* Full-width faint StrongX Watermark */}
+      <Image
+        src="/images/5kkBdwI23n9LYVUgusefmERsHU.png"
+        width={3228}
+        height={2848}
+        alt=""
+        aria-hidden="true"
+        className={styles.watermark}
+      />
+
       <motion.h3
         className={styles.heading}
         initial={prefersReduced ? false : { opacity: 0, y: 104 }}
@@ -297,16 +307,6 @@ export function BodyTransformSection() {
                   className={styles.slide}
                   aria-hidden={idx !== trackIndex}
                 >
-                  {/* Faint StrongX Watermark behind left stats column */}
-                  <Image
-                    src="/images/5kkBdwI23n9LYVUgusefmERsHU.png"
-                    width={3228}
-                    height={2848}
-                    alt=""
-                    aria-hidden="true"
-                    className={styles.watermark}
-                  />
-
                   <div className={styles.slideRow}>
                     {/* Left Data Block */}
                     <div className={styles.statsCol}>

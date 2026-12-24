@@ -166,14 +166,13 @@ function RollingPlanButton({
       rel="noopener noreferrer"
       className={variant === "olive" ? styles.planBtnOlive : styles.planBtnBlack}
     >
-      <span className={styles.rollMask}>
-        <span className={styles.rollInner}>
-          <span className={styles.rollLine}>
-            {label} <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-          </span>
-          <span className={styles.rollLine} aria-hidden="true">
-            {label} <ArrowRight size={16} strokeWidth={2.2} />
-          </span>
+      <span className={styles.btnLabel}>{label}</span>
+      <span className={styles.arrowMask} aria-hidden="true">
+        <span className={styles.arrowPrimary}>
+          <ArrowRight size={16} strokeWidth={2.2} />
+        </span>
+        <span className={styles.arrowSecondary}>
+          <ArrowRight size={16} strokeWidth={2.2} />
         </span>
       </span>
     </a>

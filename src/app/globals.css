@@ -30,6 +30,9 @@
   --radius-md: 8px;
   --radius-pill: 40px;
 
+  /* Layout */
+  --container-max: 1200px;
+
   /* Motion Timing */
   --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
 }

@@ -264,7 +264,14 @@ export function HeroSection() {
                 aria-label={item.name}
                 className={styles.socialIconLink}
               >
-                {item.svg}
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}>{item.svg}</span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true">
+                      {item.svg}
+                    </span>
+                  </span>
+                </span>
               </a>
             ))}
           </div>

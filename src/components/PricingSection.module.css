@@ -387,43 +387,66 @@
   color: var(--color-white);
 }
 
-.rollMask {
-  position: relative;
-  display: block;
-  height: 24px;
+.btnLabel {
+  display: inline-block;
   line-height: 24px;
-  overflow: hidden;
 }
 
-.rollInner {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.35s cubic-bezier(0.44, 0, 0.56, 1);
-}
-
-.rollLine {
+.arrowMask {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 24px;
-  line-height: 24px;
-  white-space: nowrap;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.planBtnOlive:hover .rollInner,
-.planBtnOlive:focus-visible .rollInner,
-.planBtnBlack:hover .rollInner,
-.planBtnBlack:focus-visible .rollInner {
-  transform: translateY(-24px);
+.arrowPrimary,
+.arrowSecondary {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrowPrimary {
+  transform: translateX(0%);
+}
+
+.arrowSecondary {
+  transform: translateX(-125%);
+}
+
+.planBtnOlive:hover .arrowPrimary,
+.planBtnOlive:focus-visible .arrowPrimary,
+.planBtnBlack:hover .arrowPrimary,
+.planBtnBlack:focus-visible .arrowPrimary {
+  transform: translateX(125%);
+}
+
+.planBtnOlive:hover .arrowSecondary,
+.planBtnOlive:focus-visible .arrowSecondary,
+.planBtnBlack:hover .arrowSecondary,
+.planBtnBlack:focus-visible .arrowSecondary {
+  transform: translateX(0%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rollInner {
+  .arrowPrimary,
+  .arrowSecondary {
     transition: none;
   }
-  .planBtnOlive:hover .rollInner,
-  .planBtnBlack:hover .rollInner {
-    transform: none;
+  .planBtnOlive:hover .arrowPrimary,
+  .planBtnBlack:hover .arrowPrimary {
+    transform: translateX(0%);
+  }
+  .planBtnOlive:hover .arrowSecondary,
+  .planBtnBlack:hover .arrowSecondary {
+    transform: translateX(-125%);
   }
 }
 

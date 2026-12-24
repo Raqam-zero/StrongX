@@ -62,8 +62,9 @@
 
 .watermark {
   position: absolute;
-  left: -360px;
-  top: -63px;
+  left: -180px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 844px;
   height: auto;
   aspect-ratio: 3228 / 2848;

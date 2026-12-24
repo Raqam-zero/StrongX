@@ -230,13 +230,49 @@
   background-color: transparent;
   transform: rotate(-90deg);
   flex-shrink: 0;
-  transition: background-color 0.2s var(--ease-framer), color 0.2s var(--ease-framer);
+  transition: color 0.25s var(--ease-framer);
+}
+
+.socialIconMask {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+}
+
+.socialIconTrack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.socialIconGlyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
 .socialIconLink:hover,
 .socialIconLink:focus-visible {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  color: var(--color-yellow);
+}
+
+.socialIconLink:hover .socialIconTrack,
+.socialIconLink:focus-visible .socialIconTrack {
+  transform: translateY(-24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialIconTrack {
+    transition: none;
+  }
+  .socialIconLink:hover .socialIconTrack,
+  .socialIconLink:focus-visible .socialIconTrack {
+    transform: none;
+  }
 }
 
 /* Tablet (810px - 1199px) */
