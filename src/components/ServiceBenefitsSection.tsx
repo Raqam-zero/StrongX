@@ -138,7 +138,7 @@ export function ServiceBenefitsSection({
                 >
                   <Image
                     src={src}
-                    alt={`StrongX ${title} benefit ${i + 1}`}
+                    alt={`Power Gym ${title} benefit ${i + 1}`}
                     fill
                     sizes="(max-width: 1199px) 100vw, 576px"
                     className={styles.slideImage}

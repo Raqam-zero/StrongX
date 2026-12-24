@@ -47,7 +47,7 @@ export function Footer() {
         <div className={styles.columns}>
           {/* Column 1: Brand */}
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logoLink} aria-label="StrongX Home">
+            <Link href="/" className={styles.logoLink} aria-label="Power Gym Home">
               <StrongXLogo />
             </Link>
             <p className={styles.brandDesc}>
@@ -91,8 +91,8 @@ export function Footer() {
               </li>
               <li className={styles.contactRow}>
                 <Mail className={styles.contactIcon} size={16} aria-hidden="true" />
-                <a href="mailto:contact@strongx.com" className={styles.link}>
-                  contact@strongx.com
+                <a href="mailto:contact@powergym.com" className={styles.link}>
+                  contact@powergym.com
                 </a>
               </li>
               <li className={styles.contactRow}>
@@ -115,7 +115,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
-                aria-label="StrongX on X"
+                aria-label="Power Gym on X"
               >
                 <span className={styles.socialIconMask}>
                   <span className={styles.socialIconTrack}>
@@ -129,7 +129,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
-                aria-label="StrongX on Instagram"
+                aria-label="Power Gym on Instagram"
               >
                 <span className={styles.socialIconMask}>
                   <span className={styles.socialIconTrack}>
@@ -143,7 +143,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
-                aria-label="StrongX on LinkedIn"
+                aria-label="Power Gym on LinkedIn"
               >
                 <span className={styles.socialIconMask}>
                   <span className={styles.socialIconTrack}>
@@ -157,7 +157,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
-                aria-label="StrongX on YouTube"
+                aria-label="Power Gym on YouTube"
               >
                 <span className={styles.socialIconMask}>
                   <span className={styles.socialIconTrack}>

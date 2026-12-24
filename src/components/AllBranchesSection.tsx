@@ -22,7 +22,7 @@ interface BranchItem {
 const BRANCHES: BranchItem[] = [
   {
     id: "new-york",
-    name: "StrongX New York",
+    name: "Power Gym New York",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "159 Pioneer St, Brooklyn",
@@ -35,7 +35,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "washington",
-    name: "StrongX Washington",
+    name: "Power Gym Washington",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "2801 14th St NW, Washington",
@@ -48,7 +48,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "california",
-    name: "StrongX California",
+    name: "Power Gym California",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "28345 Industrial Blvd, Hayward",
@@ -61,7 +61,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "montana",
-    name: "StrongX Montana",
+    name: "Power Gym Montana",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "1921 Wichman Rd, Moore",
@@ -74,7 +74,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "arizona",
-    name: "StrongX Arizona",
+    name: "Power Gym Arizona",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "2043 S 3rd Dr, Phoenix",
@@ -87,7 +87,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "new-mexico",
-    name: "StrongX New Mexico",
+    name: "Power Gym New Mexico",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "HC 77 Box 1A, Budville",
@@ -100,7 +100,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "colorado",
-    name: "StrongX Colorado",
+    name: "Power Gym Colorado",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "1050 W Hampden Ave Ste 100",
@@ -113,7 +113,7 @@ const BRANCHES: BranchItem[] = [
   },
   {
     id: "texas",
-    name: "StrongX Texas",
+    name: "Power Gym Texas",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "V368+53 Las Colinas, Irving",
@@ -195,7 +195,7 @@ export function AllBranchesSection() {
       >
         <div className={styles.panel}>
           {/* Left: Scrollable branch cards */}
-          <div className={styles.branchList} role="listbox" aria-label="StrongX locations">
+          <div className={styles.branchList} role="listbox" aria-label="Power Gym locations">
             {BRANCHES.map((branch) => {
               const isSelected = branch.id === selectedBranch.id;
               return (

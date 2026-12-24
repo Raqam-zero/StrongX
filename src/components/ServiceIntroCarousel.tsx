@@ -157,7 +157,7 @@ export function ServiceIntroCarousel({
               >
                 <Image
                   src={src}
-                  alt={`StrongX ${title} showcase ${slideIdx + 1}`}
+                  alt={`Power Gym ${title} showcase ${slideIdx + 1}`}
                   fill
                   sizes="(min-width: 1200px) 1080px, 100vw"
                   className={styles.slideImage}

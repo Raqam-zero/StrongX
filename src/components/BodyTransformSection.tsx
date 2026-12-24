@@ -44,13 +44,13 @@ const SLIDES: TransformationSlide[] = [
       src: "/images/C1L73jv5kSygRY7CLsvDz5CD8.png",
       width: 1536,
       height: 1536,
-      alt: "David before training at StrongX",
+      alt: "David before training at Power Gym",
     },
     afterImage: {
       src: "/images/6SCzegXOUU039IxoWekc8Npd0A.png",
       width: 1536,
       height: 1536,
-      alt: "David after 9 weeks at StrongX",
+      alt: "David after 9 weeks at Power Gym",
     },
   },
   {
@@ -66,13 +66,13 @@ const SLIDES: TransformationSlide[] = [
       src: "/images/62A7xQmdViJaqb0zdQf0alCGBgE.png",
       width: 1453,
       height: 1536,
-      alt: "Jimmy before training at StrongX",
+      alt: "Jimmy before training at Power Gym",
     },
     afterImage: {
       src: "/images/DfZVAWUharKP1TLVdrdGLWV1Y.png",
       width: 1536,
       height: 1536,
-      alt: "Jimmy after 24 weeks at StrongX",
+      alt: "Jimmy after 24 weeks at Power Gym",
     },
   },
   {
@@ -88,13 +88,13 @@ const SLIDES: TransformationSlide[] = [
       src: "/images/1Qo2J0STBFnLSCmgXzgjSyQTF4.png",
       width: 1384,
       height: 1536,
-      alt: "Johnathan before training at StrongX",
+      alt: "Johnathan before training at Power Gym",
     },
     afterImage: {
       src: "/images/BmR2bK2QlcPCdG2Y7zi5uwQweIo.png",
       width: 1424,
       height: 1536,
-      alt: "Johnathan after 36 weeks at StrongX",
+      alt: "Johnathan after 36 weeks at Power Gym",
     },
   },
 ];
@@ -186,7 +186,7 @@ function RotatingCertificateBadge({
                 fill: "#ffffff",
               }}
             >
-              TRAINED BY STRONGX · TRAINED BY STRONGX
+              TRAINED BY POWER GYM · TRAINED BY POWER GYM
             </textPath>
           </text>
         </svg>
@@ -247,7 +247,7 @@ export function BodyTransformSection() {
       data-section="body-transform"
       aria-label="Student transformations"
     >
-      {/* Full-width faint StrongX Watermark */}
+      {/* Full-width faint Power Gym Watermark */}
       <Image
         src="/images/5kkBdwI23n9LYVUgusefmERsHU.png"
         width={3228}

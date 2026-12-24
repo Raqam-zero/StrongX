@@ -3734,7 +3734,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     hasBrandMarquee: true,
     areasHeading: "DIVERSE WORKOUT MACHINES TO SUIT ALL CUSTOMER NEEDS",
     areasSubtext:
-      "At StrongX, we provide a full range of workout machines, allowing customers to comfortably choose the exercises that best suit them.",
+      "At Power Gym, we provide a full range of workout machines, allowing customers to comfortably choose the exercises that best suit them.",
     areasBgImage: "/images/oYpXgSOOmf03zfwW0aPbyt0iC4.jpg",
     areas: [
       {

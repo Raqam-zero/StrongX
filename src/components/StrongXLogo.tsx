@@ -59,7 +59,7 @@ export function StrongXLogo({ compact = false }: StrongXLogoProps) {
           whiteSpace: "nowrap",
         }}
       >
-        StrongX
+        Power Gym
       </span>
     </span>
   );

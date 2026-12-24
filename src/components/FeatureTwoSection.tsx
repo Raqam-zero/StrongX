@@ -42,19 +42,19 @@ const FACILITY_IMAGES = [
     src: "/images/ZRkgdTk7bfC1Hb0kDHPt7vPLqOk.png",
     width: 1280,
     height: 853,
-    alt: "StrongX modern gym floor with strength machines",
+    alt: "Power Gym modern gym floor with strength machines",
   },
   {
     src: "/images/LBvpiw960P7eEQsfPGn4gM6p5s.png",
     width: 1440,
     height: 1080,
-    alt: "StrongX luxury locker and shower vanity area",
+    alt: "Power Gym luxury locker and shower vanity area",
   },
   {
     src: "/images/hhJrVbRqcHPwU6qm1bxtCr1NuXY.png",
     width: 3000,
     height: 2250,
-    alt: "StrongX wooden sauna room",
+    alt: "Power Gym wooden sauna room",
   },
 ];
 

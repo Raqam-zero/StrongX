@@ -26,8 +26,8 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "william-johnson",
     name: "WILLIAM JOHNSON",
-    role: "CEO of StrongX",
-    bio: "William founded StrongX with a vision to build welcoming, high-performance fitness communities across the United States.",
+    role: "CEO of Power Gym",
+    bio: "William founded Power Gym with a vision to build welcoming, high-performance fitness communities across the United States.",
     image: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
     xUrl: "https://twitter.com/",
     instagramUrl: "https://www.instagram.com/",
@@ -36,7 +36,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "james-smith",
     name: "JAMES SMITH",
-    role: "Head Coach of StrongX",
+    role: "Head Coach of Power Gym",
     bio: "James leads our coaching standards and personalized training programs with over 12 years of strength and conditioning experience.",
     image: "/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg",
     xUrl: "https://twitter.com/",
@@ -46,7 +46,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "emma-davis",
     name: "EMMA DAVIS",
-    role: "Nutritionist of StrongX",
+    role: "Nutritionist of Power Gym",
     bio: "Emma designs sustainable nutrition plans tailored to each member's training goals, recovery, and everyday lifestyle.",
     image: "/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg",
     xUrl: "https://twitter.com/",
@@ -260,7 +260,7 @@ export function OurTeamSection() {
             OUR TEAM
           </h2>
           <p className={styles.subtext}>
-            Meet our passionate team, who have been with StrongX since the very
+            Meet our passionate team, who have been with Power Gym since the very
             beginning.
           </p>
         </motion.div>

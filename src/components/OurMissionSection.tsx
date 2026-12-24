@@ -19,23 +19,23 @@ function CommunityInstagramIcon() {
 const MISSION_SLIDES = [
   {
     src: "/images/uN6mczPo2gabHReMmO5cKBhbU.png",
-    alt: "StrongX personalized training with resistance band",
+    alt: "Power Gym personalized training with resistance band",
   },
   {
     src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
-    alt: "StrongX modern gym workout",
+    alt: "Power Gym modern gym workout",
   },
   {
     src: "/images/g6miVJN8rT1ZehSYPVkuGNXTck.png",
-    alt: "StrongX group yoga class",
+    alt: "Power Gym group yoga class",
   },
   {
     src: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
-    alt: "StrongX kickfit training",
+    alt: "Power Gym kickfit training",
   },
   {
     src: "/images/tPwLBM9InE21A02iH6qGPQahPM.png",
-    alt: "StrongX swimming pool",
+    alt: "Power Gym swimming pool",
   },
 ];
 

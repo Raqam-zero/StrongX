@@ -7,9 +7,9 @@ import { AllBranchesSection } from "@/components/AllBranchesSection";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact Us | StrongX",
+  title: "Contact Us | Power Gym",
   description:
-    "Get in touch with StrongX. Send us your questions or feedback, find us on the map, or browse all 8 StrongX branches across the United States.",
+    "Get in touch with Power Gym. Send us your questions or feedback, find us on the map, or browse all 8 Power Gym branches across the United States.",
 };
 
 export default function ContactUsPage() {

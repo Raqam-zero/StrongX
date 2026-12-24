@@ -21,7 +21,7 @@ interface BranchDot {
 const MAP_DOTS: BranchDot[] = [
   {
     id: "washington",
-    name: "StrongX Washington",
+    name: "Power Gym Washington",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "2801 14th St NW, Washington",
@@ -32,7 +32,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "california",
-    name: "StrongX California",
+    name: "Power Gym California",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "28345 Industrial Blvd, Hayward",
@@ -42,7 +42,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "montana",
-    name: "StrongX Montana",
+    name: "Power Gym Montana",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "1921 Wichman Rd, Moore",
@@ -53,7 +53,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "arizona",
-    name: "StrongX Arizona",
+    name: "Power Gym Arizona",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "2043 S 3rd Dr, Phoenix",
@@ -63,7 +63,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "colorado",
-    name: "StrongX Colorado",
+    name: "Power Gym Colorado",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "1050 W Hampden Ave Ste 100",
@@ -73,7 +73,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "new-mexico",
-    name: "StrongX New Mexico",
+    name: "Power Gym New Mexico",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "HC 77 Box 1A, Budville",
@@ -83,7 +83,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "texas",
-    name: "StrongX Texas",
+    name: "Power Gym Texas",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "V368+53 Las Colinas, Irving",
@@ -93,7 +93,7 @@ const MAP_DOTS: BranchDot[] = [
   },
   {
     id: "new-york",
-    name: "StrongX New York",
+    name: "Power Gym New York",
     phone: "+259 (0) 256 215",
     telHref: "tel:+2590256215",
     address: "159 Pioneer St, Brooklyn",
@@ -136,7 +136,7 @@ export function AboutBranchesMapSection() {
         >
           <Image
             src="/images/w7mvBMur7SwicQrVQAWzF5enAl8.png"
-            alt="StrongX 8 branches across the United States"
+            alt="Power Gym 8 branches across the United States"
             width={1120}
             height={701}
             sizes="(max-width: 1199px) 100vw, 1120px"

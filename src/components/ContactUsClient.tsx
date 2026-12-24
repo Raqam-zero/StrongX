@@ -139,13 +139,13 @@ export function ContactUsClient() {
                 </div>
               </a>
 
-              <a href="mailto:contact@strongx.com" className={styles.infoCard}>
+              <a href="mailto:contact@powergym.com" className={styles.infoCard}>
                 <div className={styles.iconWrap} aria-hidden="true">
                   <Mail size={28} strokeWidth={1.6} />
                 </div>
                 <div className={styles.cardText}>
                   <span className={styles.cardLabel}>Email adress</span>
-                  <span className={styles.cardValue}>contact@strongx.com</span>
+                  <span className={styles.cardValue}>contact@powergym.com</span>
                 </div>
               </a>
 
@@ -180,7 +180,7 @@ export function ContactUsClient() {
 
           <div className={styles.mapWrap}>
             <iframe
-              title="StrongX Main Location Map"
+              title="Power Gym Main Location Map"
               src="https://maps.google.com/maps?q=40.652886%2C%20-73.831144&z=15&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

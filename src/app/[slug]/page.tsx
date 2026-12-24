@@ -32,10 +32,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICE_PAGES[slug as ServiceSlug];
   if (!service) {
-    return { title: "Service Not Found | StrongX" };
+    return { title: "Service Not Found | Power Gym" };
   }
   return {
-    title: `${service.title} | StrongX`,
+    title: `${service.title} | Power Gym`,
     description: service.introDescription,
   };
 }

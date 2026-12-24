@@ -14,33 +14,33 @@ export interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-prices",
-    question: "I need consultation about the prices of StrongX's services?",
+    question: "I need consultation about the prices of Power Gym's services?",
     answer:
-      "For consultation regarding StrongX's service prices, please visit our website's pricing section or contact our membership services directly for detailed information.",
+      "For consultation regarding Power Gym's service prices, please visit our website's pricing section or contact our membership services directly for detailed information.",
   },
   {
     id: "faq-beginner",
     question: "As a beginner, how can I find out which workout program is right for me?",
     answer:
-      "As a beginner, you can find the right workout program at StrongX by scheduling a consultation with one of our fitness experts. They can assess your fitness level and goals to recommend the most suitable program for you.",
+      "As a beginner, you can find the right workout program at Power Gym by scheduling a consultation with one of our fitness experts. They can assess your fitness level and goals to recommend the most suitable program for you.",
   },
   {
     id: "faq-membership-card",
-    question: "Is my membership card valid for use at all StrongX facilities?",
+    question: "Is my membership card valid for use at all Power Gym facilities?",
     answer:
-      "Your membership card at StrongX is typically valid for use at all our facilities. However, please check with our membership services or refer to your membership agreement for specific details.",
+      "Your membership card at Power Gym is typically valid for use at all our facilities. However, please check with our membership services or refer to your membership agreement for specific details.",
   },
   {
     id: "faq-hours",
-    question: "What are StrongX's operating hours?",
+    question: "What are Power Gym's operating hours?",
     answer:
-      "StrongX's operating hours vary by location. Please visit our website or contact your nearest StrongX facility directly for current operating hours.",
+      "Power Gym's operating hours vary by location. Please visit our website or contact your nearest Power Gym facility directly for current operating hours.",
   },
   {
     id: "faq-childcare",
-    question: "Does StrongX offer childcare services?",
+    question: "Does Power Gym offer childcare services?",
     answer:
-      "Yes, StrongX offers childcare services at select locations. Please inquire at your preferred facility or check our website for availability and details regarding childcare options.",
+      "Yes, Power Gym offers childcare services at select locations. Please inquire at your preferred facility or check our website for availability and details regarding childcare options.",
   },
 ];
 
@@ -89,7 +89,7 @@ export function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] } = {}) {
 
   return (
     <section className={styles.section} aria-labelledby="faq-heading">
-      {/* Top-right and bottom-left faint darker-yellow StrongX logo watermarks */}
+      {/* Top-right and bottom-left faint darker-yellow Power Gym logo watermarks */}
       <StrongXWatermark className={styles.watermarkTopRight} />
       <StrongXWatermark className={styles.watermarkBottomLeft} />
 

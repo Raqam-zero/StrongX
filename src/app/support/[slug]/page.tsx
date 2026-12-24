@@ -22,11 +22,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = SUPPORT_PAGES[slug as SupportSlug];
   if (!page) {
-    return { title: "Not Found | StrongX" };
+    return { title: "Not Found | Power Gym" };
   }
   return {
-    title: `${page.title} | StrongX`,
-    description: `StrongX ${page.title.toLowerCase()}`,
+    title: `${page.title} | Power Gym`,
+    description: `Power Gym ${page.title.toLowerCase()}`,
   };
 }
 

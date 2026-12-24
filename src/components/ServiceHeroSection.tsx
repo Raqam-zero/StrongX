@@ -25,7 +25,7 @@ export function ServiceHeroSection({
       <div className={styles.banner}>
         <Image
           src={heroImage}
-          alt={`StrongX ${title}`}
+          alt={`Power Gym ${title}`}
           fill
           priority
           sizes="100vw"

@@ -24,7 +24,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     name: "Angelia Jolie",
     role: "Model",
     quote:
-      "Amazing gym! Knowledgeable trainers, top-notch facilities, fun classes. I've seen great results and love the strongX community.",
+      "Amazing gym! Knowledgeable trainers, top-notch facilities, fun classes. I've seen great results and love the Power Gym community.",
     image: {
       src: "/images/KSrnaluwROLXwx2D1UTBl9R0.jpg",
       width: 1608,
@@ -36,7 +36,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     name: "Michael Field",
     role: "Software engineer",
     quote:
-      "Overcame gym intimidation with strongX's friendly atmosphere. Personalized training plan helped me reach my fitness goals. Feeling stronger and more confident!",
+      "Overcame gym intimidation with Power Gym's friendly atmosphere. Personalized training plan helped me reach my fitness goals. Feeling stronger and more confident!",
     image: {
       src: "/images/JeJN77ttZoOUDbe5pEfbUU9Vsi0.png",
       width: 1590,
@@ -48,7 +48,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     name: "David Leo",
     role: "Designer",
     quote:
-      "Tried many diets and workouts, but nothing worked like strongX. Finally in the shape I've always wanted to be!",
+      "Tried many diets and workouts, but nothing worked like Power Gym. Finally in the shape I've always wanted to be!",
     image: {
       src: "/images/YLe9Kg9K38qGqirQAuXQXBV6Xs.png",
       width: 980,

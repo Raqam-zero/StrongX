@@ -217,7 +217,7 @@ export function OurServices() {
           viewport={{ once: true, amount: 0.5 }}
           transition={springDelay(0.2)}
         >
-          StrongX offers 5 popular services to help you make comfortable choices
+          Power Gym offers 5 popular services to help you make comfortable choices
           that suit your needs.
         </motion.p>
       </div>

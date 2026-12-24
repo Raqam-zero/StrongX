@@ -102,7 +102,7 @@ export function HeroSection() {
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
 
   const common = {
-    alt: "StrongX athlete training with cable rope in gym",
+    alt: "Power Gym athlete training with cable rope in gym",
     sizes: "100vw",
     quality: 85,
   };
@@ -154,7 +154,7 @@ export function HeroSection() {
           <img
             {...mobileRest}
             srcSet={mobileSrcSet}
-            alt="StrongX athlete training with cable rope in gym"
+            alt="Power Gym athlete training with cable rope in gym"
             fetchPriority="high"
             className={styles.bgImage}
           />
@@ -217,7 +217,7 @@ export function HeroSection() {
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.4)}
                 >
-                  at strongx
+                  at Power Gym
                 </motion.span>
               </h1>
             </div>

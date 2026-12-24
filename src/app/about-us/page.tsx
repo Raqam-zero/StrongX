@@ -11,7 +11,7 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About Us | StrongX",
+  title: "About Us | Power Gym",
   description:
     "We are a leading fitness system in the United States, with 10 years of experience in the fitness industry and trusted by over 100.000 customers.",
 };

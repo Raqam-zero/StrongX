@@ -132,7 +132,7 @@ export function Header({ variant }: HeaderProps) {
         >
           <Link
             href="/"
-            aria-label="StrongX logo"
+            aria-label="Power Gym logo"
             className={styles.logoLink}
           >
             <StrongXLogo />
@@ -165,10 +165,10 @@ export function Header({ variant }: HeaderProps) {
                         <Mail size={18} strokeWidth={2} />
                       </span>
                       <a
-                        href="mailto:contact@strongx.com"
+                        href="mailto:contact@powergym.com"
                         className={styles.utilityLink}
                       >
-                        contact@strongx.com
+                        contact@powergym.com
                       </a>
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export function Header({ variant }: HeaderProps) {
           <div className={styles.mobileTopBar}>
             <Link
               href="/"
-              aria-label="StrongX logo"
+              aria-label="Power Gym logo"
               className={styles.logoLink}
               onClick={() => setMobileOpen(false)}
             >
@@ -400,10 +400,10 @@ export function Header({ variant }: HeaderProps) {
                       <Mail size={20} strokeWidth={2} />
                     </span>
                     <a
-                      href="mailto:contact@strongx.com"
+                      href="mailto:contact@powergym.com"
                       className={styles.mobileInfoText}
                     >
-                      contact@strongx.com
+                      contact@powergym.com
                     </a>
                   </div>
                   <div className={styles.mobileInfoRow}>

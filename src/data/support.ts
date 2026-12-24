@@ -23,7 +23,7 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
     "blocks": [
       {
         "type": "p",
-        "text": "Welcome to StrongX! By accessing or using our website, and the services provided by StrongX, you agree to comply with and be bound by the following Terms of Service. Please read these terms carefully before using our services.",
+        "text": "Welcome to Power Gym! By accessing or using our website, and the services provided by Power Gym, you agree to comply with and be bound by the following Terms of Service. Please read these terms carefully before using our services.",
         "isDisplay": false,
         "fontSize": "16px"
       },
@@ -89,25 +89,25 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       },
       {
         "type": "p",
-        "text": "The content on our website, including text, graphics, logos, images, and software, is the property of StrongX or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material on our website without the prior written consent of StrongX.",
+        "text": "The content on our website, including text, graphics, logos, images, and software, is the property of Power Gym or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material on our website without the prior written consent of Power Gym.",
         "isDisplay": false,
         "fontSize": "16px"
       },
       {
         "type": "p",
-        "text": "Our services are provided on an \"as is\" and \"as available\" basis. StrongX makes no representations or warranties of any kind, express or implied, as to the operation of our services or the information, content, or materials included therein. To the full extent permissible by applicable law, StrongX disclaims all warranties, express or implied, including, but not limited to, implied warranties of merchantability and fitness for a particular purpose.",
+        "text": "Our services are provided on an \"as is\" and \"as available\" basis. Power Gym makes no representations or warranties of any kind, express or implied, as to the operation of our services or the information, content, or materials included therein. To the full extent permissible by applicable law, Power Gym disclaims all warranties, express or implied, including, but not limited to, implied warranties of merchantability and fitness for a particular purpose.",
         "isDisplay": false,
         "fontSize": "16px"
       },
       {
         "type": "p",
-        "text": "In no event shall StrongX, its directors, officers, employees, or agents be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in any way connected with the use of our services, whether based on contract, tort, strict liability, or otherwise, even if advised of the possibility of any such damages.",
+        "text": "In no event shall Power Gym, its directors, officers, employees, or agents be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in any way connected with the use of our services, whether based on contract, tort, strict liability, or otherwise, even if advised of the possibility of any such damages.",
         "isDisplay": false,
         "fontSize": "16px"
       },
       {
         "type": "p",
-        "text": "You agree to indemnify, defend, and hold harmless StrongX, its officers, directors, employees, and agents, from and against any and all claims, liabilities, damages, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising from your use of our services or your violation of these Terms of Service.",
+        "text": "You agree to indemnify, defend, and hold harmless Power Gym, its officers, directors, employees, and agents, from and against any and all claims, liabilities, damages, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising from your use of our services or your violation of these Terms of Service.",
         "isDisplay": false,
         "fontSize": "16px"
       },
@@ -126,14 +126,14 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@strongx.com",
+          "Email: contact@powergym.com",
           "Phone: +259 (0) 256 215",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },
       {
         "type": "p",
-        "text": "Thank you for using StrongX!",
+        "text": "Thank you for using Power Gym!",
         "isDisplay": false,
         "fontSize": "16px"
       }
@@ -146,7 +146,7 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
     "blocks": [
       {
         "type": "p",
-        "text": "At StrongX, we are committed to protecting your privacy and ensuring that your personal information is handled in a safe and responsible manner. This Privacy Policy outlines how we collect, use, and protect your information when you visit our website, and use our services.",
+        "text": "At Power Gym, we are committed to protecting your privacy and ensuring that your personal information is handled in a safe and responsible manner. This Privacy Policy outlines how we collect, use, and protect your information when you visit our website, and use our services.",
         "isDisplay": false,
         "fontSize": "16px"
       },
@@ -285,14 +285,14 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@strongx.com",
+          "Email: contact@powergym.com",
           "Phone: +259 (0) 256 215",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },
       {
         "type": "p",
-        "text": "Thank you for trusting StrongX with your personal information.",
+        "text": "Thank you for trusting Power Gym with your personal information.",
         "isDisplay": false,
         "fontSize": "16px"
       }
@@ -305,7 +305,7 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
     "blocks": [
       {
         "type": "p",
-        "text": "At StrongX, we are committed to providing you with the best possible experience. If you are not satisfied with your purchase, our Refund Policy outlines the conditions under which you may request a refund.",
+        "text": "At Power Gym, we are committed to providing you with the best possible experience. If you are not satisfied with your purchase, our Refund Policy outlines the conditions under which you may request a refund.",
         "isDisplay": false,
         "fontSize": "16px"
       },
@@ -336,7 +336,7 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Contact Us: Email our support team at contact@strongx.com with your order details and reason for the refund request."
+          "Contact Us: Email our support team at contact@powergym.com with your order details and reason for the refund request."
         ]
       },
       {
@@ -380,14 +380,14 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@strongx.com",
+          "Email: contact@powergym.com",
           "Phone: +259 (0) 256 215",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },
       {
         "type": "p",
-        "text": "We value your satisfaction and appreciate your understanding of our refund policy. Thank you for choosing StrongX",
+        "text": "We value your satisfaction and appreciate your understanding of our refund policy. Thank you for choosing Power Gym",
         "isDisplay": false,
         "fontSize": "16px"
       }

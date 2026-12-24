@@ -25,19 +25,19 @@ const CAROUSEL_SLIDES = [
     src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
     width: 2000,
     height: 1334,
-    alt: "StrongX strength training athlete with resistance band",
+    alt: "Power Gym strength training athlete with resistance band",
   },
   {
     src: "/images/xi1UY2Vgw6DC8jegvqw9EfQio.png",
     width: 3876,
     height: 2792,
-    alt: "StrongX modern gym equipment and workout floor",
+    alt: "Power Gym modern gym equipment and workout floor",
   },
   {
     src: "/images/jkmyDBHwY4QKHAcbt9zzaXIFQA.png",
     width: 2000,
     height: 1333,
-    alt: "StrongX dumbbell rack and training area",
+    alt: "Power Gym dumbbell rack and training area",
   },
 ];
 

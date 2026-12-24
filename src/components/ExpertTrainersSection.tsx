@@ -60,7 +60,7 @@ const TRAINERS: TrainerData[] = [
     hoverName: "amelia rose",
     hoverRole: "Yoga Trainer",
     hoverBio:
-      "Maya Rose is a yoga teacher with 8 years of experience, holds a C-IYTY certification, and has taught hundreds of yoga classes at StrongX.",
+      "Maya Rose is a yoga teacher with 8 years of experience, holds a C-IYTY certification, and has taught hundreds of yoga classes at Power Gym.",
     image: {
       src: "/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg",
       width: 928,
@@ -398,7 +398,7 @@ export function ExpertTrainersSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
-          Achieve your fitness goals with our experienced and passionate trainers at strongX.
+          Achieve your fitness goals with our experienced and passionate trainers at Power Gym.
         </motion.p>
       </div>
 

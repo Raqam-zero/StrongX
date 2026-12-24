@@ -6,9 +6,9 @@ import { BlogListingClient } from "@/components/BlogListingClient";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Blog | StrongX",
+  title: "Blog | Power Gym",
   description:
-    "Explore fitness, nutrition, exercise, and weight loss articles from StrongX trainers and experts.",
+    "Explore fitness, nutrition, exercise, and weight loss articles from Power Gym trainers and experts.",
 };
 
 export default function BlogPage() {

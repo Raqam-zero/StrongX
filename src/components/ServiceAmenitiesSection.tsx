@@ -12,7 +12,7 @@ export function ServiceAmenitiesSection() {
   return (
     <section
       className={styles.section}
-      aria-label="Enjoy the best amenities for free at StrongX"
+      aria-label="Enjoy the best amenities for free at Power Gym"
     >
       <div className={styles.container}>
         <motion.div
@@ -23,10 +23,10 @@ export function ServiceAmenitiesSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className={styles.heading}>
-            ENJOY THE BEST AMENITIES FOR FREE AT STRONGX
+            ENJOY THE BEST AMENITIES FOR FREE AT POWER GYM
           </h2>
           <p className={styles.subtext}>
-            At StrongX, guests enjoy comfortable access to our amenities,
+            At Power Gym, guests enjoy comfortable access to our amenities,
             including: steam rooms, showers, and personal lockers.
           </p>
         </motion.div>

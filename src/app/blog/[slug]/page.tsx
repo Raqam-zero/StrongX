@@ -21,10 +21,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogBySlug(slug);
   if (!post) {
-    return { title: "Article Not Found | StrongX" };
+    return { title: "Article Not Found | Power Gym" };
   }
   return {
-    title: `${post.title} | StrongX`,
+    title: `${post.title} | Power Gym`,
     description: `${post.category} article by ${post.author} — ${post.date}`,
   };
 }

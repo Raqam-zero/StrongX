@@ -17,7 +17,7 @@ export function AboutHeroSection() {
       <div className={styles.banner}>
         <Image
           src="/images/rYtirwccU4e7Jn2v7jhncPKF668.png"
-          alt="StrongX athlete holding barbell weight plate"
+          alt="Power Gym athlete holding barbell weight plate"
           fill
           priority
           sizes="100vw"

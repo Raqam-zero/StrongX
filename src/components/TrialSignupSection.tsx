@@ -58,7 +58,7 @@ export function TrialSignupSection({
       {/* Full-width gym photo background */}
       <Image
         src={bgImage}
-        alt="StrongX gym training floor"
+        alt="Power Gym gym training floor"
         fill
         sizes="100vw"
         className={styles.bgImage}
@@ -82,7 +82,7 @@ export function TrialSignupSection({
               </h2>
               <p className={styles.description}>
                 Sign up for free 7-day trial with us and experience all of our
-                services for free at StrongX.
+                services for free at Power Gym.
               </p>
             </div>
 

@@ -164,7 +164,7 @@ export function ServiceScheduleSection({
 
         <div className={styles.tableScrollWrap}>
           <div className={styles.tableCard}>
-            {/* Large centered StrongX Watermark */}
+            {/* Large centered Power Gym Watermark */}
             <StrongXWatermark className={styles.watermark} />
 
             <div className={styles.tableGrid}>

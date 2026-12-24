@@ -107,7 +107,7 @@ const SERVICES_ORDER: PricingService[] = [
 
 const STRIPE_URL = "https://stripe.com/";
 const CALENDLY_URL =
-  "https://calendly.com/hello-truonghuy/personal-trainer-at-strongx";
+  "https://calendly.com/hello-truonghuy/personal-trainer-at-Power Gym";
 
 function AnimatedPriceNumber({
   value,

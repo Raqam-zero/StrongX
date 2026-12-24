@@ -78,7 +78,7 @@ export function AboutStatsVideoSection() {
     <section
       ref={sectionRef}
       className={styles.section}
-      aria-label="StrongX Stats and Video"
+      aria-label="Power Gym Stats and Video"
     >
       <div className={styles.container}>
         <motion.div
@@ -129,7 +129,7 @@ export function AboutStatsVideoSection() {
             <iframe
               className={styles.videoIframe}
               src="https://www.youtube.com/embed/64slDGodb3M?autoplay=1&rel=0"
-              title="StrongX Fitness Center Tour"
+              title="Power Gym Fitness Center Tour"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -138,11 +138,11 @@ export function AboutStatsVideoSection() {
               type="button"
               className={styles.posterButton}
               onClick={() => setIsPlaying(true)}
-              aria-label="Play StrongX introduction video"
+              aria-label="Play Power Gym introduction video"
             >
               <Image
                 src="/images/about-video-poster.webp"
-                alt="StrongX Fitness Center interior"
+                alt="Power Gym Fitness Center interior"
                 fill
                 sizes="(max-width: 1199px) 100vw, 1120px"
                 className={styles.posterImage}
