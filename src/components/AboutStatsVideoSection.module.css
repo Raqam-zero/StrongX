@@ -1,0 +1,178 @@
+.section {
+  width: 100%;
+  background-color: var(--color-black);
+  padding: 80px 40px 56px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+.headingLine {
+  display: block;
+}
+
+.subtext {
+  max-width: 580px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-off-white);
+  margin: 0;
+}
+
+.statsGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 48px;
+  line-height: 1.2;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+.statLabel {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-off-white);
+  margin: 0;
+}
+
+.videoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.videoIframe,
+.posterButton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.posterImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.posterButton:hover .posterImage {
+  transform: scale(1.02);
+}
+
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  transition: background-color 0.25s ease;
+}
+
+.posterButton:hover .playOverlay {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.playCircle {
+  width: 68px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgba(18, 18, 18, 0.85);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.posterButton:hover .playCircle {
+  background-color: var(--color-yellow);
+  color: #121212;
+  transform: scale(1.06);
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding: 64px 32px 48px;
+  }
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding: 56px 20px 40px;
+  }
+
+  .container {
+    gap: 36px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .statValue {
+    font-size: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterImage,
+  .playCircle {
+    transition: none;
+  }
+}

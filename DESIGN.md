@@ -295,3 +295,36 @@ Measured directly from `https://strongx.framer.website/` via Headless Chrome CDP
 ### Section 16 — `Footer`
 - **4 Columns**: Brand logo + `"We are a leading fitness system in the United State, with 10 years of experience in the fitness industry and trusted by over 100.000 customers."`, `Support` (`Terms of service` `/terms-of-service`, `Privacy policy` `/privacy-policy`, `Refund policy` `/refund-policy`), `Contact` (`+259 (0) 256 215`, `contact@strongx.com`, `123 Main Street, Cityville, Stateville, ZIP Code`), `Social media` (4 white square buttons with black X, Instagram, LinkedIn, YouTube icons).
 - **Bottom Bar**: `"© Copyright 2024. All rights Reserved"` (left), `"Created by Truong Huy in Framer"` (right, with links).
+
+---
+
+## Page: `/about-us`
+
+Reuses existing design tokens (`#000000`, `#efd915`, `#efefef`, `#dcdcdc`, Orbitron display, Space Grotesk / Plus Jakarta Sans body) and shared components (`Header`, `DoubleTicker`, `TestimonialsSection`, `Footer`).
+
+### Section Inventory (top to bottom)
+1. **`Header`** (reused sticky + in-page header)
+2. **`AboutHeroSection`** (`height: 400px` desktop, `300px` tablet/mobile):
+   - Full-width bg `/images/rYtirwccU4e7Jn2v7jhncPKF668.png` (`1440×667`), dark overlay `rgba(0,0,0,0.55)`.
+   - Centered white Orbitron `900` `56px` (`36px` mobile) heading `"ABOUT US"`.
+3. **`AboutStatsVideoSection`**:
+   - Reuses the exact `"LET'S US TRANSFORM YOUR FITNESS JOURNEY"` + 4 animated counters (`+100K` Clients, `80` Expert trainers, `8` Branchs, `10` Year of experience) layout, followed by a `1120×630` (16:9) video player (`/images/about-video-poster.webp` poster + YouTube embed `64slDGodb3M` on click).
+4. **`DoubleTicker`** (reused crossing marquee ribbons)
+5. **`AboutBranchesMapSection`**:
+   - Centered yellow heading `"ALL BRANCHS"`, white subtext `"We are the leading fitness system in the United States with 8 fitness centers to help you easily choose the right one for you."`
+   - Dotted US map `/images/w7mvBMur7SwicQrVQAWzF5enAl8.png` (`1120×701`).
+6. **`OurMissionSection`**:
+   - Dark gym bg `/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg` (`1440×960`) with `rgba(0,0,0,0.82)` overlay.
+   - Top 2-column row (`max-width: 1120px`): Left `"OUR MISSION"` (`36px` yellow Orbitron) + 2 paragraphs; Right `576×322` vertical-crossfade slideshow of 5 gym/yoga/kickfit/group-x/swimming images (`/images/uN6mczPo2gabHReMmO5cKBhbU.png`, `/images/QCoTSMtHpimr9lp2CmaQOtriXU.png`, `/images/g6miVJN8rT1ZehSYPVkuGNXTck.png`, `/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png`, `/images/tPwLBM9InE21A02iH6qGPQahPM.png`).
+   - Bottom 3-column feature row: olive `56×56` rounded-8px icon boxes + white text:
+     1. `"Empowering a life of physical and mental well-being"`
+     2. `"Personalized training programs with expert guidance"`
+     3. `"Thriving online communities foster individual empowerment"`
+7. **`OurTeamSection`**:
+   - Centered yellow `"OUR TEAM"` + subtext `"Meet our passionate team, who have been with StrongX since the very beginning."`
+   - 3 portrait cards (`352×508`, `gap: 32px`, `max-width: 1120px`) with bottom gradient overlay, vertical yellow accent bar + yellow Orbitron name + white role, and 3 white `32×32` social buttons (X, Instagram, LinkedIn) top-right:
+     1. `WILLIAM JOHNSON` — `CEO of StrongX` (`/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg`)
+     2. `JAMES SMITH` — `Head Coach of StrongX` (`/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg`)
+     3. `EMMA DAVIS` — `Nutritionist of StrongX` (`/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg`)
+8. **`TestimonialsSection`** (reused `"WHAT PEOPLE SAY"`)
+9. **`Footer`** (reused)

@@ -1,0 +1,160 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-black);
+  padding: 96px 40px;
+  overflow: hidden;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.82);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr 576px;
+  gap: 48px;
+  align-items: center;
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin: 0;
+}
+
+.paragraph {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-off-white);
+  margin: 0;
+}
+
+.slideshowCol {
+  position: relative;
+  width: 100%;
+  height: 322px;
+  overflow: hidden;
+  background-color: #161616;
+}
+
+.slideItem {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.65s ease;
+}
+
+.slideImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.pillarsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.pillarItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-color: #3e3909;
+  color: var(--color-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillarText {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-off-white);
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding: 80px 32px;
+  }
+
+  .topRow {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .slideshowCol {
+    height: 360px;
+  }
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .slideshowCol {
+    height: 220px;
+  }
+
+  .pillarsRow {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideItem {
+    transition: none;
+  }
+}

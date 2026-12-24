@@ -1,0 +1,156 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { HeartPulse, UserCheck } from "lucide-react";
+import styles from "./OurMissionSection.module.css";
+
+function CommunityInstagramIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+const MISSION_SLIDES = [
+  {
+    src: "/images/uN6mczPo2gabHReMmO5cKBhbU.png",
+    alt: "StrongX personalized training with resistance band",
+  },
+  {
+    src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
+    alt: "StrongX modern gym workout",
+  },
+  {
+    src: "/images/g6miVJN8rT1ZehSYPVkuGNXTck.png",
+    alt: "StrongX group yoga class",
+  },
+  {
+    src: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
+    alt: "StrongX kickfit training",
+  },
+  {
+    src: "/images/tPwLBM9InE21A02iH6qGPQahPM.png",
+    alt: "StrongX swimming pool",
+  },
+];
+
+const MISSION_PILLARS = [
+  {
+    id: "wellbeing",
+    icon: HeartPulse,
+    text: "Empowering a life of physical and mental well-being",
+  },
+  {
+    id: "guidance",
+    icon: UserCheck,
+    text: "Personalized training programs with expert guidance",
+  },
+  {
+    id: "community",
+    icon: CommunityInstagramIcon,
+    text: "Thriving online communities foster individual empowerment",
+  },
+];
+
+export function OurMissionSection() {
+  const prefersReduced = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const id = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % MISSION_SLIDES.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [prefersReduced]);
+
+  return (
+    <section className={styles.section} aria-labelledby="our-mission-heading">
+      <Image
+        src="/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className={styles.bgImage}
+      />
+      <div className={styles.overlay} aria-hidden="true" />
+
+      <div className={styles.container}>
+        <div className={styles.topRow}>
+          <motion.div
+            className={styles.textCol}
+            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h2 id="our-mission-heading" className={styles.heading}>
+              OUR MISSION
+            </h2>
+            <p className={styles.paragraph}>
+              We believe that fitness is the foundation for a healthy and happy
+              life.
+            </p>
+            <p className={styles.paragraph}>
+              Our mission is to help people of all fitness levels achieve their
+              goals through personalized training programs, expert guidance, and
+              a supportive community.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className={styles.slideshowCol}
+            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {MISSION_SLIDES.map((slide, idx) => (
+              <div
+                key={slide.src}
+                className={styles.slideItem}
+                style={{
+                  opacity: idx === activeIndex ? 1 : 0,
+                  zIndex: idx === activeIndex ? 2 : 1,
+                }}
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  sizes="(max-width: 1199px) 100vw, 576px"
+                  className={styles.slideImg}
+                />
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        <motion.div
+          className={styles.pillarsRow}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {MISSION_PILLARS.map((pillar) => {
+            const IconComponent = pillar.icon;
+            return (
+              <div key={pillar.id} className={styles.pillarItem}>
+                <div className={styles.iconBox} aria-hidden="true">
+                  <IconComponent size={24} strokeWidth={1.75} />
+                </div>
+                <p className={styles.pillarText}>{pillar.text}</p>
+              </div>
+            );
+          })}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
