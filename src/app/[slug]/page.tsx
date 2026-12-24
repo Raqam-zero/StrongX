@@ -65,13 +65,15 @@ export default async function ServicePage({
         title={service.title}
       />
 
-      <DoubleTicker />
+      {service.tickerPosition === "beforePillars" && <DoubleTicker />}
 
       <ServicePillarsSection
         heading={service.pillarsHeading}
         pillars={service.pillars}
         hasBrandMarquee={service.hasBrandMarquee}
       />
+
+      {service.tickerPosition === "afterPillars" && <DoubleTicker />}
 
       <ServiceAreasGrid
         heading={service.areasHeading}
@@ -90,18 +92,18 @@ export default async function ServicePage({
 
       {service.middleSection === "transformations" && <BodyTransformSection />}
 
-      {service.middleSection === "schedule" && service.scheduleSlots && (
+      {service.middleSection === "schedule" && service.schedulesByBranch && (
         <ServiceScheduleSection
           title={service.scheduleTitle || `${service.title} CLASS SCHEDULE`}
-          slots={service.scheduleSlots}
+          schedulesByBranch={service.schedulesByBranch}
         />
       )}
 
       <ServiceAmenitiesSection />
 
-      <FaqSection />
+      <FaqSection items={service.faqs} />
 
-      <TrialSignupSection />
+      <TrialSignupSection bgImage={service.trialBgImage} />
 
       <Footer />
     </main>

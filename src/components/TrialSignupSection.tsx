@@ -19,13 +19,21 @@ const BRANCHES = [
   "Texas",
 ] as const;
 
-export function TrialSignupSection() {
+interface TrialSignupSectionProps {
+  bgImage?: string;
+  defaultService?: string;
+}
+
+export function TrialSignupSection({
+  bgImage = "/images/kmAvjr5zErm9krQKCtONNEZmxI4.png",
+  defaultService = "Gym",
+}: TrialSignupSectionProps = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState<string>("Gym");
+  const [service, setService] = useState<string>(defaultService);
   const [branch, setBranch] = useState<string>("New York");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -49,7 +57,7 @@ export function TrialSignupSection() {
     >
       {/* Full-width gym photo background */}
       <Image
-        src="/images/kmAvjr5zErm9krQKCtONNEZmxI4.png"
+        src={bgImage}
         alt="StrongX gym training floor"
         fill
         sizes="100vw"

@@ -8,7 +8,7 @@ import styles from "./ServiceScheduleSection.module.css";
 
 interface ServiceScheduleSectionProps {
   title: string;
-  slots: ScheduleSlot[];
+  schedulesByBranch: Record<string, ScheduleSlot[]>;
 }
 
 const BRANCHES = [
@@ -34,12 +34,13 @@ const DAYS: Array<keyof ScheduleSlot["classes"]> = [
 
 export function ServiceScheduleSection({
   title,
-  slots,
+  schedulesByBranch,
 }: ServiceScheduleSectionProps) {
   const prefersReduced = useReducedMotion();
   const [selectedBranch, setSelectedBranch] = useState("New York");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const slots = schedulesByBranch[selectedBranch] || schedulesByBranch["New York"] || [];
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {

@@ -328,3 +328,23 @@ Reuses existing design tokens (`#000000`, `#efd915`, `#efefef`, `#dcdcdc`, Orbit
      3. `EMMA DAVIS` — `Nutritionist of StrongX` (`/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg`)
 8. **`TestimonialsSection`** (reused `"WHAT PEOPLE SAY"`)
 9. **`Footer`** (reused)
+
+---
+
+## Part 4: Service Pages (`/gym`, `/yoga`, `/kickfit`, `/group-x`, `/swimming`)
+
+Extracted directly from `https://strongx.framer.website/{gym,yoga,kickfit,group-x,swimming}` via Headless Chrome CDP.
+
+### Section Order Differences
+- **`/gym`**: Hero -> Intro & Carousel -> **DoubleTicker** -> Pillars + Brand Marquee -> Workout Areas Grid -> Benefits -> Body Transformations Slider -> Amenities -> FAQ (Gym) -> Trial Form (`kmAvjr5zErm9krQKCtONNEZmxI4.png`) -> Footer
+- **`/yoga`**: Hero -> Intro & Carousel -> Pillars -> **DoubleTicker** -> Yoga Classes Grid -> Benefits -> **Yoga Class Schedule (8 branches)** -> Amenities -> FAQ (Yoga) -> Trial Form (`3139ydJyQfsLJEuR5JY4GHEdxc.png`) -> Footer
+- **`/kickfit`**: Hero -> Intro & Carousel -> Pillars -> **DoubleTicker** -> Kickfit Exercises Grid -> Benefits -> Amenities -> FAQ (Kickfit) -> Trial Form (`AtsurXOyzElMbwhKYyWPSXWopFg.png`) -> Footer
+- **`/group-x`**: Hero -> Intro & Carousel -> Pillars -> **DoubleTicker** -> Group-X Exercises Grid -> Benefits -> **Group-X Class Schedule (8 branches)** -> Amenities -> FAQ (Group-X) -> Trial Form (`4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg`) -> Footer
+- **`/swimming`**: Hero -> Intro & Carousel -> Pillars -> **DoubleTicker** -> Swimming Classes Grid -> Benefits -> Amenities -> FAQ (Swimming) -> Trial Form (`3NQ2hTKw8x848o2BXtnEqeKOFt8.jpg`) -> Footer
+
+### Schedule Table Tokens (`/yoga` & `/group-x`)
+- **Date subtitle**: `"From Jun 24, 2024 to Jun 30, 2024"`
+- **Branch selector**: `"Choose branch:"` + custom dark dropdown (`#1a1a1a` bg, `8px` radius, `1px solid #1a1a1a` border). Options: `New York`, `Washington`, `California`, `Montana`, `Arizona`, `New Mexico`, `Colorado`, `Texas`.
+- **Header row**: Empty time header cell + `Monday`, `Tuesday`, `wednesday` (verbatim lowercase), `Thursday`, `Friday`, `Saturday`, `Sunday` over olive-yellow `#5c5409` → `#6e640b` bar.
+- **Time rows**: 6 slots (`5:00 - 6:00`, `6:00 - 7:00`, `13:00 - 14:00`, `14:00 - 15:00`, `17:00 - 18:00`, `18:00 - 19:00`).
+- **Branch switching**: Swaps the entire schedule matrix (classes, instructors, and left bar colors) for the selected branch.

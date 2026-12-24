@@ -24,7 +24,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-gym",
     label: "GYM",
-    href: "/services/gym",
+    href: "/gym",
     src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
     width: 2000,
     height: 1334,
@@ -37,7 +37,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-yoga",
     label: "YOGA",
-    href: "/services/yoga",
+    href: "/yoga",
     src: "/images/LqURARtPkDasnz8xNZRw6V7LVc.png",
     width: 989,
     height: 1033,
@@ -47,7 +47,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-kickfit",
     label: "KICKFIT",
-    href: "/services/kickfit",
+    href: "/kickfit",
     src: "/images/ZiSz1ONCwWlZSSTVgpW4sZm1hI.png",
     width: 714,
     height: 1200,
@@ -57,7 +57,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-group-x",
     label: "GROUP-X",
-    href: "/services/group-x",
+    href: "/group-x",
     src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
     width: 836,
     height: 865,
@@ -67,7 +67,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-swimming",
     label: "SWIMMING",
-    href: "/services/swimming",
+    href: "/swimming",
     src: "/images/JrDw3jtgKjcQOYfgKW5tggM5U.jpg",
     width: 1902,
     height: 3000,

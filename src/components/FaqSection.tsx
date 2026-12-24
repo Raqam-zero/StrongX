@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import styles from "./FaqSection.module.css";
 
-interface FaqItem {
+export interface FaqItem {
   id: string;
   question: string;
   answer: string;
@@ -79,7 +79,7 @@ function StrongXWatermark({ className }: { className: string }) {
   );
 }
 
-export function FaqSection() {
+export function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] } = {}) {
   const prefersReducedMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -113,7 +113,7 @@ export function FaqSection() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          {FAQ_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${item.id}-panel`;
             const buttonId = `${item.id}-button`;
