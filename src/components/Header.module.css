@@ -264,14 +264,15 @@
 }
 
 .ctaSlot {
-  width: 128px;
+  min-width: 128px;
+  width: auto;
   height: 36px;
   flex-shrink: 0;
 }
 
 .headerCta {
   height: 36px;
-  padding: 8px 8px 8px 12px;
+  padding: 8px 20px;
 }
 
 /* Mobile & Tablet Bar */

@@ -235,8 +235,8 @@
 
 .socialIconMask {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   overflow: hidden;
 }
 
@@ -250,8 +250,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
 }
 
@@ -262,7 +262,7 @@
 
 .socialIconLink:hover .socialIconTrack,
 .socialIconLink:focus-visible .socialIconTrack {
-  transform: translateY(-24px);
+  transform: translateY(-32px);
 }
 
 @media (prefers-reduced-motion: reduce) {

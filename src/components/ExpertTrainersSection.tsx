@@ -2,7 +2,14 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import styles from "./ExpertTrainersSection.module.css";
 
 interface TrainerData {
@@ -192,22 +199,31 @@ function TrainerCard({
 }) {
   const isOpen = activeCardId === trainer.id;
   const photoBoxRef = useRef<HTMLDivElement>(null);
-  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(
-    null
-  );
+  const [hasPointer, setHasPointer] = useState(false);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const rawX = useMotionValue(24);
+  const rawY = useMotionValue(260);
+  const springX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 });
+  const springY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 });
+
+  const updatePointer = (clientX: number, clientY: number) => {
     const rect = photoBoxRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = Math.max(
-      -16,
-      Math.min(rect.width - 180, e.clientX - rect.left + 16)
-    );
-    const y = Math.max(
-      16,
-      Math.min(rect.height - 140, e.clientY - rect.top + 16)
-    );
-    setCursorPos({ x, y });
+    const x = Math.max(-16, Math.min(rect.width - 180, clientX - rect.left + 16));
+    const y = Math.max(16, Math.min(rect.height - 140, clientY - rect.top + 16));
+    rawX.set(x);
+    rawY.set(y);
+  };
+
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    setHasPointer(true);
+    updatePointer(e.clientX, e.clientY);
+    setActiveCardId(trainer.id);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!hasPointer) setHasPointer(true);
+    updatePointer(e.clientX, e.clientY);
   };
 
   return (
@@ -221,10 +237,9 @@ function TrainerCard({
         damping: 30,
         delay: trainer.delay,
       }}
-      onMouseEnter={() => setActiveCardId(trainer.id)}
       onMouseLeave={() => {
         setActiveCardId((prev) => (prev === trainer.id ? null : prev));
-        setCursorPos(null);
+        setHasPointer(false);
       }}
       onClick={() =>
         setActiveCardId((prev) => (prev === trainer.id ? null : trainer.id))
@@ -234,6 +249,7 @@ function TrainerCard({
       <div
         ref={photoBoxRef}
         className={styles.photoBox}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
       >
         <div className={styles.photoInner}>
@@ -286,7 +302,7 @@ function TrainerCard({
           />
         </div>
 
-        {/* Hover / Tap Yellow Bio Card (follows mouse cursor on hover) */}
+        {/* Hover / Tap Yellow Bio Card (buttery-smooth spring cursor follow + scale) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -294,14 +310,14 @@ function TrainerCard({
               role="region"
               aria-label={`${trainer.hoverName} details`}
               style={
-                cursorPos
-                  ? { left: cursorPos.x, top: cursorPos.y, bottom: "auto" }
+                hasPointer && !prefersReduced
+                  ? { left: 0, top: 0, bottom: "auto", x: springX, y: springY }
                   : undefined
               }
-              initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 300, damping: 40 }}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <InfoCardWatermark />
               <div className={styles.infoHeader}>
