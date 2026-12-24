@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./ServiceIntroCarousel.module.css";
 
 interface ServiceIntroCarouselProps {
@@ -13,6 +12,15 @@ interface ServiceIntroCarouselProps {
   title: string;
 }
 
+const SLIDE_GAP = 32;
+
+const CAROUSEL_SPRING = {
+  type: "spring" as const,
+  stiffness: 200,
+  damping: 40,
+  mass: 1,
+};
+
 export function ServiceIntroCarousel({
   heading,
   description,
@@ -20,21 +28,53 @@ export function ServiceIntroCarousel({
   title,
 }: ServiceIntroCarouselProps) {
   const prefersReduced = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [slideWidth, setSlideWidth] = useState(1080);
+  const [virtualIndex, setVirtualIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
 
-  const total = images.length;
+  const count = images.length;
+  const activeIndex = count > 0 ? ((virtualIndex % count) + count) % count : 0;
 
   useEffect(() => {
-    if (prefersReduced || isPaused || total <= 1) return;
-    const id = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
-    }, 4000);
-    return () => window.clearInterval(id);
-  }, [prefersReduced, isPaused, total]);
+    const el = carouselRef.current;
+    if (!el) return;
 
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
+    const updateWidth = () => {
+      if (el.offsetWidth > 0) {
+        setSlideWidth(el.offsetWidth);
+      }
+    };
+    updateWidth();
+
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const step = useCallback((delta: number) => {
+    setVirtualIndex((prev) => prev + delta);
+  }, []);
+
+  const goToSlide = useCallback(
+    (targetIdx: number) => {
+      const diff = targetIdx - activeIndex;
+      if (diff === 0) return;
+      setVirtualIndex((prev) => prev + diff);
+    },
+    [activeIndex]
+  );
+
+  // Auto-advance every 5 seconds unless hovered or reduced motion
+  useEffect(() => {
+    if (prefersReduced || hovered || count <= 1) return;
+    const timer = setInterval(() => {
+      setVirtualIndex((prev) => prev + 1);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [prefersReduced, hovered, count]);
+
+  const slotOffsets = [-2, -1, 0, 1, 2];
 
   return (
     <section className={styles.section} aria-label={heading}>
@@ -59,78 +99,140 @@ export function ServiceIntroCarousel({
         </motion.p>
       </div>
 
-      <div
-        className={styles.carouselOuter}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+      {/* Infinite Carousel with Peeking Side Slides — identical to Homepage FeatureOneSection */}
+      <motion.div
+        ref={carouselRef}
+        className={styles.carouselViewport}
+        initial={prefersReduced ? false : { opacity: 0, y: 64 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          type: "spring",
+          stiffness: 100,
+          damping: 30,
+          mass: 1,
+          delay: 0.15,
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        aria-roledescription="carousel"
+        aria-label={`${title} gallery`}
       >
-        <div className={styles.carouselViewport}>
-          {images.map((src, i) => {
-            let offset = i - activeIndex;
-            if (offset > Math.floor(total / 2)) offset -= total;
-            if (offset < -Math.floor(total / 2)) offset += total;
+        <div className={styles.slidesTrack}>
+          {slotOffsets.map((offset) => {
+            const k = virtualIndex + offset;
+            const slideIdx = ((k % count) + count) % count;
+            const src = images[slideIdx];
+            const isActive = offset === 0;
+            const scaleShift =
+              offset < 0
+                ? slideWidth * 0.1
+                : offset > 0
+                  ? -slideWidth * 0.1
+                  : 0;
+            const targetX = offset * (slideWidth + SLIDE_GAP) + scaleShift;
 
-            const isCenter = offset === 0;
             return (
               <motion.div
-                key={src}
-                className={styles.slideCard}
+                key={k}
+                className={styles.slideItem}
                 initial={false}
                 animate={{
-                  x: `calc(${offset * 100}% + ${offset * 32}px)`,
-                  opacity: isCenter ? 1 : 0.3,
-                  scale: isCenter ? 1 : 0.9,
+                  x: targetX,
+                  scale: isActive ? 1 : 0.8,
+                  opacity: isActive ? 1 : 0.5,
                 }}
-                transition={
-                  prefersReduced
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 220, damping: 32 }
-                }
-                aria-hidden={!isCenter}
+                transition={prefersReduced ? { duration: 0 } : CAROUSEL_SPRING}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.15}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -50 || info.velocity.x < -250) {
+                    step(1);
+                  } else if (info.offset.x > 50 || info.velocity.x > 250) {
+                    step(-1);
+                  }
+                }}
+                aria-hidden={!isActive}
               >
                 <Image
                   src={src}
-                  alt={`StrongX ${title} showcase ${i + 1}`}
+                  alt={`StrongX ${title} showcase ${slideIdx + 1}`}
                   fill
-                  sizes="(max-width: 809px) 100vw, 1080px"
+                  sizes="(min-width: 1200px) 1080px, 100vw"
                   className={styles.slideImage}
+                  priority={slideIdx === 0}
                 />
               </motion.div>
             );
           })}
-
-          <button
-            type="button"
-            className={`${styles.arrowBtn} ${styles.arrowPrev}`}
-            onClick={goPrev}
-            aria-label="Previous slide"
-          >
-            <ChevronLeft size={22} />
-          </button>
-          <button
-            type="button"
-            className={`${styles.arrowBtn} ${styles.arrowNext}`}
-            onClick={goNext}
-            aria-label="Next slide"
-          >
-            <ChevronRight size={22} />
-          </button>
-
-          <div className={styles.dotsRow}>
-            {images.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`${styles.dot} ${
-                  i === activeIndex ? styles.dotActive : ""
-                }`}
-                onClick={() => setActiveIndex(i)}
-                aria-label={`Slide ${i + 1}`}
-              />
-            ))}
-          </div>
         </div>
-      </div>
+
+        {/* Arrow Controls (Desktop & Tablet) */}
+        <div className={styles.arrowsLayer}>
+          <motion.button
+            type="button"
+            className={styles.arrowBtn}
+            onClick={() => step(-1)}
+            aria-label="Previous"
+            whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.15 }}
+          >
+            <Image
+              src="/icons/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg"
+              alt="Back Arrow"
+              width={40}
+              height={40}
+              unoptimized
+            />
+          </motion.button>
+
+          <motion.button
+            type="button"
+            className={styles.arrowBtn}
+            onClick={() => step(1)}
+            aria-label="Next"
+            whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.15 }}
+          >
+            <Image
+              src="/icons/11KSGbIZoRSg4pjdnUoif6MKHI.svg"
+              alt="Next Arrow"
+              width={40}
+              height={40}
+              unoptimized
+            />
+          </motion.button>
+        </div>
+
+        {/* Pagination Dots */}
+        <div
+          className={styles.dotsContainer}
+          role="tablist"
+          aria-label="Slide indicators"
+        >
+          {images.map((src, idx) => {
+            const selected = idx === activeIndex;
+            return (
+              <button
+                key={`${src}-${idx}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-label={`Slide ${idx + 1}`}
+                className={styles.dotButton}
+                onClick={() => goToSlide(idx)}
+              >
+                <span
+                  className={`${styles.dotCircle} ${
+                    selected ? styles.dotActive : ""
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </motion.div>
     </section>
   );
 }
