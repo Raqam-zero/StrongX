@@ -209,13 +209,52 @@
   margin-top: 16px;
 }
 
-.cardDark {
+.cardBorderWrap {
+  position: relative;
   flex: 1 0 0px;
   min-width: 0;
   min-height: 540px;
+  padding: 2px;
   border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.cardBorderBeam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 960px;
+  height: 960px;
+  border-radius: 426px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgb(18, 18, 18) 270deg,
+    rgb(239, 217, 21) 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: spinPricingBorder 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes spinPricingBorder {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.cardDark {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  border-radius: 16px;
   background-color: #121212;
-  border: 1px solid rgba(239, 217, 21, 0.28);
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
@@ -392,61 +431,47 @@
   line-height: 24px;
 }
 
-.arrowMask {
-  position: relative;
+.arrowWrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 18px;
   height: 18px;
+  margin-left: 0;
+  opacity: 1;
+  transform: translateX(0px);
   overflow: hidden;
   flex-shrink: 0;
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arrowPrimary,
-.arrowSecondary {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.arrowPrimary {
-  transform: translateX(0%);
-}
-
-.arrowSecondary {
-  transform: translateX(-125%);
-}
-
-.planBtnOlive:hover .arrowPrimary,
-.planBtnOlive:focus-visible .arrowPrimary,
-.planBtnBlack:hover .arrowPrimary,
-.planBtnBlack:focus-visible .arrowPrimary {
-  transform: translateX(125%);
-}
-
-.planBtnOlive:hover .arrowSecondary,
-.planBtnOlive:focus-visible .arrowSecondary,
-.planBtnBlack:hover .arrowSecondary,
-.planBtnBlack:focus-visible .arrowSecondary {
-  transform: translateX(0%);
+.planBtnOlive:hover .arrowWrap,
+.planBtnOlive:focus-visible .arrowWrap,
+.planBtnBlack:hover .arrowWrap,
+.planBtnBlack:focus-visible .arrowWrap {
+  width: 0px;
+  margin-left: -8px;
+  opacity: 0;
+  transform: translateX(24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrowPrimary,
-  .arrowSecondary {
+  .cardBorderBeam {
+    animation: none;
+  }
+  .arrowWrap {
     transition: none;
   }
-  .planBtnOlive:hover .arrowPrimary,
-  .planBtnBlack:hover .arrowPrimary {
-    transform: translateX(0%);
-  }
-  .planBtnOlive:hover .arrowSecondary,
-  .planBtnBlack:hover .arrowSecondary {
-    transform: translateX(-125%);
+  .planBtnOlive:hover .arrowWrap,
+  .planBtnBlack:hover .arrowWrap {
+    width: 18px;
+    margin-left: 0;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -462,7 +487,7 @@
     gap: 24px;
   }
 
-  .cardDark,
+  .cardBorderWrap,
   .cardFeatured {
     width: 100%;
     max-width: 460px;

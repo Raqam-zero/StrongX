@@ -78,28 +78,25 @@ export function PrimaryButton({
     >
       {labelContent}
       {showIcon && (
-        <span aria-hidden="true" className={styles.iconWrap}>
-          {prefersReduced ? (
-            <ArrowRight size={20} strokeWidth={2} />
-          ) : (
-            <>
-              <motion.span
-                className={styles.arrowSlide}
-                animate={{ x: hovered ? "125%" : "0%" }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ArrowRight size={20} strokeWidth={2} />
-              </motion.span>
-              <motion.span
-                className={styles.arrowSlide}
-                animate={{ x: hovered ? "0%" : "-125%" }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ArrowRight size={20} strokeWidth={2} />
-              </motion.span>
-            </>
-          )}
-        </span>
+        <motion.span
+          aria-hidden="true"
+          className={styles.iconWrap}
+          animate={
+            prefersReduced
+              ? undefined
+              : isRolling
+                ? { x: hovered ? 3 : 0 }
+                : {
+                    opacity: hovered ? 0 : 1,
+                    x: hovered ? 24 : 0,
+                    width: hovered ? 0 : 20,
+                    marginLeft: hovered ? -8 : 0,
+                  }
+          }
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ArrowRight size={20} strokeWidth={2} />
+        </motion.span>
       )}
     </motion.span>
   );

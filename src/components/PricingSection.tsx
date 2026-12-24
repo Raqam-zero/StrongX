@@ -167,13 +167,8 @@ function RollingPlanButton({
       className={variant === "olive" ? styles.planBtnOlive : styles.planBtnBlack}
     >
       <span className={styles.btnLabel}>{label}</span>
-      <span className={styles.arrowMask} aria-hidden="true">
-        <span className={styles.arrowPrimary}>
-          <ArrowRight size={16} strokeWidth={2.2} />
-        </span>
-        <span className={styles.arrowSecondary}>
-          <ArrowRight size={16} strokeWidth={2.2} />
-        </span>
+      <span className={styles.arrowWrap} aria-hidden="true">
+        <ArrowRight size={16} strokeWidth={2.2} />
       </span>
     </a>
   );
@@ -307,38 +302,41 @@ export function PricingSection() {
         <div className={styles.cardsGrid}>
           {/* Left Card: Selected Service */}
           <motion.div
-            className={styles.cardDark}
+            className={styles.cardBorderWrap}
             initial={prefersReduced ? false : { opacity: 0, y: 104 }}
             animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
             transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.25 }}
           >
-            <div className={styles.cardTop}>
-              <h4 className={styles.planTitleWhite}>{serviceData.label}</h4>
-              <div className={styles.priceRow}>
-                <span className={styles.priceYellow}>
-                  <AnimatedPriceNumber
-                    value={leftPrice}
-                    prefersReduced={prefersReduced}
-                  />
-                </span>
-                <span className={styles.priceUnitDark}>/month</span>
+            <div className={styles.cardBorderBeam} aria-hidden="true" />
+            <div className={styles.cardDark}>
+              <div className={styles.cardTop}>
+                <h4 className={styles.planTitleWhite}>{serviceData.label}</h4>
+                <div className={styles.priceRow}>
+                  <span className={styles.priceYellow}>
+                    <AnimatedPriceNumber
+                      value={leftPrice}
+                      prefersReduced={prefersReduced}
+                    />
+                  </span>
+                  <span className={styles.priceUnitDark}>/month</span>
+                </div>
+                <ul className={styles.featuresList}>
+                  {serviceData.features.map((feat) => (
+                    <li key={feat} className={styles.featureItem}>
+                      <span className={styles.featureCheckDark} aria-hidden="true">
+                        <Check size={12} strokeWidth={2.5} />
+                      </span>
+                      <span className={styles.featureTextDark}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className={styles.featuresList}>
-                {serviceData.features.map((feat) => (
-                  <li key={feat} className={styles.featureItem}>
-                    <span className={styles.featureCheckDark} aria-hidden="true">
-                      <Check size={12} strokeWidth={2.5} />
-                    </span>
-                    <span className={styles.featureTextDark}>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+              <RollingPlanButton
+                href={STRIPE_URL}
+                label="Choose this plan"
+                variant="olive"
+              />
             </div>
-            <RollingPlanButton
-              href={STRIPE_URL}
-              label="Choose this plan"
-              variant="olive"
-            />
           </motion.div>
 
           {/* Center Card: Full Services (Highlighted Yellow) */}
@@ -379,39 +377,42 @@ export function PricingSection() {
 
           {/* Right Card: Personal Trainer */}
           <motion.div
-            className={styles.cardDark}
+            className={styles.cardBorderWrap}
             initial={prefersReduced ? false : { opacity: 0, y: 104 }}
             animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
             transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.45 }}
           >
-            <div className={styles.cardTop}>
-              <h4 className={styles.planTitleWhite}>PERSONAL TRAINER</h4>
-              <div className={styles.priceRow}>
-                <span className={styles.priceYellow}>
-                  <AnimatedPriceNumber
-                    value={serviceData.personalTrainerPrice}
-                    prefersReduced={prefersReduced}
-                  />
-                  +
-                </span>
-                <span className={styles.priceUnitDark}>/session</span>
+            <div className={styles.cardBorderBeam} aria-hidden="true" />
+            <div className={styles.cardDark}>
+              <div className={styles.cardTop}>
+                <h4 className={styles.planTitleWhite}>PERSONAL TRAINER</h4>
+                <div className={styles.priceRow}>
+                  <span className={styles.priceYellow}>
+                    <AnimatedPriceNumber
+                      value={serviceData.personalTrainerPrice}
+                      prefersReduced={prefersReduced}
+                    />
+                    +
+                  </span>
+                  <span className={styles.priceUnitDark}>/session</span>
+                </div>
+                <ul className={styles.featuresList}>
+                  {PERSONAL_TRAINER_FEATURES.map((feat) => (
+                    <li key={feat} className={styles.featureItem}>
+                      <span className={styles.featureCheckDark} aria-hidden="true">
+                        <Check size={12} strokeWidth={2.5} />
+                      </span>
+                      <span className={styles.featureTextDark}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className={styles.featuresList}>
-                {PERSONAL_TRAINER_FEATURES.map((feat) => (
-                  <li key={feat} className={styles.featureItem}>
-                    <span className={styles.featureCheckDark} aria-hidden="true">
-                      <Check size={12} strokeWidth={2.5} />
-                    </span>
-                    <span className={styles.featureTextDark}>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+              <RollingPlanButton
+                href={CALENDLY_URL}
+                label="Book a call"
+                variant="olive"
+              />
             </div>
-            <RollingPlanButton
-              href={CALENDLY_URL}
-              label="Book a call"
-              variant="olive"
-            />
           </motion.div>
         </div>
       </div>

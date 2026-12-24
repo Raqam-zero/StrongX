@@ -1,12 +1,12 @@
 .footer {
   width: 100%;
-  background-color: #0d0d0d;
+  background-color: #000000;
   padding: 64px 40px 32px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -114,18 +114,45 @@
   height: 32px;
   border-radius: 6px;
   background-color: #ffffff;
-  color: #0d0d0d;
+  color: #000000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.socialIconMask {
+  display: block;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+}
+
+.socialIconTrack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.socialIconGlyph {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .socialBtn:hover,
 .socialBtn:focus-visible {
   background-color: #efd915;
-  transform: translateY(-2px);
+}
+
+.socialBtn:hover .socialIconTrack,
+.socialBtn:focus-visible .socialIconTrack {
+  transform: translateY(-32px);
 }
 
 .bottomBar {
@@ -192,12 +219,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .socialBtn {
-    transition: background-color 0.2s ease;
+  .socialIconTrack {
+    transition: none;
   }
 
-  .socialBtn:hover,
-  .socialBtn:focus-visible {
+  .socialBtn:hover .socialIconTrack,
+  .socialBtn:focus-visible .socialIconTrack {
     transform: none;
   }
 }

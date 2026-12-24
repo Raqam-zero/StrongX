@@ -117,7 +117,12 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="StrongX on X"
               >
-                <XIcon />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><XIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
                 href="https://www.instagram.com/"
@@ -126,7 +131,12 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="StrongX on Instagram"
               >
-                <InstagramIcon />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><InstagramIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
                 href="https://www.linkedin.com/"
@@ -135,7 +145,12 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="StrongX on LinkedIn"
               >
-                <LinkedInIcon />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
                 href="https://www.youtube.com/"
@@ -144,7 +159,12 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="StrongX on YouTube"
               >
-                <YouTubeIcon />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><YouTubeIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><YouTubeIcon /></span>
+                  </span>
+                </span>
               </a>
             </div>
           </div>
