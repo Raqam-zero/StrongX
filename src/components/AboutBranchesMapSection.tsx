@@ -10,9 +10,12 @@ interface BranchDot {
   id: string;
   name: string;
   phone: string;
+  telHref: string;
   address: string;
+  image: string;
   left: string;
   top: string;
+  placeBelow?: boolean;
 }
 
 const MAP_DOTS: BranchDot[] = [
@@ -20,15 +23,20 @@ const MAP_DOTS: BranchDot[] = [
     id: "washington",
     name: "StrongX Washington",
     phone: "+259 (0) 256 215",
-    address: "2801 14th St NW, Washington, DC 20009",
+    telHref: "tel:+2590256215",
+    address: "2801 14th St NW, Washington",
+    image: "/images/LsEJrnNgbBAk08pLHwNcDRF4oLo.jpeg",
     left: "14.5%",
     top: "24%",
+    placeBelow: true,
   },
   {
     id: "california",
     name: "StrongX California",
     phone: "+259 (0) 256 215",
-    address: "28345 Industrial Blvd, Hayward, CA 94545",
+    telHref: "tel:+2590256215",
+    address: "28345 Industrial Blvd, Hayward",
+    image: "/images/LMf0H8b1MNKO0RwpkoYqfCtUaOg.jpeg",
     left: "10.5%",
     top: "45%",
   },
@@ -36,15 +44,20 @@ const MAP_DOTS: BranchDot[] = [
     id: "montana",
     name: "StrongX Montana",
     phone: "+259 (0) 256 215",
-    address: "1921 Wichman Rd, Moore, MT 59464",
+    telHref: "tel:+2590256215",
+    address: "1921 Wichman Rd, Moore",
+    image: "/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg",
     left: "31%",
     top: "17%",
+    placeBelow: true,
   },
   {
     id: "arizona",
     name: "StrongX Arizona",
     phone: "+259 (0) 256 215",
-    address: "1921 Wichman Rd, Phoenix, AZ 85001",
+    telHref: "tel:+2590256215",
+    address: "2043 S 3rd Dr, Phoenix",
+    image: "/images/LCCMMGLq0ltGKumFa9u0MHb5o.jpg",
     left: "29%",
     top: "59%",
   },
@@ -52,7 +65,9 @@ const MAP_DOTS: BranchDot[] = [
     id: "colorado",
     name: "StrongX Colorado",
     phone: "+259 (0) 256 215",
-    address: "1600 Broadway, Denver, CO 80202",
+    telHref: "tel:+2590256215",
+    address: "1050 W Hampden Ave Ste 100",
+    image: "/images/DOzktr1SJvtZ2JWlN1robGanA.jpg",
     left: "38.5%",
     top: "48%",
   },
@@ -60,7 +75,9 @@ const MAP_DOTS: BranchDot[] = [
     id: "new-mexico",
     name: "StrongX New Mexico",
     phone: "+259 (0) 256 215",
-    address: "400 Tijeras Ave NW, Albuquerque, NM 87102",
+    telHref: "tel:+2590256215",
+    address: "HC 77 Box 1A, Budville",
+    image: "/images/PGAbUTA6vfEEZzEnxTdQDESoOU.png",
     left: "38.5%",
     top: "64%",
   },
@@ -68,7 +85,9 @@ const MAP_DOTS: BranchDot[] = [
     id: "texas",
     name: "StrongX Texas",
     phone: "+259 (0) 256 215",
-    address: "1500 Main St, Dallas, TX 75201",
+    telHref: "tel:+2590256215",
+    address: "V368+53 Las Colinas, Irving",
+    image: "/images/HJRDzDi84uefoHHZYsokhFiak.png",
     left: "48.5%",
     top: "73%",
   },
@@ -76,9 +95,12 @@ const MAP_DOTS: BranchDot[] = [
     id: "new-york",
     name: "StrongX New York",
     phone: "+259 (0) 256 215",
-    address: "159 Pioneer St, Brooklyn, NY 11231",
+    telHref: "tel:+2590256215",
+    address: "159 Pioneer St, Brooklyn",
+    image: "/images/W1L5fI4RpqurtydbmGY5crv0ItM.jpg",
     left: "77%",
     top: "30%",
+    placeBelow: true,
   },
 ];
 
@@ -149,27 +171,66 @@ export function AboutBranchesMapSection() {
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
-                      className={styles.tooltip}
-                      role="tooltip"
+                      className={`${styles.tooltip} ${
+                        dot.placeBelow ? styles.tooltipBelow : styles.tooltipAbove
+                      }`}
+                      role="dialog"
+                      aria-label={dot.name}
                       initial={
-                        prefersReduced ? false : { opacity: 0, y: 8, scale: 0.94 }
+                        prefersReduced ? false : { opacity: 0, scale: 0.78 }
                       }
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        transition: {
+                          duration: 0.36,
+                          delay: 0.05,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      }}
                       exit={
                         prefersReduced
                           ? { opacity: 0 }
-                          : { opacity: 0, y: 6, scale: 0.94 }
+                          : {
+                              opacity: 0,
+                              scale: 0.78,
+                              transition: {
+                                duration: 0.25,
+                                ease: [0.22, 1, 0.36, 1],
+                              },
+                            }
                       }
-                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <p className={styles.tooltipTitle}>{dot.name}</p>
-                      <div className={styles.tooltipRow}>
-                        <Phone size={12} className={styles.tooltipIcon} aria-hidden="true" />
-                        <span>{dot.phone}</span>
+                      <div className={styles.tooltipMedia}>
+                        <Image
+                          src={dot.image}
+                          alt={dot.name}
+                          fill
+                          sizes="240px"
+                          className={styles.tooltipImg}
+                        />
                       </div>
-                      <div className={styles.tooltipRow}>
-                        <MapPin size={12} className={styles.tooltipIcon} aria-hidden="true" />
-                        <span>{dot.address}</span>
+                      <div className={styles.tooltipBody}>
+                        <p className={styles.tooltipTitle}>{dot.name}</p>
+                        <a
+                          href={dot.telHref}
+                          className={styles.tooltipPhoneLink}
+                        >
+                          <Phone
+                            size={13}
+                            className={styles.tooltipIcon}
+                            aria-hidden="true"
+                          />
+                          <span>{dot.phone}</span>
+                        </a>
+                        <div className={styles.tooltipRow}>
+                          <MapPin
+                            size={13}
+                            className={styles.tooltipIcon}
+                            aria-hidden="true"
+                          />
+                          <span>{dot.address}</span>
+                        </div>
                       </div>
                     </motion.div>
                   )}

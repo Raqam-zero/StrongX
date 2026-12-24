@@ -203,8 +203,8 @@ function TrainerCard({
 
   const rawX = useMotionValue(24);
   const rawY = useMotionValue(260);
-  const springX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 });
-  const springY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 });
+  const springX = useSpring(rawX, { stiffness: 110, damping: 24, mass: 1 });
+  const springY = useSpring(rawY, { stiffness: 110, damping: 24, mass: 1 });
 
   const updatePointer = (clientX: number, clientY: number) => {
     const rect = photoBoxRef.current?.getBoundingClientRect();
@@ -314,10 +314,21 @@ function TrainerCard({
                   ? { left: 0, top: 0, bottom: "auto", x: springX, y: springY }
                   : undefined
               }
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.78 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                transition: { duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+              }}
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      scale: 0.78,
+                      transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                    }
+              }
             >
               <InfoCardWatermark />
               <div className={styles.infoHeader}>
