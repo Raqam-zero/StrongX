@@ -16,8 +16,8 @@ interface StatConfig {
 const STATS: StatConfig[] = [
   { target: 100, prefix: "+", suffix: "K", label: "Clients", delay: 0.3 },
   { target: 80, label: "Expert trainers", delay: 0.4 },
-  { target: 8, label: "Branchs", delay: 0.5 },
-  { target: 10, label: "Year of experience", delay: 0.6 },
+  { target: 10, label: "Branches", delay: 0.5 },
+  { target: 30, label: "Years of experience", delay: 0.6 },
 ];
 
 const CAROUSEL_SLIDES = [
@@ -198,7 +198,7 @@ export function FeatureOneSection() {
           viewport={{ once: true, amount: 0.4 }}
           transition={springDelay(0.2)}
         >
-          We are a leading fitness system in Saudi Arabia, with 10 years of
+          We are a leading fitness system in Saudi Arabia, with 30 years of
           experience in the fitness industry and trusted by over 100.000
           customers.
         </motion.p>

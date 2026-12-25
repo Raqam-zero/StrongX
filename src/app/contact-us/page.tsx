@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Contact Us | Power Gym",
   description:
-    "Get in touch with Power Gym. Send us your questions or feedback, find us on the map, or browse all 8 Power Gym branches across Saudi Arabia.",
+    "Get in touch with Power Gym. Send us your questions or feedback, find us on the map, or browse all 10 Power Gym branches across Saudi Arabia.",
 };
 
 export default function ContactUsPage() {

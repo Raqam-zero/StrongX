@@ -269,9 +269,9 @@ export function HeroSection() {
               animate={HERO_ANIMATE}
               transition={springDelay(0.5)}
             >
-              With ten years of experience in the health and wellness industry,
-              our fitness solution continues to be a top option throughout Saudi
-              Arabia.
+              With thirty years of experience in the health and wellness
+              industry, our fitness solution continues to be a top option
+              throughout Saudi Arabia.
             </motion.p>
           </div>
 

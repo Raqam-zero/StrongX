@@ -16,8 +16,8 @@ interface StatItem {
 const STATS: StatItem[] = [
   { target: 100, prefix: "+", suffix: "K", label: "Clients" },
   { target: 80, label: "Expert trainers" },
-  { target: 8, label: "Branchs" },
-  { target: 10, label: "Year of experience" },
+  { target: 10, label: "Branches" },
+  { target: 30, label: "Years of experience" },
 ];
 
 function StatCounter({
@@ -98,7 +98,7 @@ export function AboutStatsVideoSection() {
             <span className={styles.headingLine}>FITNESS JOURNEY</span>
           </h3>
           <p className={styles.subtext}>
-            We are a leading fitness system in Saudi Arabia, with 10 years
+            We are a leading fitness system in Saudi Arabia, with 30 years
             of experience in the fitness industry and trusted by over 100.000
             customers.
           </p>

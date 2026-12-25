@@ -124,6 +124,32 @@ const BRANCHES: BranchItem[] = [
       height: 1170,
     },
   },
+  {
+    id: "al-rashidiyah-hyper",
+    name: "Al-Rashidiyah (Hyper) – Al-Ahsa",
+    phone: "+966 54 447 7777",
+    telHref: "tel:+966544477777",
+    address: "Al-Rashidiyah, Al-Mubarraz, Al-Ahsa",
+    coordinates: "25.4080, 49.5660",
+    image: {
+      src: "/images/mQQvrq8NMRY7rWMxsKhWbEmR8dM.jpg",
+      width: 3028,
+      height: 2010,
+    },
+  },
+  {
+    id: "eastern-towns-villages",
+    name: "Eastern Towns & Villages – Al-Ahsa",
+    phone: "+966 54 447 7777",
+    telHref: "tel:+966544477777",
+    address: "Eastern Towns & Villages, Al-Ahsa",
+    coordinates: "25.3800, 49.6500",
+    image: {
+      src: "/images/ZRkgdTk7bfC1Hb0kDHPt7vPLqOk.png",
+      width: 1280,
+      height: 853,
+    },
+  },
 ];
 
 function PhoneIcon() {
@@ -175,7 +201,7 @@ export function AllBranchesSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
         >
-          ALL BRANCHS
+          ALL BRANCHES
         </motion.h3>
         <motion.p
           className={styles.subtext}
@@ -183,7 +209,7 @@ export function AllBranchesSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
-          We have 8 branchs across Saudi Arabia for your convenience to choose the one closest to you.
+          We have 10 branches across Saudi Arabia for your convenience to choose the one closest to you.
         </motion.p>
       </div>
 

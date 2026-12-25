@@ -27,6 +27,8 @@ const BRANCHES = [
   "Al-Shuwaykah – Qatif",
   "Al-Shahabiyah – Al-Ahsa",
   "Al-Bandariyah – Al-Ahsa",
+  "Al-Rashidiyah (Hyper) – Al-Ahsa",
+  "Eastern Towns & Villages – Al-Ahsa",
 ] as const;
 
 interface TrialSignupSectionProps {

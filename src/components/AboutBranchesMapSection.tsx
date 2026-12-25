@@ -119,10 +119,10 @@ export function AboutBranchesMapSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 id="about-branches-heading" className={styles.heading}>
-            ALL BRANCHS
+            ALL BRANCHES
           </h2>
           <p className={styles.subtext}>
-            We are the leading fitness system in Saudi Arabia with 8
+            We are the leading fitness system in Saudi Arabia with 10
             fitness centers to help you easily choose the right one for you.
           </p>
         </motion.div>
@@ -136,7 +136,7 @@ export function AboutBranchesMapSection() {
         >
           <Image
             src="/images/w7mvBMur7SwicQrVQAWzF5enAl8.png"
-            alt="Power Gym 8 branches across Saudi Arabia"
+            alt="Power Gym 10 branches across Saudi Arabia"
             width={1120}
             height={701}
             sizes="(max-width: 1199px) 100vw, 1120px"
