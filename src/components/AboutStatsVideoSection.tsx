@@ -128,7 +128,7 @@ export function AboutStatsVideoSection() {
           {isPlaying ? (
             <iframe
               className={styles.videoIframe}
-              src="https://www.youtube.com/embed/64slDGodb3M?autoplay=1&rel=0"
+              src="https://www.youtube.com/embed/HHhUZw5XEZw?autoplay=1&rel=0"
               title="Power Gym Fitness Center Tour"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
