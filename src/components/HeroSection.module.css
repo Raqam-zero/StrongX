@@ -42,11 +42,38 @@
   display: block;
 }
 
+.bgVideoWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.bgVideoReady {
+  opacity: 1;
+}
+
+.bgVideo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100vh;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+
 .overlay {
   position: absolute;
   inset: 0;
   background-color: var(--color-black);
-  opacity: 0.6;
+  opacity: 0.62;
   z-index: 1;
   pointer-events: none;
 }

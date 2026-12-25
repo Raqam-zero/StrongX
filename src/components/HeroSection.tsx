@@ -1,11 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
+
+const HERO_VIDEO_ID = "9J3gUemvjLg";
+const HERO_VIDEO_SRC = `https://www.youtube.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
 
 const HERO_INITIAL = {
   opacity: 0.001,
@@ -88,6 +91,38 @@ const SOCIAL_LINKS = [
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+
+    const timer = window.setTimeout(() => {
+      setVideoReady((ready) => {
+        if (!ready) setVideoFailed(true);
+        return ready;
+      });
+    }, 6000);
+
+    function handleMessage(event: MessageEvent) {
+      if (!event.origin.includes("youtube.com")) return;
+      try {
+        const data =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (data?.event === "onError") {
+          setVideoFailed(true);
+        }
+      } catch {
+        // Ignore non-JSON YouTube messages
+      }
+    }
+
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("message", handleMessage);
+    };
+  }, [prefersReduced]);
 
   const common = {
     alt: "Power Gym athlete training with cable rope in gym",
@@ -135,7 +170,7 @@ export function HeroSection() {
       <div className={styles.mobileHeaderSpacer} aria-hidden="true" />
 
       <div className={styles.heroStage}>
-        {/* Responsive Art-Directed Background Image */}
+        {/* Fallback Background Image (shown until video loads or if video fails) */}
         <picture className={styles.bgPicture}>
           <source media="(min-width: 1200px)" srcSet={desktopSrcSet} />
           <source media="(min-width: 810px)" srcSet={tabletSrcSet} />
@@ -148,7 +183,25 @@ export function HeroSection() {
           />
         </picture>
 
-        {/* Dark Overlay (opacity: 0.6) */}
+        {/* Muted Looping YouTube Background Video (no controls) */}
+        {!prefersReduced && !videoFailed && (
+          <div
+            className={`${styles.bgVideoWrap} ${videoReady ? styles.bgVideoReady : ""}`}
+            aria-hidden="true"
+          >
+            <iframe
+              className={styles.bgVideo}
+              src={HERO_VIDEO_SRC}
+              title="Power Gym Hero Background Video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              tabIndex={-1}
+              onLoad={() => setVideoReady(true)}
+              onError={() => setVideoFailed(true)}
+            />
+          </div>
+        )}
+
+        {/* Dark Overlay */}
         <div className={styles.overlay} aria-hidden="true" />
 
         {/* Centered Hero Content */}
