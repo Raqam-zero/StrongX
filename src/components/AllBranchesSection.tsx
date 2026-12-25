@@ -183,7 +183,7 @@ export function AllBranchesSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
-          We have 8 branchs across the United States for your convenience to choose the one closest to you.
+          We have 8 branchs across Saudi Arabia for your convenience to choose the one closest to you.
         </motion.p>
       </div>
 

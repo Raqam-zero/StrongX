@@ -98,7 +98,7 @@ export function AboutStatsVideoSection() {
             <span className={styles.headingLine}>FITNESS JOURNEY</span>
           </h3>
           <p className={styles.subtext}>
-            We are a leading fitness system in the United State, with 10 years
+            We are a leading fitness system in Saudi Arabia, with 10 years
             of experience in the fitness industry and trusted by over 100.000
             customers.
           </p>

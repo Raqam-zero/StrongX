@@ -27,7 +27,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "william-johnson",
     name: "WILLIAM JOHNSON",
     role: "CEO of Power Gym",
-    bio: "William founded Power Gym with a vision to build welcoming, high-performance fitness communities across the United States.",
+    bio: "William founded Power Gym with a vision to build welcoming, high-performance fitness communities across Saudi Arabia.",
     image: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
     xUrl: "https://twitter.com/",
     instagramUrl: "https://www.instagram.com/",

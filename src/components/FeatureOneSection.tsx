@@ -198,7 +198,7 @@ export function FeatureOneSection() {
           viewport={{ once: true, amount: 0.4 }}
           transition={springDelay(0.2)}
         >
-          We are a leading fitness system in the United State, with 10 years of
+          We are a leading fitness system in Saudi Arabia, with 10 years of
           experience in the fitness industry and trusted by over 100.000
           customers.
         </motion.p>
