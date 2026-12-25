@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { ArrowUpRight, Phone, MessageCircle, MapPin } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./Footer.module.css";
 
@@ -32,80 +32,70 @@ function YouTubeIcon() {
   );
 }
 
+const EXPLORE_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Services", href: "/#our-services" },
+  { label: "Trainers", href: "/trainers" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Branches", href: "/#branches" },
+  { label: "Contact Us", href: "/contact-us" },
+];
+
+const SERVICE_LINKS = [
+  { label: "Gym", href: "/gym" },
+  { label: "Aerobics", href: "/yoga" },
+  { label: "CrossFit", href: "/kickfit" },
+  { label: "Group X", href: "/group-x" },
+  { label: "Swimming", href: "/swimming" },
+];
+
+const SUPPORT_LINKS = [
+  { label: "Terms of service", href: "/support/terms-of-service" },
+  { label: "Privacy policy", href: "/support/privacy-policy" },
+  { label: "Refund policy", href: "/support/refund-policy" },
+];
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <div className={styles.columns}>
-          {/* Column 1: Brand */}
+        {/* Top Fightness-inspired Split Grid: Left Brand + Contacts | Right Link Columns */}
+        <div className={styles.topGrid}>
+          {/* Left Column: Logo, Mission, Direct Contacts & Socials */}
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logoLink} aria-label="Power Gym Home">
-              <StrongXLogo />
-            </Link>
-            <p className={styles.brandDesc}>
-              We are a leading fitness system in Saudi Arabia, with 30
-              years of experience in the fitness industry and trusted by over
-              100.000 customers.
-            </p>
-          </div>
+            <div className={styles.brandTop}>
+              <Link href="/" className={styles.logoLink} aria-label="Power Gym Home">
+                <StrongXLogo />
+              </Link>
+              <p className={styles.brandDesc}>
+                Power Gym — صالة القوة الرياضية. Purposeful training halls across
+                Dammam, Al Khobar, Al-Ahsa &amp; Qatif — 30 years of experience
+                helping you build strength, recover better, and progress long term.
+              </p>
+            </div>
 
-          {/* Column 2: Support */}
-          <div className={styles.col}>
-            <h3 className={styles.colHeading}>Support</h3>
-            <ul className={styles.linkList}>
-              <li>
-                <Link href="/support/terms-of-service" prefetch={false} className={styles.link}>
-                  Terms of service
-                </Link>
-              </li>
-              <li>
-                <Link href="/support/privacy-policy" prefetch={false} className={styles.link}>
-                  Privacy policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/support/refund-policy" prefetch={false} className={styles.link}>
-                  Refund policy
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div className={styles.contactBlock}>
+              <a href="tel:+966544477777" className={styles.contactLine}>
+                <Phone size={15} className={styles.contactIcon} aria-hidden="true" />
+                <span>+966 54 447 7777</span>
+              </a>
+              <a
+                href="https://wa.me/966544477777"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.contactLine}
+              >
+                <MessageCircle size={15} className={styles.contactIcon} aria-hidden="true" />
+                <span>WhatsApp Support</span>
+                <ArrowUpRight size={14} className={styles.extIcon} aria-hidden="true" />
+              </a>
+              <div className={styles.contactLineStatic}>
+                <MapPin size={15} className={styles.contactIcon} aria-hidden="true" />
+                <span>Eastern Province, Saudi Arabia · Open 24 Hours (Flagship)</span>
+              </div>
+            </div>
 
-          {/* Column 3: Contact */}
-          <div className={styles.col}>
-            <h3 className={styles.colHeading}>Contact</h3>
-            <ul className={styles.contactList}>
-              <li className={styles.contactRow}>
-                <Phone className={styles.contactIcon} size={16} aria-hidden="true" />
-                <a href="tel:+966544477777" className={styles.link}>
-                  +966 54 447 7777
-                </a>
-              </li>
-              <li className={styles.contactRow}>
-                <MessageCircle className={styles.contactIcon} size={16} aria-hidden="true" />
-                <a
-                  href="https://wa.me/966544477777"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  WhatsApp Support
-                </a>
-              </li>
-              <li className={styles.contactRow}>
-                <MapPin className={styles.contactIcon} size={16} aria-hidden="true" />
-                <span className={styles.address}>
-                  Eastern Province,
-                  <br />
-                  Saudi Arabia
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Social media */}
-          <div className={styles.col}>
-            <h3 className={styles.colHeading}>Social media</h3>
             <div className={styles.socialRow}>
               <a
                 href="https://www.instagram.com/powergym.sa/"
@@ -114,12 +104,7 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="Power Gym on Instagram"
               >
-                <span className={styles.socialIconMask}>
-                  <span className={styles.socialIconTrack}>
-                    <span className={styles.socialIconGlyph}><InstagramIcon /></span>
-                    <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
-                  </span>
-                </span>
+                <InstagramIcon />
               </a>
               <a
                 href="https://www.facebook.com/PowerGym.sa/"
@@ -128,12 +113,7 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="Power Gym on Facebook"
               >
-                <span className={styles.socialIconMask}>
-                  <span className={styles.socialIconTrack}>
-                    <span className={styles.socialIconGlyph}><FacebookIcon /></span>
-                    <span className={styles.socialIconGlyph} aria-hidden="true"><FacebookIcon /></span>
-                  </span>
-                </span>
+                <FacebookIcon />
               </a>
               <a
                 href="https://www.youtube.com/@PowerGym_sa"
@@ -142,19 +122,64 @@ export function Footer() {
                 className={styles.socialBtn}
                 aria-label="Power Gym on YouTube"
               >
-                <span className={styles.socialIconMask}>
-                  <span className={styles.socialIconTrack}>
-                    <span className={styles.socialIconGlyph}><YouTubeIcon /></span>
-                    <span className={styles.socialIconGlyph} aria-hidden="true"><YouTubeIcon /></span>
-                  </span>
-                </span>
+                <YouTubeIcon />
               </a>
+            </div>
+          </div>
+
+          {/* Right Columns: Navigation, Services, Support */}
+          <div className={styles.navCols}>
+            <div className={styles.col}>
+              <h3 className={styles.colHeading}>Navigation</h3>
+              <ul className={styles.linkList}>
+                {EXPLORE_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className={styles.link}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.col}>
+              <h3 className={styles.colHeading}>Services</h3>
+              <ul className={styles.linkList}>
+                {SERVICE_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={styles.link}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.col}>
+              <h3 className={styles.colHeading}>Resources</h3>
+              <ul className={styles.linkList}>
+                {SUPPORT_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} prefetch={false} className={styles.link}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
+        {/* Iconic Large Brand Statement Strip */}
+        <div className={styles.wordmarkStrip} aria-hidden="true">
+          <span className={styles.wordmark}>POWER GYM</span>
+        </div>
+
+        {/* Bottom Copyright + Agency Credit */}
         <div className={styles.bottomBar}>
-          <p className={styles.copyright}>© Copyright 2026 Power Gym. All rights Reserved</p>
+          <p className={styles.copyright}>
+            © Copyright 2026 Power Gym — صالة القوة الرياضية. All Rights Reserved.
+          </p>
           <p className={styles.credit}>
             Created by{" "}
             <a
@@ -163,7 +188,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className={styles.creditLink}
             >
-              RAQAM ZERO
+              Raqam Zero
             </a>
           </p>
         </div>

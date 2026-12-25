@@ -2,7 +2,7 @@
   --frame-bg: #070708;
   --frame-border: 14px;
   --frame-notch-h: 74px;
-  --frame-cta-h: 80px;
+  --frame-cta-h: 74px;
   --frame-corner: 20px;
   position: fixed;
   inset: 0;
@@ -337,7 +337,7 @@
   position: relative;
   height: 100%;
   background-color: var(--frame-bg);
-  padding: 15px 18px 15px 4px;
+  padding: 12px 12px 12px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
