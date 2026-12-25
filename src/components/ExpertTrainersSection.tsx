@@ -25,101 +25,175 @@ interface TrainerData {
     height: number;
     objectPosition?: string;
   };
-  xUrl: string;
   instagramUrl: string;
-  linkedinUrl: string;
   column: "left" | "right";
   delay: number;
 }
 
-// Verbatim live site data including intentional vertical vs hover-card name differences
 const TRAINERS: TrainerData[] = [
   {
-    id: "liam-daniel",
-    verticalRole: "Gym Trainer",
-    verticalName: "Liam Daniel",
-    hoverName: "David Smith",
-    hoverRole: "Gym Trainer",
+    id: "hassan-al-qaisoom",
+    verticalRole: "IFBB Pro",
+    verticalName: "HASSAN AL-QAISOOM",
+    hoverName: "HASSAN AL-QAISOOM",
+    hoverRole: "IFBB Pro",
     hoverBio:
-      "David is a gym trainer with 15 years of experience, holds an ISSA-CPT certification, and has helped hundreds of students transform their bodies.",
+      "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
     image: {
-      src: "/images/0cLxYA4WrWZauEbVxzvhnZnEeMA.jpg",
-      width: 2000,
-      height: 3000,
+      src: "/images/powergym/trainers/hassan-al-qaisoom.jpg",
+      width: 640,
+      height: 1136,
+      objectPosition: "50% 20%",
     },
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
+    instagramUrl: "https://www.instagram.com/ifbbpro_hassanq/",
     column: "left",
+    delay: 0.35,
+  },
+  {
+    id: "abdullah-buhaleem",
+    verticalRole: "IFBB Pro",
+    verticalName: "ABDULLAH BUHALEEM",
+    hoverName: "ABDULLAH BUHALEEM",
+    hoverRole: "IFBB Pro",
+    hoverBio:
+      "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
+    image: {
+      src: "/images/powergym/trainers/abdullah-buhaleem.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
+    },
+    instagramUrl: "https://www.instagram.com/abdullah_ifbb_pro/",
+    column: "right",
     delay: 0.4,
   },
   {
-    id: "amelia-rose",
-    verticalRole: "Aerobics Trainer",
-    verticalName: "Amelia Rose",
-    hoverName: "amelia rose",
-    hoverRole: "Aerobics Trainer",
+    id: "ali-abu-al-makarem",
+    verticalRole: "IFBB Pro",
+    verticalName: "ALI ABU AL-MAKAREM",
+    hoverName: "ALI ABU AL-MAKAREM",
+    hoverRole: "IFBB Pro",
     hoverBio:
-      "Maya Rose is an aerobics instructor with 8 years of experience, holds a certified group fitness credential, and has taught hundreds of aerobics & Swedish classes at Power Gym.",
+      "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
     image: {
-      src: "/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg",
-      width: 928,
-      height: 1111,
+      src: "/images/powergym/trainers/ali-abu-al-makarem.jpg",
+      width: 640,
+      height: 1136,
+      objectPosition: "50% 20%",
     },
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
-    column: "right",
-    delay: 0.6,
+    instagramUrl: "https://www.instagram.com/abualmakarem.92/",
+    column: "left",
+    delay: 0.45,
   },
   {
-    id: "william-garcia",
-    verticalRole: "CrossFit Trainer",
-    verticalName: "William Garcia",
-    hoverName: "omma amir",
-    hoverRole: "CrossFit Trainer",
+    id: "meshaal-al-hassan",
+    verticalRole: "IFBB Pro",
+    verticalName: "MESHAAL AL-HASSAN",
+    hoverName: "MESHAAL AL-HASSAN",
+    hoverRole: "IFBB Pro",
     hoverBio:
-      "Omma Amir is a CrossFit & functional training instructor with over 10 years of experience, ISSA-CPT certified, and has successfully trained thousands of students.",
+      "Meshaal is a professional champion of Power Gym who competed at Saudi Classic 2026.",
     image: {
-      src: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
-      width: 2000,
-      height: 3000,
+      src: "/images/powergym/trainers/meshaal-al-hassan.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
     },
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
-    column: "left",
+    instagramUrl: "https://www.instagram.com/mishal.fit/",
+    column: "right",
     delay: 0.5,
   },
   {
-    id: "evelyn-clarke",
-    verticalRole: "Group X Trainer",
-    verticalName: "Evelyn Clarke",
-    hoverName: "EVELYN CLARKE",
-    hoverRole: "Group X Trainer",
+    id: "mohamed-al-bagshi",
+    verticalRole: "IFBB Pro",
+    verticalName: "MOHAMED AL-BAGSHI",
+    hoverName: "MOHAMED AL-BAGSHI",
+    hoverRole: "IFBB Pro",
     hoverBio:
-      "Evelyn Clarke is a Group X instructor with over 8 years of experience, holds a Les Mills Master Trainer certification, and has taught thousands of Group X classes in various formats.",
+      "Mohamed is an international professional champion preparing for the Evls Prague Pro.",
     image: {
-      src: "/images/jzrHysSekMuteP7XfXiBXwbPvBI.png",
-      width: 1652,
-      height: 1500,
-      objectPosition: "58.4% 48.6%",
+      src: "/images/powergym/trainers/mohamed-al-bagshi.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
     },
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
+    instagramUrl: "https://www.instagram.com/muhammda_/",
+    column: "left",
+    delay: 0.35,
+  },
+  {
+    id: "abdullah-al-boali",
+    verticalRole: "Bodybuilding Champion",
+    verticalName: "ABDULLAH AL-BOALI",
+    hoverName: "ABDULLAH AL-BOALI",
+    hoverRole: "Bodybuilding Champion",
+    hoverBio:
+      "Abdullah is a bodybuilding champion who reached the podium with Power Gym.",
+    image: {
+      src: "/images/powergym/trainers/abdullah-al-boali.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
+    },
+    instagramUrl: "https://www.instagram.com/powergym.sa/",
     column: "right",
-    delay: 0.6,
+    delay: 0.4,
+  },
+  {
+    id: "baqer-al-hassan",
+    verticalRole: "Bodybuilding Champion",
+    verticalName: "BAQER AL-HASSAN",
+    hoverName: "BAQER AL-HASSAN",
+    hoverRole: "Bodybuilding Champion",
+    hoverBio:
+      "Baqer is a bodybuilding champion with Power Gym.",
+    image: {
+      src: "/images/powergym/trainers/baqer-al-hassan.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
+    },
+    instagramUrl: "https://www.instagram.com/baqer.16/",
+    column: "left",
+    delay: 0.45,
+  },
+  {
+    id: "yousef-al-nuaimi",
+    verticalRole: "Bodybuilding Champion",
+    verticalName: "YOUSEF AL-NUAIMI",
+    hoverName: "YOUSEF AL-NUAIMI",
+    hoverRole: "Bodybuilding Champion",
+    hoverBio:
+      "Yousef is a bodybuilding champion with Power Gym.",
+    image: {
+      src: "/images/powergym/trainers/yousef-al-nuaimi.jpg",
+      width: 640,
+      height: 1136,
+      objectPosition: "50% 20%",
+    },
+    instagramUrl: "https://www.instagram.com/al.ysfe/",
+    column: "right",
+    delay: 0.5,
+  },
+  {
+    id: "akram-buarish",
+    verticalRole: "Personal Coach",
+    verticalName: "AKRAM BUARISH",
+    hoverName: "AKRAM BUARISH",
+    hoverRole: "Personal Coach",
+    hoverBio:
+      "Akram is a certified personal coach and bodybuilding champion with Power Gym.",
+    image: {
+      src: "/images/powergym/trainers/akram-buarish.jpg",
+      width: 540,
+      height: 960,
+      objectPosition: "50% 20%",
+    },
+    instagramUrl: "https://www.instagram.com/coach_kr45/",
+    column: "left",
+    delay: 0.35,
   },
 ];
-
-function XIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 function InstagramIcon() {
   return (
@@ -141,46 +215,16 @@ function InstagramIcon() {
   );
 }
 
-function LinkedInIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.16V23h-4V8z" />
-    </svg>
-  );
-}
-
 function InfoCardWatermark() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 280 242"
-      className={styles.infoCardWatermark}
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/images/powergym/logo-black.png"
+      alt=""
       aria-hidden="true"
-    >
-      <g transform="translate(3.784 2.031)">
-        <path d="M 0 239.972 L 0 0 L 272.432 0 L 272.432 239.972 Z" fill="transparent" />
-        <path
-          d="M 64.159 184.917 C 58.163 178.283 53.072 170.82 49.082 162.724 L 34.491 178.094 L 32.435 180.265 C 36.934 187.975 42.28 195.15 48.326 201.644 C 48.869 202.228 49.42 202.802 49.971 203.378 L 51.616 201.644 L 65.788 186.676 C 65.228 186.092 64.694 185.508 64.159 184.917 Z M 44.592 152.047 L 27.237 170.319 C 27.59 171.091 27.96 171.856 28.339 172.62 L 30.527 170.319 L 45.513 154.545 C 45.192 153.715 44.888 152.885 44.592 152.047 Z M 244.092 67.352 L 241.904 69.653 L 226.918 85.426 C 227.239 86.257 227.543 87.087 227.839 87.926 L 245.194 69.653 C 244.84 68.881 244.47 68.116 244.092 67.352 Z M 224.113 38.328 C 223.57 37.745 223.019 37.169 222.46 36.594 L 220.823 38.328 L 206.651 53.296 C 207.202 53.872 207.745 54.455 208.28 55.047 C 214.267 61.68 219.359 69.144 223.348 77.257 L 237.948 61.877 L 240.004 59.716 C 235.497 51.998 230.167 44.838 224.113 38.328 Z"
-          fill="rgb(227, 207, 27)"
-        />
-        <path
-          d="M 256.281 119.979 C 256.281 186.138 202.414 239.969 136.218 239.969 C 105.358 239.969 77.179 228.272 55.892 209.079 L 57.422 207.46 L 71.693 192.394 C 88.858 207.691 111.47 216.995 136.218 216.995 C 182.156 216.995 220.74 184.947 230.758 142.041 C 231.285 139.78 231.737 137.495 232.099 135.185 C 232.888 130.229 233.291 125.149 233.291 119.979 C 233.291 108.751 231.375 97.959 227.838 87.923 L 245.193 69.65 C 252.308 84.964 256.281 102.019 256.281 119.979 Z"
-          fill="rgb(227, 207, 27)"
-        />
-        <path
-          d="M 216.544 30.881 L 215.014 32.5 L 200.736 47.575 C 183.57 32.27 160.967 22.974 136.218 22.974 C 90.272 22.974 51.688 55.022 41.67 97.929 C 41.144 100.181 40.691 102.465 40.329 104.783 C 39.54 109.731 39.137 114.811 39.137 119.982 C 39.137 131.218 41.053 142.01 44.59 152.047 L 27.235 170.318 C 20.12 155.005 16.148 137.949 16.148 119.982 C 16.148 53.83 70.014 0 136.218 0 C 167.078 0 195.258 11.697 216.544 30.881 Z"
-          fill="rgb(227, 207, 27)"
-        />
-        <path
-          d="M 180.221 65.825 L 67.446 184.919 L 65.784 186.678 L 51.613 201.645 L 49.968 203.38 L 39.505 214.427 L 0 214.427 L 32.432 180.266 L 34.488 178.096 L 49.079 162.726 L 51.267 160.416 L 111.837 96.607 L 57.527 96.574 L 86.084 66.227 Z"
-          fill="rgb(227, 207, 27)"
-        />
-        <path
-          d="M 272.432 25.546 L 240 59.715 L 237.944 61.876 L 223.345 77.255 L 221.156 79.556 L 160.587 143.357 L 214.897 143.398 L 186.339 173.745 L 92.212 174.148 L 204.986 55.046 L 206.648 53.295 L 220.819 38.327 L 222.456 36.593 L 232.918 25.546 Z"
-          fill="rgb(227, 207, 27)"
-        />
-      </g>
-    </svg>
+      className={styles.infoCardWatermark}
+      style={{ opacity: 0.08, objectFit: "contain" }}
+    />
   );
 }
 
@@ -201,18 +245,24 @@ function TrainerCard({
   const photoBoxRef = useRef<HTMLDivElement>(null);
   const [hasPointer, setHasPointer] = useState(false);
 
-  const rawX = useMotionValue(24);
-  const rawY = useMotionValue(260);
-  const springX = useSpring(rawX, { stiffness: 110, damping: 24, mass: 1 });
-  const springY = useSpring(rawY, { stiffness: 110, damping: 24, mass: 1 });
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springConfig = { stiffness: 120, damping: 24, mass: 0.85 };
+  const springX = useSpring(mouseX, springConfig);
+  const springY = useSpring(mouseY, springConfig);
 
   const updatePointer = (clientX: number, clientY: number) => {
-    const rect = photoBoxRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = Math.max(-16, Math.min(rect.width - 180, clientX - rect.left + 16));
-    const y = Math.max(16, Math.min(rect.height - 140, clientY - rect.top + 16));
-    rawX.set(x);
-    rawY.set(y);
+    const el = photoBoxRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cardW = 300;
+    const cardH = 170;
+    const rawX = clientX - rect.left + 16;
+    const rawY = clientY - rect.top - cardH * 0.5;
+    const clampedX = Math.max(-20, Math.min(rect.width - cardW + 40, rawX));
+    const clampedY = Math.max(12, Math.min(rect.height - cardH - 12, rawY));
+    mouseX.set(clampedX);
+    mouseY.set(clampedY);
   };
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -253,18 +303,8 @@ function TrainerCard({
         onMouseMove={handleMouseMove}
       >
         <div className={styles.photoInner}>
-          {/* Social links top-left */}
+          {/* Social link top-left (Instagram only) */}
           <div className={styles.socialRail}>
-            <a
-              href={trainer.xUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialBtn}
-              aria-label={`${trainer.verticalName} on X`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <XIcon />
-            </a>
             <a
               href={trainer.instagramUrl}
               target="_blank"
@@ -274,16 +314,6 @@ function TrainerCard({
               onClick={(e) => e.stopPropagation()}
             >
               <InstagramIcon />
-            </a>
-            <a
-              href={trainer.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialBtn}
-              aria-label={`${trainer.verticalName} on LinkedIn`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <LinkedInIcon />
             </a>
           </div>
 
