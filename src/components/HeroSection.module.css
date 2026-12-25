@@ -184,13 +184,13 @@
 .socialRail {
   position: absolute;
   bottom: 235px;
-  left: -195px;
+  left: -170px;
   transform: rotate(90deg);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   z-index: 2;
 }
 
@@ -211,6 +211,7 @@
   color: var(--color-white);
   opacity: 0.5;
   white-space: nowrap;
+  margin: 0 4px;
 }
 
 .socialIcons {

@@ -9,14 +9,14 @@ import styles from "./TrialSignupSection.module.css";
 
 const SERVICES = ["Gym", "Aerobics", "CrossFit", "Group X", "Swimming"] as const;
 const BRANCHES = [
-  "New York",
-  "Washington",
-  "California",
-  "Montana",
-  "Arizona",
-  "New Mexico",
-  "Colorado",
-  "Texas",
+  "Dammam Corniche – Al-Shati",
+  "Hay Al-Noor – Dammam",
+  "Al-Khaleej – Dammam",
+  "Ibn Khaldun – Dammam",
+  "Al-Thuqba – Al Khobar",
+  "Al-Shuwaykah – Qatif",
+  "Al-Shahabiyah – Al-Ahsa",
+  "Al-Bandariyah – Al-Ahsa",
 ] as const;
 
 interface TrialSignupSectionProps {

@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Clock, Phone, Mail, ChevronDown } from "lucide-react";
+import { Clock, Phone, ChevronDown } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./Header.module.css";
@@ -158,19 +158,6 @@ export function Header({ variant }: HeaderProps) {
                       </span>
                       <a href="tel:+966544477777" className={styles.utilityLink}>
                         +966 54 447 7777
-                      </a>
-                    </div>
-                    <div className={styles.utilityItem}>
-                      <span className={styles.utilityIcon}>
-                        <Mail size={18} strokeWidth={2} />
-                      </span>
-                      <a
-                        href="https://www.instagram.com/powergym.sa/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.utilityLink}
-                      >
-                        @powergym.sa
                       </a>
                     </div>
                   </div>
@@ -396,19 +383,6 @@ export function Header({ variant }: HeaderProps) {
                     <span className={styles.mobileInfoText}>
                       6 a.m - 9 p.m (Mon - Sun)
                     </span>
-                  </div>
-                  <div className={styles.mobileInfoRow}>
-                    <span className={styles.utilityIcon}>
-                      <Mail size={20} strokeWidth={2} />
-                    </span>
-                    <a
-                      href="https://www.instagram.com/powergym.sa/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.mobileInfoText}
-                    >
-                      @powergym.sa
-                    </a>
                   </div>
                   <div className={styles.mobileInfoRow}>
                     <span className={styles.utilityIcon}>
