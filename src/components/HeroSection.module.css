@@ -211,13 +211,13 @@
 .socialRail {
   position: absolute;
   bottom: 235px;
-  left: -170px;
+  left: -183px;
   transform: rotate(90deg);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   z-index: 2;
 }
 
