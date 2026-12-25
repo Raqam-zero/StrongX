@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./OurServices.module.css";
 
 interface ServiceItem {
@@ -115,6 +115,7 @@ const SERVICES: ServiceItem[] = [
 ];
 
 const VISIBLE_COUNT = 5;
+const MOBILE_INITIAL_COUNT = 4;
 const MAX_OFFSET = SERVICES.length - VISIBLE_COUNT;
 
 function springDelay(delay: number) {
@@ -132,6 +133,8 @@ function ServiceColumn({
   prefersReduced,
   isHovered,
   isDimmed,
+  mobileCollapsed,
+  forceVisible,
   onHoverChange,
   didDragRef,
 }: {
@@ -139,6 +142,8 @@ function ServiceColumn({
   prefersReduced: boolean | null;
   isHovered: boolean;
   isDimmed: boolean;
+  mobileCollapsed: boolean;
+  forceVisible: boolean;
   onHoverChange: (id: string | null) => void;
   didDragRef: React.MutableRefObject<boolean>;
 }) {
@@ -203,11 +208,18 @@ function ServiceColumn({
       id={service.id}
       className={`${styles.columnOuter} ${
         isDimmed ? styles.columnDimmed : ""
-      } ${isHovered ? styles.columnActive : ""}`}
+      } ${isHovered ? styles.columnActive : ""} ${
+        mobileCollapsed ? styles.mobileExtraCollapsed : ""
+      }`}
       initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+      animate={forceVisible ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={springDelay(service.delay)}
+      transition={
+        forceVisible
+          ? { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+          : springDelay(service.delay)
+      }
       onMouseEnter={() => onHoverChange(service.id)}
       onMouseLeave={() => onHoverChange(null)}
     >
@@ -242,10 +254,23 @@ export function OurServices() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragStartX = useRef<number | null>(null);
   const didDragRef = useRef(false);
   const wheelLockRef = useRef(false);
+
+  const handleMobileToggle = () => {
+    if (mobileExpanded) {
+      setMobileExpanded(false);
+      window.setTimeout(() => {
+        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    } else {
+      setMobileExpanded(true);
+    }
+  };
 
   const handlePrev = () => {
     setOffset((prev) => (prev <= 0 ? MAX_OFFSET : prev - 1));
@@ -316,8 +341,11 @@ export function OurServices() {
     }, 320);
   };
 
+  const hiddenCount = SERVICES.length - MOBILE_INITIAL_COUNT;
+
   return (
     <section
+      ref={sectionRef}
       id="our-services"
       className={styles.section}
       aria-label="Our services"
@@ -385,13 +413,15 @@ export function OurServices() {
               : { type: "spring", stiffness: 260, damping: 32 }
           }
         >
-          {SERVICES.map((service) => (
+          {SERVICES.map((service, index) => (
             <ServiceColumn
               key={service.id}
               service={service}
               prefersReduced={prefersReduced}
               isHovered={hoveredId === service.id}
               isDimmed={hoveredId !== null && hoveredId !== service.id}
+              mobileCollapsed={index >= MOBILE_INITIAL_COUNT && !mobileExpanded}
+              forceVisible={index >= MOBILE_INITIAL_COUNT && mobileExpanded}
               onHoverChange={setHoveredId}
               didDragRef={didDragRef}
             />
@@ -417,6 +447,30 @@ export function OurServices() {
           </button>
         </div>
       </div>
+
+      {hiddenCount > 0 && (
+        <div className={styles.mobileToggleWrap}>
+          <button
+            type="button"
+            onClick={handleMobileToggle}
+            className={styles.mobileToggleBtn}
+            aria-expanded={mobileExpanded}
+          >
+            <span>{mobileExpanded ? "Show Less" : "See All"}</span>
+            {!mobileExpanded && (
+              <span className={styles.mobileToggleCount}>+{hiddenCount}</span>
+            )}
+            <span
+              className={`${styles.mobileToggleChevron} ${
+                mobileExpanded ? styles.mobileToggleChevronOpen : ""
+              }`}
+              aria-hidden="true"
+            >
+              <ChevronDown size={15} strokeWidth={2.2} />
+            </span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
