@@ -138,13 +138,13 @@ export function PricingSection() {
       data-section="pricing"
       aria-label="Pricing"
     >
-      {/* Faint Olive Watermarks */}
+      {/* Faint Olive Dollar Watermarks */}
       <div className={styles.bgDollars} aria-hidden="true">
-        <span className={styles.dollarTopLeft}>SAR</span>
-        <span className={styles.dollarTopCenter}>SAR</span>
-        <span className={styles.dollarTopRight}>SAR</span>
-        <span className={styles.dollarBottomLeft}>SAR</span>
-        <span className={styles.dollarBottomRight}>SAR</span>
+        <span className={styles.dollarTopLeft}>$</span>
+        <span className={styles.dollarTopCenter}>$</span>
+        <span className={styles.dollarTopRight}>$</span>
+        <span className={styles.dollarBottomLeft}>$</span>
+        <span className={styles.dollarBottomRight}>$</span>
       </div>
 
       <div className={styles.inner}>
@@ -275,9 +275,30 @@ export function PricingSection() {
           })}
         </div>
 
-        <p className={styles.extraLine}>
-          One-day pass: 130 SAR — Massage for members: 1 session 115 SAR, 5 sessions 500 SAR, 10 sessions 900 SAR.
-        </p>
+        <div className={styles.addonsCard}>
+          <div className={styles.addonsGroup}>
+            <div className={styles.addonBlock}>
+              <h4 className={styles.addonTitle}>One-Day Pass (Category B+)</h4>
+              <p className={styles.addonDetails}>130 SAR</p>
+            </div>
+            <div className={styles.addonDivider} aria-hidden="true" />
+            <div className={styles.addonBlock}>
+              <h4 className={styles.addonTitle}>Massage for Members</h4>
+              <p className={styles.addonDetails}>
+                1 session 115 SAR · 5 sessions 500 SAR · 10 sessions 900 SAR
+              </p>
+            </div>
+          </div>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.addonsBtn}
+          >
+            <span>Book via WhatsApp</span>
+            <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
