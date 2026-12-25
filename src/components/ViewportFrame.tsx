@@ -315,6 +315,8 @@ export function ViewportFrame() {
               </feMerge>
             </filter>
           </defs>
+          {/* Subtle static separator stroke separating outer frame from page content */}
+          <path d={contour.d} className={styles.frameBaseStroke} />
           {/* Soft ambient glow trail following scroll progress */}
           <motion.path
             d={contour.d}

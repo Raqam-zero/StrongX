@@ -2,7 +2,7 @@
   width: 100%;
   background-color: #070708;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 72px 48px 96px;
+  padding: 64px 48px 96px;
 }
 
 .container {
@@ -11,36 +11,128 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 48px;
 }
 
-.topGrid {
+/* Hyperfit-exact Top Bar: Logo | Frosted Pill Cluster | Split BACK TO TOP */
+.hyperTopBar {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 64px;
-}
-
-.brandCol {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 400px;
-  width: 100%;
-}
-
-.brandTop {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .logoLink {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+}
+
+.pillNav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.pillLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.pillLink:hover,
+.pillLink:focus-visible {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+/* Split BACK TO TOP button matching Hyperfit */
+.backToTopSplit {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.backToTopPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #070708;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.backToTopCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #070708;
+  transition: background-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backToTopSplit:hover .backToTopPill,
+.backToTopSplit:hover .backToTopCircle,
+.backToTopSplit:focus-visible .backToTopPill,
+.backToTopSplit:focus-visible .backToTopCircle {
+  background-color: var(--color-yellow);
+}
+
+.backToTopSplit:hover .backToTopCircle {
+  transform: translateY(-2px);
+}
+
+/* Middle Grid */
+.middleGrid {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 440px;
+  width: 100%;
 }
 
 .brandDesc {
@@ -95,9 +187,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.86);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,7 +208,7 @@
 
 .navCols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
   gap: 48px;
 }
 
@@ -159,30 +251,6 @@
   color: var(--color-yellow);
 }
 
-.wordmarkStrip {
-  width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 20px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 10vw, 136px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(239, 217, 21, 0.35);
-  user-select: none;
-  white-space: nowrap;
-}
-
 .bottomBar {
   display: flex;
   flex-direction: row;
@@ -190,13 +258,16 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .copyright,
 .credit {
   font-family: var(--font-sans);
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.56);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
   margin: 0;
 }
 
@@ -211,9 +282,14 @@
 }
 
 @media (max-width: 1024px) {
-  .topGrid {
+  .hyperTopBar {
     flex-direction: column;
-    gap: 44px;
+    align-items: flex-start;
+  }
+
+  .middleGrid {
+    flex-direction: column;
+    gap: 36px;
   }
 
   .brandCol {
@@ -231,9 +307,9 @@
     padding: 48px 24px 96px;
   }
 
-  .navCols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+  .pillLink {
+    padding: 10px 15px;
+    font-size: 13px;
   }
 
   .bottomBar {

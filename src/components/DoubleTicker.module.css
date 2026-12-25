@@ -2,11 +2,10 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  padding: 48px 0 56px;
+  padding: 20px 0;
   scroll-margin-top: 64px;
   background-color: var(--color-black);
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,20 +14,18 @@
 .stage {
   position: relative;
   width: 100%;
-  height: 224px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  overflow: visible;
+  gap: 8px;
+  overflow: hidden;
 }
 
 .ribbon {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 112%;
-  height: 72px;
+  position: relative;
+  width: 100%;
+  height: 54px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -37,13 +34,11 @@
 .whiteRibbon {
   background-color: var(--color-white);
   z-index: 1;
-  transform: translate(-50%, -50%) rotate(5deg);
 }
 
 .yellowRibbon {
   background-color: var(--color-yellow);
   z-index: 2;
-  transform: translate(-50%, -50%) rotate(-5deg);
 }
 
 .track {
@@ -72,26 +67,26 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 48px;
-  height: 64px;
-  padding-left: 48px;
+  gap: 40px;
+  height: 54px;
+  padding-left: 40px;
   flex-shrink: 0;
 }
 
 .itemText {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 900;
-  line-height: 140%;
-  letter-spacing: 0;
+  line-height: 120%;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: rgb(13, 13, 13);
   white-space: nowrap;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 100%;
   background-color: rgb(13, 13, 13);
   flex-shrink: 0;
@@ -99,43 +94,33 @@
 
 /* Tablet (810px - 1199px) */
 @media (max-width: 1199px) {
-  .stage {
-    height: 152px;
+  .ribbon,
+  .sequence {
+    height: 48px;
   }
 
-  .ribbon {
-    height: 56px;
-  }
-
-  .whiteRibbon {
-    transform: translate(-50%, -50%) rotate(6deg);
-  }
-
-  .yellowRibbon {
-    transform: translate(-50%, -50%) rotate(-6deg);
+  .itemText {
+    font-size: 18px;
   }
 }
 
 /* Mobile (<= 809px) */
 @media (max-width: 809px) {
   .section {
-    padding: 24px 0 0;
+    padding: 14px 0;
   }
 
-  .stage {
-    height: 144px;
+  .ribbon,
+  .sequence {
+    height: 42px;
   }
 
-  .ribbon {
-    width: 120%;
-    height: 48px;
+  .sequence {
+    gap: 24px;
+    padding-left: 24px;
   }
 
-  .whiteRibbon {
-    transform: translate(-50%, -50%) rotate(10deg);
-  }
-
-  .yellowRibbon {
-    transform: translate(-50%, -50%) rotate(-10deg);
+  .itemText {
+    font-size: 15px;
   }
 }

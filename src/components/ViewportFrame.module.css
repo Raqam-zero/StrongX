@@ -60,6 +60,13 @@
   overflow: visible;
 }
 
+.frameBaseStroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
 .frameProgressGlow {
   fill: none;
   stroke: rgba(239, 217, 21, 0.55);

@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Phone, MessageCircle, MapPin } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUp, ArrowUpRight, Phone, MessageCircle, MapPin } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./Footer.module.css";
 
@@ -32,14 +33,12 @@ function YouTubeIcon() {
   );
 }
 
-const EXPLORE_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Services", href: "/#our-services" },
-  { label: "Trainers", href: "/trainers" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Branches", href: "/#branches" },
-  { label: "Contact Us", href: "/contact-us" },
+const TOP_PILL_LINKS = [
+  { label: "ABOUT US", href: "/about-us" },
+  { label: "SERVICES", href: "/#our-services" },
+  { label: "TRAINERS", href: "/trainers" },
+  { label: "PRICING", href: "/#pricing" },
+  { label: "CONTACT US", href: "/contact-us" },
 ];
 
 const SERVICE_LINKS = [
@@ -57,23 +56,62 @@ const SUPPORT_LINKS = [
 ];
 
 export function Footer() {
+  const prefersReduced = useReducedMotion();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        {/* Top Fightness-inspired Split Grid: Left Brand + Contacts | Right Link Columns */}
-        <div className={styles.topGrid}>
-          {/* Left Column: Logo, Mission, Direct Contacts & Socials */}
-          <div className={styles.brandCol}>
-            <div className={styles.brandTop}>
-              <Link href="/" className={styles.logoLink} aria-label="Power Gym Home">
-                <StrongXLogo />
+        {/* Hyperfit-exact Top Row: Logo | Frosted Pill Nav Cluster | Split BACK TO TOP ↑ Button */}
+        <motion.div
+          className={styles.hyperTopBar}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Link href="/" className={styles.logoLink} aria-label="Power Gym Home">
+            <StrongXLogo />
+          </Link>
+
+          <nav className={styles.pillNav} aria-label="Footer quick links">
+            {TOP_PILL_LINKS.map((item) => (
+              <Link key={item.label} href={item.href} className={styles.pillLink}>
+                {item.label}
               </Link>
-              <p className={styles.brandDesc}>
-                Power Gym — صالة القوة الرياضية. Purposeful training halls across
-                Dammam, Al Khobar, Al-Ahsa &amp; Qatif — 30 years of experience
-                helping you build strength, recover better, and progress long term.
-              </p>
-            </div>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className={styles.backToTopSplit}
+            aria-label="Back to top"
+          >
+            <span className={styles.backToTopPill}>BACK TO TOP</span>
+            <span className={styles.backToTopCircle} aria-hidden="true">
+              <ArrowUp size={16} strokeWidth={2.5} />
+            </span>
+          </button>
+        </motion.div>
+
+        {/* Middle Info Row: Power Gym Mission + Contacts + Socials | Services & Resources */}
+        <motion.div
+          className={styles.middleGrid}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className={styles.brandCol}>
+            <p className={styles.brandDesc}>
+              Power Gym — صالة القوة الرياضية. Purposeful training halls across
+              Dammam, Al Khobar, Al-Ahsa &amp; Qatif — 30 years of experience
+              helping you build strength, recover better, and progress long term.
+            </p>
 
             <div className={styles.contactBlock}>
               <a href="tel:+966544477777" className={styles.contactLine}>
@@ -127,21 +165,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Right Columns: Navigation, Services, Support */}
           <div className={styles.navCols}>
-            <div className={styles.col}>
-              <h3 className={styles.colHeading}>Navigation</h3>
-              <ul className={styles.linkList}>
-                {EXPLORE_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className={styles.link}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <div className={styles.col}>
               <h3 className={styles.colHeading}>Services</h3>
               <ul className={styles.linkList}>
@@ -168,20 +192,12 @@ export function Footer() {
               </ul>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Iconic Large Brand Statement Strip */}
-        <div className={styles.wordmarkStrip} aria-hidden="true">
-          <span className={styles.wordmark}>POWER GYM</span>
-        </div>
-
-        {/* Bottom Copyright + Agency Credit */}
+        {/* Bottom Copyright & Agency Credit */}
         <div className={styles.bottomBar}>
-          <p className={styles.copyright}>
-            © Copyright 2026 Power Gym — صالة القوة الرياضية. All Rights Reserved.
-          </p>
           <p className={styles.credit}>
-            Created by{" "}
+            Design &amp; Developed by{" "}
             <a
               href="https://raqamzero.vercel.app/"
               target="_blank"
@@ -190,6 +206,9 @@ export function Footer() {
             >
               Raqam Zero
             </a>
+          </p>
+          <p className={styles.copyright}>
+            © 2026 POWER GYM — صالة القوة الرياضية. ALL RIGHTS RESERVED.
           </p>
         </div>
       </div>
