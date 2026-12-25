@@ -141,8 +141,8 @@ export function AboutStatsVideoSection() {
               aria-label="Play Power Gym introduction video"
             >
               <Image
-                src="/images/about-video-poster.webp"
-                alt="Power Gym Fitness Center interior"
+                src="/images/powergym/about-video-poster.jpg"
+                alt="Power Gym Fitness Center — Eastern Cities & Villages Opening"
                 fill
                 sizes="(max-width: 1199px) 100vw, 1120px"
                 className={styles.posterImage}
