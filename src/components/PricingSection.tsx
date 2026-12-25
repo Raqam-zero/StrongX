@@ -194,13 +194,11 @@ export function PricingSection() {
                   animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
                   transition={{ type: "spring", stiffness: 100, damping: 30, delay: plan.delay }}
                 >
+                  {plan.badge && (
+                    <span className={styles.popularBadge}>{plan.badge}</span>
+                  )}
                   <div className={styles.cardTop}>
-                    <div className={styles.titleRow}>
-                      <h4 className={styles.planTitleBlack}>{plan.title}</h4>
-                      {plan.badge && (
-                        <span className={styles.popularBadge}>{plan.badge}</span>
-                      )}
-                    </div>
+                    <h4 className={styles.planTitleBlack}>{plan.title}</h4>
                     <p className={styles.branchesLineLight}>{plan.branches}</p>
                     <div className={styles.priceRow}>
                       <span className={styles.priceBlack}>
@@ -275,42 +273,29 @@ export function PricingSection() {
           })}
         </div>
 
-        <div className={styles.addonsGrid}>
-          <div className={styles.addonCard}>
+        <div className={styles.addonsCard}>
+          <div className={styles.addonsGroup}>
             <div className={styles.addonBlock}>
-              <h4 className={styles.addonTitle}>One-Day Pass</h4>
-              <p className={styles.addonPrice}>130 SAR</p>
-              <p className={styles.addonDetails}>Available at Category B+ branches</p>
+              <h4 className={styles.addonTitle}>One-Day Pass (Category B+)</h4>
+              <p className={styles.addonDetails}>130 SAR</p>
             </div>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.addonsBtn}
-            >
-              <span>Get Day Pass</span>
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className={styles.addonCard}>
+            <div className={styles.addonDivider} aria-hidden="true" />
             <div className={styles.addonBlock}>
               <h4 className={styles.addonTitle}>Massage for Members</h4>
-              <p className={styles.addonPrice}>From 115 SAR</p>
               <p className={styles.addonDetails}>
                 1 session 115 SAR · 5 sessions 500 SAR · 10 sessions 900 SAR
               </p>
             </div>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.addonsBtn}
-            >
-              <span>Book Session</span>
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </a>
           </div>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.addonsBtn}
+          >
+            <span>Book via WhatsApp</span>
+            <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

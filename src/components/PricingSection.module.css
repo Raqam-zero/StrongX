@@ -284,6 +284,7 @@
 }
 
 .cardFeatured {
+  position: relative;
   flex: 1 0 0px;
   min-width: 0;
   min-height: 540px;
@@ -325,26 +326,24 @@
   margin: 0;
 }
 
-.titleRow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  flex-wrap: wrap;
-}
-
 .popularBadge {
-  padding: 4px 10px;
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
   border-radius: 999px;
   background-color: #121212;
+  border: 2px solid var(--color-yellow);
   color: var(--color-yellow);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
   line-height: 1.2;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .branchesLineDark {
@@ -365,63 +364,57 @@
   margin: -12px 0 0;
 }
 
-.addonsGrid {
+.addonsCard {
   width: 100%;
   max-width: 1120px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.addonCard {
   border-radius: 16px;
   background-color: #121212;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(239, 217, 21, 0.28);
   padding: 24px 28px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  transition: border-color 0.25s ease;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.addonCard:hover {
-  border-color: rgba(239, 217, 21, 0.45);
+.addonsGroup {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
 .addonBlock {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  gap: 6px;
+}
+
+.addonDivider {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .addonTitle {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 18px;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--color-yellow);
   margin: 0;
 }
 
-.addonPrice {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 26px;
-  line-height: 1.15;
-  color: var(--color-white);
-  margin: 0;
-}
-
 .addonDetails {
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-white);
   margin: 0;
 }
 
@@ -431,7 +424,7 @@
   justify-content: center;
   gap: 8px;
   height: 42px;
-  padding: 0 20px;
+  padding: 0 22px;
   border-radius: 8px;
   background-color: #363105;
   color: var(--color-yellow);
@@ -448,19 +441,16 @@
   background-color: #4a4307;
 }
 
-@media (max-width: 1023px) {
-  .addonsGrid {
-    grid-template-columns: 1fr;
-    max-width: 460px;
-  }
-}
-
 @media (max-width: 809px) {
-  .addonCard {
+  .addonsCard {
     flex-direction: column;
     align-items: flex-start;
     padding: 20px;
-    gap: 16px;
+    gap: 18px;
+  }
+
+  .addonDivider {
+    display: none;
   }
 
   .addonsBtn {
