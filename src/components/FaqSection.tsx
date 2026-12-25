@@ -13,34 +13,45 @@ export interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "faq-prices",
-    question: "I need consultation about the prices of Power Gym's services?",
+    id: "faq-membership-pricing",
+    question: "How much is a membership?",
     answer:
-      "For consultation regarding Power Gym's service prices, please visit our website's pricing section or contact our membership services directly for detailed information.",
+      "Category A: 1 year 2,000 SAR / 6 months 1,500 SAR / 3 months 1,100 SAR / 1 month 700 SAR. Category B+: 1,500 / 1,000 / 700 / 400 SAR. Category B: 1,300 / 800 / 600 / 300 SAR.",
   },
   {
-    id: "faq-beginner",
-    question: "As a beginner, how can I find out which workout program is right for me?",
-    answer:
-      "As a beginner, you can find the right workout program at Power Gym by scheduling a consultation with one of our fitness experts. They can assess your fitness level and goals to recommend the most suitable program for you.",
+    id: "faq-one-day-pass",
+    question: "Can I try the gym for one day?",
+    answer: "Yes, a one-day pass at Category B+ branches is 130 SAR.",
   },
   {
-    id: "faq-membership-card",
-    question: "Is my membership card valid for use at all Power Gym facilities?",
+    id: "faq-membership-included",
+    question: "What is included in my membership?",
     answer:
-      "Your membership card at Power Gym is typically valid for use at all our facilities. However, please check with our membership services or refer to your membership agreement for specific details.",
+      "A free monthly nutrition plan, a free monthly training plan, free coach guidance and a free monthly InBody scan, plus the pool, jacuzzi, steam room, CrossFit and Swedish classes.",
   },
   {
-    id: "faq-hours",
-    question: "What are Power Gym's operating hours?",
+    id: "faq-24-hours",
+    question: "Which branches are open 24 hours?",
     answer:
-      "Power Gym's operating hours vary by location. Please visit our website or contact your nearest Power Gym facility directly for current operating hours.",
+      "Al-Shati Corniche and Al-Noor in Dammam, Al-Thuqba in Al Khobar, Qatif, and Al-Shahabiyah, Al-Bandariyah and Al-Hyper in Al-Ahsa are open 24 hours, except Friday from 1:00 AM to 2:00 PM for maintenance.",
   },
   {
-    id: "faq-childcare",
-    question: "Does Power Gym offer childcare services?",
+    id: "faq-other-hours",
+    question: "What are the opening hours of the other branches?",
     answer:
-      "Yes, Power Gym offers childcare services at select locations. Please inquire at your preferred facility or check our website for availability and details regarding childcare options.",
+      "Ibn Khaldun and Al-Khaleej in Dammam: Saturday to Thursday 7:00 AM to 12:00 AM, Friday 2:00 PM to 12:00 AM.",
+  },
+  {
+    id: "faq-massage-session",
+    question: "How much is a massage session?",
+    answer:
+      "For members: 1 session 115 SAR, 5 sessions 500 SAR, 10 sessions 900 SAR.",
+  },
+  {
+    id: "faq-branches-location",
+    question: "Where are your branches?",
+    answer:
+      "Across the Eastern Province: Dammam, Al Khobar, Al-Ahsa and Qatif. Call or WhatsApp us on +966 54 447 7777 for your nearest branch.",
   },
 ];
 
