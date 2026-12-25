@@ -4,7 +4,7 @@
   color: #ffffff;
 }
 
-/* 1. Fitlee Dramatic Hero Banner with Power Gym Yellow Spotlight */
+/* 1. Fitlee Dramatic Hero Banner */
 .hero {
   position: relative;
   width: 100%;
@@ -15,7 +15,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 108px 56px 56px;
+  padding: 108px 72px 64px;
 }
 
 .quickNav {
@@ -57,15 +57,14 @@
   color: #070708;
 }
 
-/* Atmospheric Diagonal Yellow Spotlight Beam */
 .heroBeam {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 62% at 62% 24%, rgba(239, 217, 21, 0.34), transparent 72%),
-    radial-gradient(ellipse 42% 52% at 32% 65%, rgba(239, 217, 21, 0.16), transparent 70%);
+    radial-gradient(ellipse 46% 65% at 62% 24%, rgba(239, 217, 21, 0.36), transparent 72%),
+    radial-gradient(ellipse 42% 52% at 32% 65%, rgba(239, 217, 21, 0.18), transparent 70%);
 }
 
 .heroTitleWrap {
@@ -73,7 +72,7 @@
   z-index: 3;
   width: 100%;
   text-align: center;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .heroTitle {
@@ -94,7 +93,7 @@
 }
 
 .heroTitleFade {
-  background: linear-gradient(180deg, rgba(239, 217, 21, 0.92) 0%, rgba(239, 217, 21, 0.28) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(239, 217, 21, 0.22) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -103,10 +102,10 @@
 .heroPortraitWrap {
   position: relative;
   z-index: 2;
-  width: min(420px, 78vw);
+  width: min(410px, 76vw);
   height: 430px;
   margin-top: -36px;
-  margin-bottom: -48px;
+  margin-bottom: -52px;
   overflow: hidden;
   border-radius: 16px 16px 0 0;
 }
@@ -123,7 +122,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0) 40%, #09090b 96%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.12) 0%, rgba(9, 9, 11, 0) 40%, #09090b 96%),
     radial-gradient(circle at 50% 45%, transparent 52%, #09090b 100%);
 }
 
@@ -131,7 +130,7 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1280px;
   display: flex;
   flex-direction: row;
   align-items: flex-end;
@@ -140,12 +139,12 @@
 }
 
 .heroSubtext {
-  max-width: 390px;
+  max-width: 360px;
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.76);
   margin: 0;
 }
 
@@ -153,18 +152,18 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
+  height: 50px;
   padding: 0 28px;
   border-radius: 4px;
   background-color: var(--color-yellow);
   color: #070708;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(239, 217, 21, 0.28);
+  box-shadow: 0 8px 28px rgba(239, 217, 21, 0.32);
   transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
@@ -194,370 +193,341 @@
 }
 
 .heroCtaBtn:hover .rollTrack,
-.passCta:hover .rollTrack {
+.ticketCta:hover .rollTrack {
   transform: translateY(-50%);
 }
 
-/* 2. Plans Section */
+/* 2. PICK YOUR PLAN — Fitlee Boarding-Pass Tickets */
 .plansSection {
   width: 100%;
-  padding: 96px 56px;
-  border-top: 1px solid #222224;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 120px 72px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 44px;
+  gap: 52px;
 }
 
-.sectionHeader {
+.plansHeader {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 14px;
-  max-width: 680px;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-.sectionHeaderLeft {
+.plansHeaderLeft {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
-  gap: 12px;
-  max-width: 680px;
+  gap: 16px;
 }
 
-.eyebrow {
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 217, 21, 0.45);
+  background-color: rgba(239, 217, 21, 0.06);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-yellow);
 }
 
-.sectionTitle,
-.sectionTitleLeft {
+.sectionTitle {
   font-family: var(--font-display);
   font-size: var(--type-section);
   font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: 0.015em;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
 }
 
-.sectionSubtext,
-.sectionSubtextLeft {
+.plansHeaderRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  max-width: 380px;
+}
+
+.headerNote {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.62);
+  text-align: right;
   margin: 0;
 }
 
-.unifiedToolbar {
-  width: 100%;
-  max-width: 1320px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background-color: #111114;
-  border: 1px solid #222226;
-}
-
-.branchSelectWrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  height: 44px;
-  border-radius: 9px;
-  background-color: #18181c;
-  border: 1px solid #2b2b30;
-  color: #ffffff;
-  transition: border-color 0.2s ease;
-}
-
-.branchSelectWrap:focus-within,
-.branchSelectWrap:hover {
-  border-color: rgba(239, 217, 21, 0.65);
-}
-
-.branchSelectIcon {
-  color: var(--color-yellow);
-  flex-shrink: 0;
-}
-
-.branchSelect {
-  appearance: auto;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  outline: none;
-  cursor: pointer;
-  padding-right: 4px;
-}
-
-.branchSelect option,
-.branchSelect optgroup {
-  background-color: #141416;
-  color: #ffffff;
-}
-
-.durationGroup {
+.durationSwitch {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 9px;
-  background-color: #18181c;
-  border: 1px solid #26262a;
+  border-radius: 999px;
+  background-color: #161619;
+  border: 1px solid #26262b;
 }
 
-.durChip {
-  padding: 8px 13px;
-  border-radius: 6px;
+.durBtn {
+  padding: 7px 16px;
+  border-radius: 999px;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.48);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.durChip:hover {
+.durBtn:hover {
   color: #ffffff;
 }
 
-.durChipActive {
-  background-color: #363105;
-  color: var(--color-yellow);
-}
-
-.branchHoursNote {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
-  margin: -20px 0 0;
-  text-align: center;
-}
-
-.branchHoursNote strong {
-  color: var(--color-yellow);
-}
-
-.segmentedTabs {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 9px;
-  background-color: #18181c;
-  border: 1px solid #26262a;
-  gap: 4px;
-}
-
-.segTab {
-  padding: 9px 18px;
-  border-radius: 6px;
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.7);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.segTabActive {
+.durBtnActive {
   background-color: var(--color-yellow);
   color: #070708;
 }
 
-/* Fitlee Pass Cards Grid */
-.passesGrid {
-  width: 100%;
-  max-width: 1320px;
+/* 3 Ticket Pass Cards */
+.ticketsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-.singlePassWrap {
-  width: 100%;
-  max-width: 460px;
-}
-
-.passCard {
+.ticketCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
-  padding: 32px;
-  border-radius: 12px;
+  border-radius: 16px;
   background-color: #111114;
-  border: 1px solid #222226;
-  transition: border-color 0.28s ease, transform 0.28s ease, opacity 0.28s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
 }
 
-.passCard:hover {
-  border-color: rgba(239, 217, 21, 0.45);
-  transform: translateY(-3px);
+.ticketCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 217, 21, 0.38);
 }
 
-.passCardFeatured {
-  border-color: rgba(239, 217, 21, 0.65);
-  background: linear-gradient(180deg, rgba(239, 217, 21, 0.08) 0%, #111114 42%);
+/* Luminous Metallic Power Gym Yellow Spotlight Card (Middle Most Popular) */
+.ticketCardFeatured {
+  background:
+    radial-gradient(ellipse 90% 85% at 72% 48%, rgba(255, 249, 196, 0.92) 0%, rgba(239, 217, 21, 0.88) 38%, rgba(166, 144, 8, 0.9) 76%, #242006 100%);
+  border-color: rgba(239, 217, 21, 0.8);
+  color: #070708;
 }
 
-.passCardMatched {
-  border-color: var(--color-yellow);
-  box-shadow: 0 0 0 1px var(--color-yellow), 0 18px 42px rgba(239, 217, 21, 0.16);
+.ticketTop {
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.passCardDimmed {
-  opacity: 0.42;
-}
-
-.passCardDimmed:hover {
-  opacity: 0.9;
-}
-
-.passTopMeta {
+.ticketMetaRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #222226;
 }
 
-.passCode {
+.ticketCode,
+.ticketTierTag {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.passBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.85);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.ticketCardFeatured .ticketCode,
+.ticketCardFeatured .ticketTierTag {
+  color: rgba(7, 7, 8, 0.78);
 }
 
-.passBadgeYellow {
-  background-color: var(--color-yellow);
-  color: #070708;
-}
-
-.passHeader {
+.ticketTitleBlock {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.passName {
+.ticketName {
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: 46px;
   font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: 0.015em;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
 }
 
-.passSub {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.62);
-  margin: 0;
+.ticketCardFeatured .ticketName {
+  color: #070708;
 }
 
-.passList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  flex: 1;
-}
-
-.passListItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.ticketSub {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.56);
+  margin: 0;
 }
 
-.passCheck {
-  color: var(--color-yellow);
-  flex-shrink: 0;
-  margin-top: 2px;
+.ticketCardFeatured .ticketSub {
+  color: rgba(7, 7, 8, 0.78);
 }
 
-.passFooter {
+.ticketList {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding-top: 20px;
-  border-top: 1px solid #222226;
+  gap: 11px;
+  margin: 4px 0 0;
+  padding: 0;
 }
 
-.passPriceRow {
+.ticketListItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ticketCardFeatured .ticketListItem {
+  color: #070708;
+  font-weight: 600;
+}
+
+.ticketCheck {
+  color: var(--color-yellow);
+  flex-shrink: 0;
+}
+
+.ticketCardFeatured .ticketCheck {
+  color: #070708;
+}
+
+/* Perforated Ticket Tear Line with Side Cutout Notches */
+.ticketTearRow {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.notchLeft,
+.notchRight {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #09090b;
+  transform: translateY(-50%);
+}
+
+.notchLeft {
+  left: -11px;
+}
+
+.notchRight {
+  right: -11px;
+}
+
+.tearDashed {
+  width: 100%;
+  margin: 0 18px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.ticketCardFeatured .tearDashed {
+  border-top-color: rgba(7, 7, 8, 0.28);
+}
+
+/* Ticket Bottom Stub */
+.ticketBottom {
+  padding: 20px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ticketPriceRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.priceGroup {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
 }
 
-.passPriceNum {
+.priceCurrency {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.6);
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.ticketCardFeatured .priceCurrency {
+  color: rgba(7, 7, 8, 0.72);
+}
+
+.priceNum {
   font-family: var(--font-display);
-  font-size: 56px;
+  font-size: 60px;
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.88;
   color: #ffffff;
 }
 
-.passPriceUnit {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
+.ticketCardFeatured .priceNum {
+  color: #070708;
 }
 
-.passCta {
+.priceUnit {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ticketCardFeatured .priceUnit {
+  color: rgba(7, 7, 8, 0.72);
+}
+
+.barcode {
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.ticketCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -565,103 +535,117 @@
   width: 100%;
   height: 48px;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.passCta:hover {
+.ticketCta:hover {
+  transform: translateY(-1px);
+}
+
+.ticketCtaYellow {
   background-color: var(--color-yellow);
-  border-color: var(--color-yellow);
   color: #070708;
 }
 
-.passCtaYellow {
-  background-color: var(--color-yellow);
-  border-color: var(--color-yellow);
-  color: #070708;
+.ticketCtaDark {
+  background-color: #070708;
+  color: #ffffff;
 }
 
-.passCtaYellow:hover {
-  background-color: #f7e63c;
-}
-
-/* 3. Side by Side Matrix */
+/* 3. SIDE BY SIDE — Clean Borderless Comparison Table */
 .compareSection {
   width: 100%;
-  padding: 88px 56px;
-  border-top: 1px solid #222224;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 104px 72px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 56px;
+}
+
+.splitHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
 }
 
 .tableWrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #222226;
-  border-radius: 12px;
-  background-color: #0e0e11;
 }
 
 .compareTable {
   width: 100%;
   min-width: 720px;
   border-collapse: collapse;
-  text-align: left;
 }
 
-.compareTable thead th {
-  padding: 20px 24px;
+.emptyCol {
+  width: 42%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tierTh,
+.tierThFeatured {
+  width: 19.3%;
+  padding: 20px 16px;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 400;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #ffffff;
-  border-bottom: 1px solid #222226;
+  text-align: center;
 }
 
-.colHighlight {
-  color: var(--color-yellow) !important;
-  background-color: rgba(239, 217, 21, 0.05);
+.tierTh {
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.colHighlightCell {
-  background-color: rgba(239, 217, 21, 0.04);
-  font-weight: 700;
-  color: #ffffff;
+.tierThFeatured {
+  background-color: var(--color-yellow);
+  color: #070708;
+  border-radius: 10px 10px 0 0;
 }
 
 .compareTable tbody tr {
-  border-bottom: 1px solid #1c1c20;
-}
-
-.compareTable tbody tr:last-child {
-  border-bottom: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .rowLabel {
-  padding: 18px 24px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.compareTable tbody td {
-  padding: 18px 24px;
+  padding: 22px 16px 22px 0;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.84);
+  text-align: left;
+}
+
+.tdStandard,
+.tdFeatured {
+  padding: 22px 16px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tdStandard {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.tdFeatured {
+  background-color: #141417;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .tableCheck {
@@ -669,107 +653,243 @@
   display: inline-block;
 }
 
-/* 4. Small Print 3-Column Strip */
+/* 4. THE SMALL PRINT — Huge Typographic Full-Width Rows */
 .smallPrintSection {
   width: 100%;
-  padding: 88px 56px;
-  border-top: 1px solid #222224;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 96px 72px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
 }
 
-.smallPrintGrid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid #222226;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #0e0e11;
-}
-
-.smallPrintCard {
+.smallPrintRow {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 36px 32px;
-  border-right: 1px solid #222226;
-}
-
-.smallPrintCard:last-child {
-  border-right: none;
-}
-
-.smallPrintTop {
-  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.smallPrintIconWrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background-color: rgba(239, 217, 21, 0.12);
-  border: 1px solid rgba(239, 217, 21, 0.28);
-  color: var(--color-yellow);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.smallPrintNum {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--color-yellow);
-}
-
-.smallPrintTitle {
+.smallPrintBig {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: clamp(44px, 5.2vw, 72px);
   font-weight: 400;
-  line-height: 0.96;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
 }
 
-.smallPrintDesc {
+.smallPrintNote {
+  max-width: 340px;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: right;
   margin: 0;
 }
 
-@media (max-width: 1040px) {
+/* 5. BEFORE YOU PAY — 2-Column Dark Accordion */
+.faqSection {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 112px 72px 128px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.45fr;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.faqTitle {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 5.6vw, 78px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.faqRight {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqCard {
+  border-radius: 12px;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.faqTrigger {
+  width: 100%;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faqQuestion {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.faqCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faqCircleOpen {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+.faqAnswerWrap {
+  overflow: hidden;
+}
+
+.faqAnswer {
+  padding: 0 24px 22px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* 6. Bottom Dramatic Spotlight CTA */
+.bottomCta {
+  position: relative;
+  width: 100%;
+  padding: 128px 48px;
+  background-color: #09090b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bottomBeam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 75% at 62% 38%, rgba(239, 217, 21, 0.34), transparent 72%),
+    radial-gradient(ellipse 40% 60% at 30% 68%, rgba(239, 217, 21, 0.16), transparent 70%);
+}
+
+.bottomCtaInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  max-width: 780px;
+}
+
+.bottomBadge {
+  display: inline-flex;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background-color: rgba(9, 9, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.bottomHeading {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7.6vw, 112px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.bottomSub {
+  max-width: 480px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+@media (max-width: 1080px) {
   .quickNav {
     display: none;
   }
 
-  .passesGrid,
-  .smallPrintGrid {
+  .ticketsGrid {
     grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+    width: 100%;
   }
 
-  .smallPrintCard {
-    border-right: none;
-    border-bottom: 1px solid #222226;
+  .plansHeader,
+  .splitHeader,
+  .smallPrintRow {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .smallPrintCard:last-child {
-    border-bottom: none;
+  .plansHeaderRight {
+    align-items: flex-start;
+  }
+
+  .headerNote,
+  .smallPrintNote {
+    text-align: left;
+  }
+
+  .faqSection {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 92px 24px 44px;
+    padding: 96px 24px 48px;
   }
 
   .heroBottomRow {
@@ -779,7 +899,12 @@
 
   .plansSection,
   .compareSection,
-  .smallPrintSection {
-    padding: 64px 24px;
+  .smallPrintSection,
+  .faqSection {
+    padding: 72px 24px;
+  }
+
+  .bottomCta {
+    padding: 88px 24px;
   }
 }
