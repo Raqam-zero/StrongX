@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk, Inter } from "next/font/google";
+import { ViewportFrame } from "@/components/ViewportFrame";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -55,7 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${orbitron.variable} ${spaceGrotesk.variable} ${inter.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <ViewportFrame />
+        {children}
+      </body>
     </html>
   );
 }

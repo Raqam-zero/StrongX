@@ -211,7 +211,7 @@
 .socialRail {
   position: absolute;
   bottom: 235px;
-  left: -183px;
+  left: -170px;
   transform: rotate(90deg);
   display: flex;
   flex-direction: row;
@@ -306,7 +306,7 @@
 /* Tablet (810px - 1199px) */
 @media (max-width: 1199px) {
   .mobileHeaderSpacer {
-    display: block;
+    display: none;
   }
 
   .headlineLine {
@@ -316,7 +316,7 @@
 
   .socialRail {
     bottom: 189px;
-    left: -157px;
+    left: -145px;
   }
 
   .railLineTop {
