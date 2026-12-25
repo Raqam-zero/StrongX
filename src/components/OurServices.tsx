@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./OurServices.module.css";
 
 interface ServiceItem {
@@ -117,6 +118,9 @@ const SERVICES: ServiceItem[] = [
   },
 ];
 
+const VISIBLE_COUNT = 5;
+const MAX_OFFSET = SERVICES.length - VISIBLE_COUNT;
+
 function springDelay(delay: number) {
   return {
     type: "spring" as const,
@@ -145,7 +149,7 @@ function ServiceColumn({
         src: service.src,
         width: service.width,
         height: service.height,
-        sizes: "(min-width: 810px) 12vw, 100vw",
+        sizes: "(min-width: 810px) 20vw, 100vw",
       });
 
       const {
@@ -155,7 +159,7 @@ function ServiceColumn({
         src: service.mobileSrc,
         width: service.mobileWidth,
         height: service.mobileHeight,
-        sizes: "(min-width: 810px) 12vw, 100vw",
+        sizes: "(min-width: 810px) 20vw, 100vw",
       });
 
       return (
@@ -180,7 +184,7 @@ function ServiceColumn({
         alt={service.label}
         width={service.width}
         height={service.height}
-        sizes="(min-width: 810px) 12vw, 100vw"
+        sizes="(min-width: 810px) 20vw, 100vw"
         className={styles.image}
         style={{
           objectPosition: service.objectPosition ?? "50% 50%",
@@ -217,6 +221,16 @@ function ServiceColumn({
 
 export function OurServices() {
   const prefersReduced = useReducedMotion();
+  const [offset, setOffset] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const handlePrev = () => {
+    setOffset((prev) => (prev <= 0 ? MAX_OFFSET : prev - 1));
+  };
+
+  const handleNext = () => {
+    setOffset((prev) => (prev >= MAX_OFFSET ? 0 : prev + 1));
+  };
 
   return (
     <section
@@ -247,14 +261,55 @@ export function OurServices() {
         </motion.p>
       </div>
 
-      <div className={styles.columns}>
-        {SERVICES.map((service) => (
-          <ServiceColumn
-            key={service.id}
-            service={service}
-            prefersReduced={prefersReduced}
-          />
-        ))}
+      <div
+        className={styles.carouselViewport}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const diff = touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
+          if (diff > 40) handleNext();
+          else if (diff < -40) handlePrev();
+          touchStartX.current = null;
+        }}
+      >
+        <motion.div
+          className={styles.columns}
+          animate={{ x: `-${offset * 20}%` }}
+          transition={
+            prefersReduced
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 220, damping: 32 }
+          }
+        >
+          {SERVICES.map((service) => (
+            <ServiceColumn
+              key={service.id}
+              service={service}
+              prefersReduced={prefersReduced}
+            />
+          ))}
+        </motion.div>
+
+        <div className={styles.arrowsLayer}>
+          <button
+            type="button"
+            onClick={handlePrev}
+            className={styles.arrowBtn}
+            aria-label="Previous services"
+          >
+            <ChevronLeft size={24} strokeWidth={2} />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            className={styles.arrowBtn}
+            aria-label="Next services"
+          >
+            <ChevronRight size={24} strokeWidth={2} />
+          </button>
+        </div>
       </div>
     </section>
   );
