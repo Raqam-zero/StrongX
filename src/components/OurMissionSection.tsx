@@ -27,7 +27,7 @@ const MISSION_SLIDES = [
   },
   {
     src: "/images/g6miVJN8rT1ZehSYPVkuGNXTck.png",
-    alt: "Power Gym group yoga class",
+    alt: "Power Gym group aerobics class",
   },
   {
     src: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",

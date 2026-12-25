@@ -6,17 +6,30 @@ import styles from "./DoubleTicker.module.css";
 
 const ITEMS = [
   "GYM",
+  "CHEST ZONE",
+  "SHOULDERS ZONE",
+  "LEGS ZONE",
+  "FREE WEIGHTS",
+  "CARDIO",
+  "GROUP X",
   "AEROBICS",
   "CROSSFIT",
-  "GROUP X",
+  "FUNCTIONAL TRAINING",
   "SWIMMING",
-  "CARDIO",
-  "JACUZZI",
-  "STEAM & SAUNA",
+  "HOT JACUZZI",
+  "COLD JACUZZI",
+  "STEAM ROOM",
   "MASSAGE",
+  "POSING ROOM",
   "INBODY",
   "NUTRITION",
+  "TRAINING PLAN",
   "COACHING",
+  "PRAYER ROOM",
+  "LOCKERS",
+  "SHOWERS",
+  "SPORT FASHION STORE",
+  "OPEN 24 HOURS",
   "CHAMPIONSHIPS",
 ];
 
@@ -56,7 +69,7 @@ function RibbonTrack({ direction }: { direction: "left" | "right" }) {
         x: {
           repeat: Infinity,
           repeatType: "loop",
-          duration: 48,
+          duration: 78,
           ease: "linear",
         },
       }}

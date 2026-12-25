@@ -87,13 +87,13 @@ const YOGA_SCHEDULE: ScheduleSlot[] = [
     timeStart: "5:00",
     timeEnd: "6:00",
     classes: {
-      Monday: { name: "Bikram Yoga", instructor: "Maya", color: "#9c27b0" },
+      Monday: { name: "High-Energy Aerobics", instructor: "Maya", color: "#9c27b0" },
       Tuesday: null,
-      wednesday: { name: "Vinyasa Yoga", instructor: "Clara", color: "#8bc34a" },
-      Thursday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
+      wednesday: { name: "Swedish Fitness", instructor: "Clara", color: "#8bc34a" },
+      Thursday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
       Friday: null,
-      Saturday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
-      Sunday: { name: "Hatha Yoga", instructor: "Clara", color: "#43a047" },
+      Saturday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
+      Sunday: { name: "Step Aerobics", instructor: "Clara", color: "#43a047" },
     },
   },
   {
@@ -101,24 +101,24 @@ const YOGA_SCHEDULE: ScheduleSlot[] = [
     timeEnd: "7:00",
     classes: {
       Monday: null,
-      Tuesday: { name: "Yin Yoga", instructor: "Evelyn", color: "#e53935" },
-      wednesday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
-      Thursday: { name: "Prenatal Yoga", instructor: "Clara", color: "#039be5" },
-      Friday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
-      Saturday: { name: "Hatha Yoga", instructor: "Clara", color: "#43a047" },
-      Sunday: { name: "Ashtanga Yoga", instructor: "Clara", color: "#fb8c00" },
+      Tuesday: { name: "Recovery & Stretching", instructor: "Evelyn", color: "#e53935" },
+      wednesday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
+      Thursday: { name: "Fat-Burn Conditioning", instructor: "Clara", color: "#039be5" },
+      Friday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
+      Saturday: { name: "Step Aerobics", instructor: "Clara", color: "#43a047" },
+      Sunday: { name: "Core & Mobility", instructor: "Clara", color: "#fb8c00" },
     },
   },
   {
     timeStart: "13:00",
     timeEnd: "14:00",
     classes: {
-      Monday: { name: "Hatha Yoga", instructor: "Clara", color: "#43a047" },
-      Tuesday: { name: "Ashtanga Yoga", instructor: "Clara", color: "#fb8c00" },
+      Monday: { name: "Step Aerobics", instructor: "Clara", color: "#43a047" },
+      Tuesday: { name: "Core & Mobility", instructor: "Clara", color: "#fb8c00" },
       wednesday: null,
-      Thursday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
-      Friday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
-      Saturday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
+      Thursday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
+      Friday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
+      Saturday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
       Sunday: null,
     },
   },
@@ -126,13 +126,13 @@ const YOGA_SCHEDULE: ScheduleSlot[] = [
     timeStart: "14:00",
     timeEnd: "15:00",
     classes: {
-      Monday: { name: "Vinyasa Yoga", instructor: "Clara", color: "#8bc34a" },
+      Monday: { name: "Swedish Fitness", instructor: "Clara", color: "#8bc34a" },
       Tuesday: null,
-      wednesday: { name: "Prenatal Yoga", instructor: "Clara", color: "#039be5" },
-      Thursday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
+      wednesday: { name: "Fat-Burn Conditioning", instructor: "Clara", color: "#039be5" },
+      Thursday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
       Friday: null,
-      Saturday: { name: "Ashtanga Yoga", instructor: "Clara", color: "#fb8c00" },
-      Sunday: { name: "Vinyasa Yoga", instructor: "Nova", color: "#8bc34a" },
+      Saturday: { name: "Core & Mobility", instructor: "Clara", color: "#fb8c00" },
+      Sunday: { name: "Swedish Fitness", instructor: "Nova", color: "#8bc34a" },
     },
   },
   {
@@ -140,25 +140,25 @@ const YOGA_SCHEDULE: ScheduleSlot[] = [
     timeEnd: "18:00",
     classes: {
       Monday: null,
-      Tuesday: { name: "Vinyasa Yoga", instructor: "Clara", color: "#8bc34a" },
-      wednesday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
-      Thursday: { name: "Prenatal Yoga", instructor: "Clara", color: "#039be5" },
-      Friday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
+      Tuesday: { name: "Swedish Fitness", instructor: "Clara", color: "#8bc34a" },
+      wednesday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
+      Thursday: { name: "Fat-Burn Conditioning", instructor: "Clara", color: "#039be5" },
+      Friday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
       Saturday: null,
-      Sunday: { name: "Ashtanga Yoga", instructor: "Clara", color: "#fb8c00" },
+      Sunday: { name: "Core & Mobility", instructor: "Clara", color: "#fb8c00" },
     },
   },
   {
     timeStart: "18:00",
     timeEnd: "19:00",
     classes: {
-      Monday: { name: "Vinyasa Yoga", instructor: "Clara", color: "#8bc34a" },
-      Tuesday: { name: "Yin Yoga", instructor: "Clara", color: "#e53935" },
+      Monday: { name: "Swedish Fitness", instructor: "Clara", color: "#8bc34a" },
+      Tuesday: { name: "Recovery & Stretching", instructor: "Clara", color: "#e53935" },
       wednesday: null,
-      Thursday: { name: "Bikram Yoga", instructor: "Clara", color: "#9c27b0" },
+      Thursday: { name: "High-Energy Aerobics", instructor: "Clara", color: "#9c27b0" },
       Friday: null,
-      Saturday: { name: "Ashtanga Yoga", instructor: "Clara", color: "#fb8c00" },
-      Sunday: { name: "Vinyasa Yoga", instructor: "Kira", color: "#8bc34a" },
+      Saturday: { name: "Core & Mobility", instructor: "Clara", color: "#fb8c00" },
+      Sunday: { name: "Swedish Fitness", instructor: "Kira", color: "#8bc34a" },
     },
   },
 ];
@@ -252,29 +252,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Maya",
           "color": "#f233ef"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -286,32 +286,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -322,28 +322,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -355,29 +355,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#e0ff19"
         }
@@ -389,28 +389,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -421,29 +421,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -456,29 +456,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Maya",
           "color": "#3af24c"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -489,28 +489,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "7:00",
       "classes": {
         "Monday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
@@ -523,23 +523,23 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#1cb5fe"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -551,29 +551,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#e0ff19"
         }
@@ -585,28 +585,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -617,24 +617,24 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
@@ -648,29 +648,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Maya",
           "color": "#dfff1a"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ed"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -682,32 +682,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f03aee"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -718,28 +718,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab523"
         },
         "Friday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -751,29 +751,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2931"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#e0ff19"
         }
@@ -785,28 +785,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -817,29 +817,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -852,29 +852,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Maya",
           "color": "#f239ee"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f239ee"
         },
         "Thursday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0fe22"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff292f"
         },
         "Sunday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0bb7fe"
         }
@@ -886,32 +886,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#39f24b"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -922,28 +922,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#38f348"
         },
         "Tuesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#1ab6fe"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2d29"
         },
         "Friday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#f9b62b"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -955,29 +955,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ee"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#e0ff19"
         }
@@ -989,28 +989,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1021,29 +1021,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -1056,29 +1056,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Maya",
           "color": "#ff292d"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab528"
         },
         "Thursday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#17b5fe"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f34b"
         }
@@ -1090,32 +1090,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Sunday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f235ee"
         }
@@ -1126,28 +1126,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#dfff1a"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#f9b629"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab523"
         },
         "Friday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2b29"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -1159,29 +1159,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#e0ff19"
         }
@@ -1193,28 +1193,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1225,29 +1225,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -1260,29 +1260,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Maya",
           "color": "#3af248"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0fe19"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff3029"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f136ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -1294,32 +1294,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab52a"
         }
@@ -1330,28 +1330,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#38f348"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2d29"
         },
         "Friday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#1bb5fe"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -1363,29 +1363,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab723"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff292f"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Nova",
           "color": "#38f348"
         }
@@ -1397,28 +1397,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1429,29 +1429,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -1464,29 +1464,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Maya",
           "color": "#34f348"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -1498,32 +1498,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1534,28 +1534,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -1567,29 +1567,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0fe19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ee"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Nova",
           "color": "#dfff1a"
         }
@@ -1600,33 +1600,33 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "18:00",
       "classes": {
         "Monday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Tuesday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f239ee"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#f9b62b"
         },
         "Friday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0fe22"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1637,29 +1637,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Kiran",
           "color": "#e0ff19"
         }
@@ -1672,29 +1672,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "6:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Maya",
           "color": "#39f24c"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         }
@@ -1706,32 +1706,32 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Evelyn",
           "color": "#ff2929"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1742,28 +1742,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "14:00",
       "classes": {
         "Monday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Clara",
           "color": "#34f348"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Friday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#1cb5fe"
         },
         "Saturday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
@@ -1775,29 +1775,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "15:00",
       "classes": {
         "Monday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "Tuesday": null,
         "wednesday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Hatha Yoga",
+          "name": "Step Aerobics",
           "instructor": "Nova",
           "color": "#39f348"
         }
@@ -1809,28 +1809,28 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "classes": {
         "Monday": null,
         "Tuesday": {
-          "name": "Vinyasa Yoga",
+          "name": "Swedish Fitness",
           "instructor": "Clara",
           "color": "#e0ff19"
         },
         "wednesday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff2929"
         },
         "Thursday": {
-          "name": "Prenatal Yoga",
+          "name": "Fat-Burn Conditioning",
           "instructor": "Clara",
           "color": "#0ab6ff"
         },
         "Friday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Saturday": null,
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         }
@@ -1841,29 +1841,29 @@ export const YOGA_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
       "timeEnd": "19:00",
       "classes": {
         "Monday": {
-          "name": "Yin Yoga",
+          "name": "Recovery & Stretching",
           "instructor": "Clara",
           "color": "#ff3129"
         },
         "Tuesday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab523"
         },
         "wednesday": null,
         "Thursday": {
-          "name": "Bikram Yoga",
+          "name": "High-Energy Aerobics",
           "instructor": "Clara",
           "color": "#f233ef"
         },
         "Friday": null,
         "Saturday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Clara",
           "color": "#fab623"
         },
         "Sunday": {
-          "name": "Ashtanga Yoga",
+          "name": "Core & Mobility",
           "instructor": "Kiran",
           "color": "#fab723"
         }
@@ -3602,28 +3602,28 @@ export const SERVICE_FAQS: Record<ServiceSlug, { id: string; question: string; a
   "yoga": [
     {
       "id": "yoga-faq-1",
-      "question": "What are the benefits of practicing yoga?",
-      "answer": "Yoga offers numerous benefits including improved flexibility, strength, stress reduction, and overall mental and physical well-being."
+      "question": "What are the benefits of joining Aerobics & Swedish classes?",
+      "answer": "Aerobics and Swedish classes improve cardiovascular stamina, burn calories, strengthen your core, and boost overall mobility and daily energy."
     },
     {
       "id": "yoga-faq-2",
-      "question": "Do I need to have prior experience to join yoga classes?",
-      "answer": "No prior experience is necessary. Yoga classes cater to all levels, from beginners to advanced practitioners. Our instructors provide guidance suitable for each participant's skill level."
+      "question": "Do I need prior experience to join Aerobics classes?",
+      "answer": "No prior experience is necessary. Our Aerobics and Swedish classes cater to all fitness levels, with coaches guiding every movement."
     },
     {
       "id": "yoga-faq-3",
-      "question": "How can I register for yoga classes?",
-      "answer": "You can register for yoga classes through our website's registration page or by contacting our reception desk at the fitness center."
+      "question": "How can I join Aerobics classes at Power Gym?",
+      "answer": "You can sign up via WhatsApp (+966 54 447 7777) or at the reception desk of any Power Gym branch (minimum age 16)."
     },
     {
       "id": "yoga-faq-4",
-      "question": "What should I bring to a yoga class?",
-      "answer": "You should bring a yoga mat, comfortable clothing that allows for movement, and a water bottle. Some classes may require additional props, which will be specified by the instructor."
+      "question": "What should I bring to an Aerobics class?",
+      "answer": "Bring comfortable athletic wear, supportive training shoes, a towel, and a water bottle."
     },
     {
       "id": "yoga-faq-5",
-      "question": "Where can I find information about yoga class schedules and types offered?",
-      "answer": "You can find detailed information about our yoga class schedules and the types of yoga we offer on our website. Feel free to contact us for more specific inquiries about our yoga programs."
+      "question": "Where can I check the Aerobics class schedule?",
+      "answer": "You can check the class timetable right here on this page or ask at your nearest Power Gym branch."
     }
   ],
   "kickfit": [
@@ -3973,7 +3973,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     heroImage: "/images/WaKyeXJdbYuQYdYhrx7qohkC8.jpg",
     introHeading: "WHAT IS GROUP X?",
     introDescription:
-      "Group X brings members together for high-energy group classes, spinning, and coach-led conditioning sessions designed to keep motivation high.",
+      "Group X brings members together for high-energy group classes and coach-led conditioning sessions designed to keep motivation high.",
     carouselImages: [
       "/images/4MjkeIda0M9QTlXJDd0bLPxdio.png",
       "/images/oq0qsD3XgiiVO7CuTQdGPgN2pQ.jpg",
@@ -3983,17 +3983,17 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     pillars: [
       "Modern and well-equipped group studios",
       "Professional and energetic team of coaches",
-      "Diverse group classes & spinning programs",
+      "Diverse group classes & conditioning programs",
     ],
-    areasHeading: "GROUP CLASSES & SPINNING",
+    areasHeading: "GROUP CLASSES & CONDITIONING",
     areasSubtext:
-      "Join energetic group workouts including spinning, conditioning circuits, core training, and endurance sessions.",
+      "Join energetic group workouts including conditioning circuits, core training, and endurance sessions.",
     areasBgImage: "/images/seaMeiBK4L209SvmfHiBWQ6Sk0s.jpg",
     areas: [
       {
-        title: "SPINNING",
+        title: "FUNCTIONAL CIRCUIT",
         description:
-          "High-energy indoor cycling classes driven by music and resistance intervals for intense leg strength and cardio.",
+          "High-energy station-based circuit training combining bodyweight, kettlebells, and cardio intervals.",
         image: "/images/crzi7IRj0oTkdGkUmnYqZIOoaM8.jpg",
         column: "left",
       },

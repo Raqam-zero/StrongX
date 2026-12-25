@@ -25,7 +25,7 @@ const FEATURES: FeatureRow[] = [
     icon: "/icons/feature-shower.svg",
     iconW: 30,
     iconH: 27,
-    text: "Including showers, sauna & smart locker to enhance your post-exercise tranquility.",
+    text: "Including showers, steam room, hot & cold jacuzzi & lockers for post-workout recovery.",
     delay: 0.3,
   },
   {
@@ -54,7 +54,7 @@ const FACILITY_IMAGES = [
     src: "/images/hhJrVbRqcHPwU6qm1bxtCr1NuXY.png",
     width: 3000,
     height: 2250,
-    alt: "Power Gym wooden sauna room",
+    alt: "Power Gym steam room and recovery area",
   },
 ];
 
