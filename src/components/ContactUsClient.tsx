@@ -75,7 +75,7 @@ export function ContactUsClient() {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Johnathan Michael"
+                        placeholder="Fahad Al-Dosari"
                         className={styles.input}
                       />
                     </div>
@@ -90,7 +90,7 @@ export function ContactUsClient() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Johnathan@gmail.com"
+                        placeholder="fahad@gmail.com"
                         className={styles.input}
                       />
                     </div>
@@ -107,7 +107,7 @@ export function ContactUsClient() {
                       rows={6}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Enter your messages"
+                      placeholder="Enter your message"
                       className={styles.textarea}
                     />
                   </div>
@@ -167,31 +167,6 @@ export function ContactUsClient() {
               </div>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* FIND US ON MAP */}
-      <section className={styles.mapSection} aria-label="Find us on map">
-        <div className={styles.container}>
-          <motion.h2
-            className={styles.heading}
-            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            FIND US ON MAP
-          </motion.h2>
-
-          <div className={styles.mapWrap}>
-            <iframe
-              title="Power Gym Main Location Map"
-              src="https://maps.google.com/maps?q=40.652886%2C%20-73.831144&z=15&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className={styles.mapIframe}
-            />
-          </div>
         </div>
       </section>
     </>
