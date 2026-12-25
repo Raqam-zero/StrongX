@@ -22,14 +22,25 @@ const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const MAP_DOTS: BranchDot[] = [
   {
+    id: "al-shweikah-qatif",
+    name: "Al-Shweikah — Qatif",
+    phone: "055 947 2039",
+    whatsappHref: WHATSAPP_URL,
+    address: "Open 24 hours",
+    image: "/images/powergym/branches/06-alshweikah-cover.jpg",
+    left: "70.5%",
+    top: "32.5%",
+    placeBelow: true,
+  },
+  {
     id: "al-shati-corniche-dammam",
     name: "Al-Shati Corniche — Dammam",
     phone: "055 982 4903",
     whatsappHref: WHATSAPP_URL,
     address: "Category A — Open 24 hours",
     image: "/images/powergym/branches/01-alshati-cover.jpg",
-    left: "14.5%",
-    top: "24%",
+    left: "72.0%",
+    top: "35.0%",
     placeBelow: true,
   },
   {
@@ -39,8 +50,9 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B+ — Open 24 hours",
     image: "/images/powergym/branches/02-alnoor-cover.jpg",
-    left: "10.5%",
-    top: "45%",
+    left: "68.8%",
+    top: "35.8%",
+    placeBelow: true,
   },
   {
     id: "al-khaleej-dammam",
@@ -49,9 +61,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     image: "/images/powergym/branches/03-alkhaleej-cover.jpg",
-    left: "31%",
-    top: "17%",
-    placeBelow: true,
+    left: "70.6%",
+    top: "37.5%",
   },
   {
     id: "ibn-khaldun-dammam",
@@ -60,8 +71,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     image: "/images/powergym/branches/04-ibnkhaldun-cover.jpg",
-    left: "29%",
-    top: "59%",
+    left: "67.5%",
+    top: "38.2%",
   },
   {
     id: "al-thuqba-khobar",
@@ -70,18 +81,18 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B+ — Open 24 hours",
     image: "/images/powergym/branches/05-althuqba-cover.jpg",
-    left: "38.5%",
-    top: "48%",
+    left: "72.5%",
+    top: "39.8%",
   },
   {
-    id: "al-shweikah-qatif",
-    name: "Al-Shweikah — Qatif",
-    phone: "055 947 2039",
+    id: "al-hyper-rashidiyah-ahsa",
+    name: "Al-Hyper, Al-Rashidiyah — Al-Ahsa",
+    phone: "+966 54 447 7777",
     whatsappHref: WHATSAPP_URL,
     address: "Open 24 hours",
-    image: "/images/powergym/branches/06-alshweikah-cover.jpg",
-    left: "38.5%",
-    top: "64%",
+    image: "/images/powergym/branches/07-hyper-cover.jpg",
+    left: "67.0%",
+    top: "42.5%",
   },
   {
     id: "al-shahabiyah-ahsa",
@@ -90,8 +101,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Open 24 hours",
     image: "/images/powergym/branches/08-alshahabiyah-cover.jpg",
-    left: "48.5%",
-    top: "73%",
+    left: "69.5%",
+    top: "44.2%",
   },
   {
     id: "al-bandariyah-ahsa",
@@ -100,9 +111,18 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Open 24 hours",
     image: "/images/powergym/branches/09-albandariyah-cover.jpg",
-    left: "77%",
-    top: "30%",
-    placeBelow: true,
+    left: "66.5%",
+    top: "46.2%",
+  },
+  {
+    id: "eastern-cities-villages-ahsa",
+    name: "Eastern Cities & Villages — Al-Ahsa",
+    phone: "+966 54 447 7777",
+    whatsappHref: WHATSAPP_URL,
+    address: "Open 24 hours",
+    image: "/images/powergym/branches/10-eastern-villages-cover.jpg",
+    left: "71.0%",
+    top: "47.0%",
   },
 ];
 
@@ -137,10 +157,11 @@ export function AboutBranchesMapSection() {
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image
-            src="/images/w7mvBMur7SwicQrVQAWzF5enAl8.png"
+            src="/images/powergym/saudi-dotted-map.svg"
             alt="Power Gym 10 branches across Saudi Arabia"
             width={1120}
             height={701}
+            unoptimized
             sizes="(max-width: 1199px) 100vw, 1120px"
             className={styles.mapImg}
           />
