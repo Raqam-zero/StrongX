@@ -46,7 +46,7 @@ export function TrialSignupSection({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState<string>(defaultService);
-  const [branch, setBranch] = useState<string>("New York");
+  const [branch, setBranch] = useState<string>(BRANCHES[0]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -129,7 +129,7 @@ export function TrialSignupSection({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="William Henry"
+                      placeholder="Fahad Al-Dosari"
                       className={styles.input}
                     />
                   </label>
@@ -142,7 +142,7 @@ export function TrialSignupSection({
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="12024561414"
+                      placeholder="055 123 4567"
                       className={styles.input}
                     />
                   </label>
@@ -156,7 +156,7 @@ export function TrialSignupSection({
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="william@gmail.com"
+                    placeholder="fahad@gmail.com"
                     className={styles.input}
                   />
                 </label>
