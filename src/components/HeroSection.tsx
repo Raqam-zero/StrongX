@@ -270,8 +270,8 @@ export function HeroSection() {
               transition={springDelay(0.5)}
             >
               With ten years of experience in the health and wellness industry,
-              our fitness solution continues to be a top option throughout the
-              U.S.
+              our fitness solution continues to be a top option throughout Saudi
+              Arabia.
             </motion.p>
           </div>
 
