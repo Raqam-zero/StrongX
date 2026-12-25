@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Star } from "lucide-react";
+import { ArrowRight, Check, Clock, MapPin, Sparkles, Star, Ticket } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import styles from "./PricingPageClient.module.css";
@@ -265,29 +265,15 @@ export function PricingPageClient() {
   const prefersReduced = useReducedMotion();
   const [serviceTab, setServiceTab] = useState<ServiceTab>("memberships");
   const [duration, setDuration] = useState<DurationKey>("12m");
-  const [selectedCity, setSelectedCity] = useState<CityKey>("all");
-  const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
-
-  const cityBranches =
-    selectedCity === "all"
-      ? []
-      : BRANCH_OPTIONS.filter((b) => b.city === selectedCity);
+  const [selectedBranchId, setSelectedBranchId] = useState<string>("all");
 
   const selectedBranch =
-    BRANCH_OPTIONS.find((b) => b.id === selectedBranchId) ?? null;
+    selectedBranchId === "all"
+      ? null
+      : BRANCH_OPTIONS.find((b) => b.id === selectedBranchId) ?? null;
 
   const activeDuration =
     DURATIONS.find((d) => d.key === duration) ?? DURATIONS[3];
-
-  const handleCityChange = (city: CityKey) => {
-    setSelectedCity(city);
-    if (city === "all") {
-      setSelectedBranchId(null);
-    } else {
-      const first = BRANCH_OPTIONS.find((b) => b.city === city);
-      setSelectedBranchId(first ? first.id : null);
-    }
-  };
 
   return (
     <div className={styles.page}>
@@ -350,7 +336,7 @@ export function PricingPageClient() {
         </div>
       </section>
 
-      {/* 2. Pick Your Plan (Fitlee Pass Cards + Cascading Branch Filter) */}
+      {/* 2. Pick Your Plan (Fitlee Pass Cards + Unified Clean Toolbar) */}
       <section id="plans" className={styles.plansSection} aria-label="Membership plans">
         <div className={styles.sectionHeader}>
           <span className={styles.eyebrow}>MEMBERSHIP</span>
@@ -360,48 +346,29 @@ export function PricingPageClient() {
           </p>
         </div>
 
-        {/* Interactive Controls: City -> Branch + Service Tabs + Duration Toggle */}
-        <div className={styles.controlsStack}>
-          <div className={styles.controlRow} role="group" aria-label="Filter by city">
-            {CITY_OPTIONS.map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                aria-pressed={selectedCity === c.key}
-                className={`${styles.pillBtn} ${
-                  selectedCity === c.key ? styles.pillBtnActive : ""
-                }`}
-                onClick={() => handleCityChange(c.key)}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          {cityBranches.length > 0 && (
-            <div className={styles.branchRowWrap}>
-              <div className={styles.controlRow} role="group" aria-label="Filter by branch">
-                {cityBranches.map((b) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    aria-pressed={selectedBranchId === b.id}
-                    className={`${styles.branchBtn} ${
-                      selectedBranchId === b.id ? styles.branchBtnActive : ""
-                    }`}
-                    onClick={() => setSelectedBranchId(b.id)}
-                  >
-                    {b.name}
-                  </button>
-                ))}
-              </div>
-              {selectedBranch && (
-                <p className={styles.branchHoursNote}>
-                  <strong>{selectedBranch.name}</strong> — {selectedBranch.hours}
-                </p>
-              )}
-            </div>
-          )}
+        {/* Single Unified UX Toolbar: Branch Dropdown | Service Segmented Tabs | Duration Toggle */}
+        <div className={styles.unifiedToolbar}>
+          {/* Branch Selector */}
+          <label className={styles.branchSelectWrap}>
+            <MapPin size={15} className={styles.branchSelectIcon} aria-hidden="true" />
+            <select
+              aria-label="Filter plans by branch"
+              value={selectedBranchId}
+              onChange={(e) => setSelectedBranchId(e.target.value)}
+              className={styles.branchSelect}
+            >
+              <option value="all">All 10 Branches</option>
+              {CITY_OPTIONS.filter((c) => c.key !== "all").map((city) => (
+                <optgroup key={city.key} label={city.label}>
+                  {BRANCH_OPTIONS.filter((b) => b.city === city.key).map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
 
           {/* Service Tabs */}
           <div className={styles.segmentedTabs} role="tablist" aria-label="Service type">
@@ -429,24 +396,29 @@ export function PricingPageClient() {
 
           {/* 4-Duration Selector for Memberships */}
           {serviceTab === "memberships" && (
-            <div className={styles.controlRow} role="group" aria-label="Billing duration">
+            <div className={styles.durationGroup} role="group" aria-label="Billing duration">
               {DURATIONS.map((d) => (
                 <button
                   key={d.key}
                   type="button"
                   aria-pressed={duration === d.key}
-                  className={`${styles.pillBtn} ${
-                    duration === d.key ? styles.pillBtnActive : ""
+                  className={`${styles.durChip} ${
+                    duration === d.key ? styles.durChipActive : ""
                   }`}
                   onClick={() => setDuration(d.key)}
                 >
-                  <span>{d.label}</span>
-                  {d.tag && <span className={styles.saveTag}>{d.tag}</span>}
+                  {d.label}
                 </button>
               ))}
             </div>
           )}
         </div>
+
+        {selectedBranch && (
+          <p className={styles.branchHoursNote}>
+            <strong>{selectedBranch.name}</strong> — {selectedBranch.hours}
+          </p>
+        )}
 
         {/* Pass Cards Grid */}
         {serviceTab === "memberships" && (
@@ -701,13 +673,21 @@ export function PricingPageClient() {
         </div>
 
         <div className={styles.smallPrintGrid}>
-          {SMALL_PRINT_CARDS.map((card) => (
-            <div key={card.num} className={styles.smallPrintCard}>
-              <span className={styles.smallPrintNum}>{card.num}</span>
-              <h3 className={styles.smallPrintTitle}>{card.title}</h3>
-              <p className={styles.smallPrintDesc}>{card.desc}</p>
-            </div>
-          ))}
+          {SMALL_PRINT_CARDS.map((card, idx) => {
+            const Icon = idx === 0 ? Clock : idx === 1 ? Ticket : Sparkles;
+            return (
+              <div key={card.num} className={styles.smallPrintCard}>
+                <div className={styles.smallPrintTop}>
+                  <span className={styles.smallPrintIconWrap} aria-hidden="true">
+                    <Icon size={18} strokeWidth={2.2} />
+                  </span>
+                  <span className={styles.smallPrintNum}>{card.num}</span>
+                </div>
+                <h3 className={styles.smallPrintTitle}>{card.title}</h3>
+                <p className={styles.smallPrintDesc}>{card.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 

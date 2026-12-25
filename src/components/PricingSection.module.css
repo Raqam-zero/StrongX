@@ -5,7 +5,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 72px 40px 80px;
+  padding: 112px 40px 112px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
@@ -268,6 +269,39 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 12px;
+}
+
+.fullPricingCtaWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.fullPricingCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(239, 217, 21, 0.4);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, transform 0.2s ease;
+}
+
+.fullPricingCta:hover,
+.fullPricingCta:focus-visible {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: #070708;
+  transform: translateY(-2px);
 }
 
 .singleCardWrap {

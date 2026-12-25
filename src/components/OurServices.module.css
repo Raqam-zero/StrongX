@@ -3,7 +3,8 @@
   z-index: 1;
   width: 100%;
   background-color: var(--color-black);
-  padding: 48px 0 64px;
+  padding: 112px 0 112px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   scroll-margin-top: 64px;
   display: flex;
   flex-direction: column;

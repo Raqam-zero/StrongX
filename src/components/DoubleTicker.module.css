@@ -2,7 +2,7 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  padding: 48px 0 56px;
+  padding: 72px 0 72px;
   scroll-margin-top: 64px;
   background-color: var(--color-black);
   overflow-x: clip;

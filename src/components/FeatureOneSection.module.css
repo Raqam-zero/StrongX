@@ -1,7 +1,8 @@
 .section {
   width: 100%;
   background-color: var(--color-black);
-  padding: 24px 0 88px;
+  padding: 112px 0 112px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   scroll-margin-top: 64px;
   display: flex;
   flex-direction: column;

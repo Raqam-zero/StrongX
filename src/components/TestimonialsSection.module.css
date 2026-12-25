@@ -7,7 +7,8 @@
   align-items: center;
   justify-content: center;
   gap: 56px;
-  padding: 72px 0 80px;
+  padding: 112px 0 112px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
