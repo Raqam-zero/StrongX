@@ -3,7 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./ViewportFrame.module.css";
@@ -215,6 +221,14 @@ export function ViewportFrame() {
     };
   }, [menuOpen]);
 
+  const { scrollYProgress } = useScroll();
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 170,
+    damping: 30,
+    restDelta: 0.0005,
+  });
+  const activeProgress = prefersReduced ? scrollYProgress : smoothScrollProgress;
+
   const sweepEase = [0.76, 0, 0.24, 1] as const;
 
   return (
@@ -284,7 +298,7 @@ export function ViewportFrame() {
         </div>
       </div>
 
-      {/* Soft, eye-comfortable premium gradient border stroke (no harsh glow) */}
+      {/* Subtle base separator + razor-sharp refined scroll-driven light line (0% -> 100%) */}
       {contour && (
         <svg
           className={styles.frameStrokeSvg}
@@ -294,14 +308,22 @@ export function ViewportFrame() {
         >
           <defs>
             <linearGradient id="pgFrameSoftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#efd915" stopOpacity="0.28" />
-              <stop offset="24%" stopColor="#ffffff" stopOpacity="0.09" />
-              <stop offset="50%" stopColor="#efd915" stopOpacity="0.2" />
-              <stop offset="76%" stopColor="#ffffff" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#efd915" stopOpacity="0.3" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
+              <stop offset="50%" stopColor="#efd915" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.14" />
+            </linearGradient>
+            <linearGradient id="pgScrollSharpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fff4a3" stopOpacity="0.95" />
+              <stop offset="45%" stopColor="#efd915" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#d4be0e" stopOpacity="0.95" />
             </linearGradient>
           </defs>
           <path d={contour.d} className={styles.frameBaseStroke} />
+          <motion.path
+            d={contour.d}
+            className={styles.frameScrollSharp}
+            style={{ pathLength: activeProgress }}
+          />
         </svg>
       )}
 

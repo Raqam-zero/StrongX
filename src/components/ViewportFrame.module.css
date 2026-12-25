@@ -63,8 +63,17 @@
 .frameBaseStroke {
   fill: none;
   stroke: url(#pgFrameSoftGrad);
-  stroke-width: 1.25;
+  stroke-width: 1;
   vector-effect: non-scaling-stroke;
+}
+
+.frameScrollSharp {
+  fill: none;
+  stroke: url(#pgScrollSharpGrad);
+  stroke-width: 1.35;
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px rgba(239, 217, 21, 0.35));
 }
 
 /* Shared 90-degree concave corner fillet SVG */
