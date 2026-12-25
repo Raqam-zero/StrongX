@@ -7,7 +7,17 @@ import { Check, ChevronDown } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./TrialSignupSection.module.css";
 
-const SERVICES = ["Gym", "Aerobics", "CrossFit", "Group X", "Swimming"] as const;
+const SERVICES = [
+  "Gym",
+  "Aerobics",
+  "CrossFit",
+  "Group X",
+  "Swimming",
+  "Cardio",
+  "Jacuzzi",
+  "Massage",
+  "InBody",
+] as const;
 const BRANCHES = [
   "Dammam Corniche – Al-Shati",
   "Hay Al-Noor – Dammam",

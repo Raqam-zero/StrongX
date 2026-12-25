@@ -18,6 +18,10 @@ const SERVICE_ITEMS = [
   { label: "CrossFit", href: "/kickfit" },
   { label: "Group X", href: "/group-x" },
   { label: "Swimming", href: "/swimming" },
+  { label: "Cardio", href: "/gym" },
+  { label: "Jacuzzi", href: "/swimming" },
+  { label: "Massage", href: "/contact-us" },
+  { label: "InBody", href: "/gym" },
 ];
 
 const DROPDOWN_SPRING = {

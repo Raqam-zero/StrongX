@@ -5,7 +5,16 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import styles from "./PricingSection.module.css";
 
-export type PricingService = "Gym" | "Aerobics" | "CrossFit" | "Group X" | "Swimming";
+export type PricingService =
+  | "Gym"
+  | "Aerobics"
+  | "CrossFit"
+  | "Group X"
+  | "Swimming"
+  | "Cardio"
+  | "Jacuzzi"
+  | "Massage"
+  | "InBody";
 
 interface ServicePricing {
   label: string;
@@ -77,6 +86,54 @@ const SERVICE_PRICING: Record<PricingService, ServicePricing> = {
       "Use the locker",
     ],
   },
+  Cardio: {
+    label: "CARDIO",
+    annualPrice: 20,
+    monthlyPrice: 25,
+    personalTrainerPrice: 18,
+    features: [
+      "Use the cardio zone",
+      "Use steam room",
+      "Use the shower",
+      "Use the locker",
+    ],
+  },
+  Jacuzzi: {
+    label: "JACUZZI",
+    annualPrice: 18,
+    monthlyPrice: 22,
+    personalTrainerPrice: 18,
+    features: [
+      "Use hot & cold jacuzzi",
+      "Use steam room",
+      "Use the shower",
+      "Use the locker",
+    ],
+  },
+  Massage: {
+    label: "MASSAGE",
+    annualPrice: 25,
+    monthlyPrice: 30,
+    personalTrainerPrice: 20,
+    features: [
+      "Sports recovery massage",
+      "Use steam room",
+      "Use the shower",
+      "Use the locker",
+    ],
+  },
+  InBody: {
+    label: "INBODY",
+    annualPrice: 15,
+    monthlyPrice: 20,
+    personalTrainerPrice: 18,
+    features: [
+      "Monthly InBody scan",
+      "Nutrition & training plan",
+      "Use the shower",
+      "Use the locker",
+    ],
+  },
 };
 
 const FULL_SERVICES_FEATURES = [
@@ -103,6 +160,10 @@ const SERVICES_ORDER: PricingService[] = [
   "CrossFit",
   "Group X",
   "Swimming",
+  "Cardio",
+  "Jacuzzi",
+  "Massage",
+  "InBody",
 ];
 
 const STRIPE_URL = "https://stripe.com/";
