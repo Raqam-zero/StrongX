@@ -157,12 +157,13 @@ export function Footer() {
           <p className={styles.copyright}>© Copyright 2026 Power Gym. All rights Reserved</p>
           <p className={styles.credit}>
             Created by{" "}
-            {/* TODO: Replace # with RAQAM 0 official website link once provided */}
             <a
-              href="#"
+              href="https://raqamzero.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.creditLink}
             >
-              RAQAM 0
+              RAQAM ZERO
             </a>
           </p>
         </div>
