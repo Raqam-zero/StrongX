@@ -40,10 +40,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
     image: {
-      src: "/images/powergym/trainers/hassan-al-qaisoom.jpg",
-      width: 640,
-      height: 1136,
-      objectPosition: "50% 20%",
+      src: "/images/0cLxYA4WrWZauEbVxzvhnZnEeMA.jpg",
+      width: 2000,
+      height: 3000,
     },
     instagramUrl: "https://www.instagram.com/ifbbpro_hassanq/",
     column: "left",
@@ -58,10 +57,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
     image: {
-      src: "/images/powergym/trainers/abdullah-buhaleem.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg",
+      width: 928,
+      height: 1111,
     },
     instagramUrl: "https://www.instagram.com/abdullah_ifbb_pro/",
     column: "right",
@@ -76,10 +74,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
     image: {
-      src: "/images/powergym/trainers/ali-abu-al-makarem.jpg",
-      width: 640,
-      height: 1136,
-      objectPosition: "50% 20%",
+      src: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
+      width: 2000,
+      height: 3000,
     },
     instagramUrl: "https://www.instagram.com/abualmakarem.92/",
     column: "left",
@@ -94,10 +91,10 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Meshaal is a professional champion of Power Gym who competed at Saudi Classic 2026.",
     image: {
-      src: "/images/powergym/trainers/meshaal-al-hassan.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/jzrHysSekMuteP7XfXiBXwbPvBI.png",
+      width: 1652,
+      height: 1500,
+      objectPosition: "58.4% 48.6%",
     },
     instagramUrl: "https://www.instagram.com/mishal.fit/",
     column: "right",
@@ -112,10 +109,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Mohamed is an international professional champion preparing for the Evls Prague Pro.",
     image: {
-      src: "/images/powergym/trainers/mohamed-al-bagshi.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
+      width: 502,
+      height: 700,
     },
     instagramUrl: "https://www.instagram.com/muhammda_/",
     column: "left",
@@ -130,10 +126,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Abdullah is a bodybuilding champion who reached the podium with Power Gym.",
     image: {
-      src: "/images/powergym/trainers/abdullah-al-boali.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg",
+      width: 979,
+      height: 1067,
     },
     instagramUrl: "https://www.instagram.com/powergym.sa/",
     column: "right",
@@ -148,10 +143,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Baqer is a bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/powergym/trainers/baqer-al-hassan.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg",
+      width: 1179,
+      height: 1333,
     },
     instagramUrl: "https://www.instagram.com/baqer.16/",
     column: "left",
@@ -166,10 +160,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Yousef is a bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/powergym/trainers/yousef-al-nuaimi.jpg",
-      width: 640,
-      height: 1136,
-      objectPosition: "50% 20%",
+      src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
+      width: 836,
+      height: 865,
     },
     instagramUrl: "https://www.instagram.com/al.ysfe/",
     column: "right",
@@ -184,10 +177,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Akram is a certified personal coach and bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/powergym/trainers/akram-buarish.jpg",
-      width: 540,
-      height: 960,
-      objectPosition: "50% 20%",
+      src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
+      width: 2000,
+      height: 1334,
     },
     instagramUrl: "https://www.instagram.com/coach_kr45/",
     column: "left",
