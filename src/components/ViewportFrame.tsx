@@ -3,7 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./ViewportFrame.module.css";
@@ -149,16 +155,9 @@ export function ViewportFrame() {
       const csy = ctaH / 80;
       const cy0 = h - ctaH;
 
+      // Clockwise perimeter starting right at the top-left logo wing (Start -> Top -> Right -> Bottom -> Left -> Stop)
       const d = [
-        // Start bottom-left vertical edge going up to Logo notch
-        `M ${b} ${h - b - r}`,
-        `L ${b} ${notchH + r}`,
-        `Q ${b} ${notchH} ${b + r} ${notchH}`,
-        // Logo notch bottom + curved wing up to top bezel
-        `L ${ox} ${notchH}`,
-        `C ${ox + 7 * lsx} ${notchH} ${ox + 13 * lsx} ${69 * lsy} ${ox + 16 * lsx} ${60 * lsy}`,
-        `L ${ox + 26 * lsx} ${27 * lsy}`,
-        `C ${ox + 29 * lsx} ${19 * lsy} ${ox + 35 * lsx} ${b} ${ox + 44 * lsx} ${b}`,
+        `M ${ox + 44 * lsx} ${b}`,
         // Top bezel to Menu wing + curved wing down to Menu notch
         `L ${mx + 10 * msx} ${b}`,
         `C ${mx + 19 * msx} ${b} ${mx + 25 * msx} ${19 * msy} ${mx + 28 * msx} ${27 * msy}`,
@@ -175,10 +174,16 @@ export function ViewportFrame() {
         `C ${cx + 33 * csx} ${cy0} ${cx + 27 * csx} ${cy0 + 5 * csy} ${cx + 24 * csx} ${cy0 + 14 * csy}`,
         `L ${cx + 14 * csx} ${cy0 + 52 * csy}`,
         `C ${cx + 11 * csx} ${cy0 + 61 * csy} ${cx + 6 * csx} ${h - b} ${cx} ${h - b}`,
-        // Bottom bezel left -> curve around bottom-left corner back to start
+        // Bottom bezel left -> curve around bottom-left corner
         `L ${b + r} ${h - b}`,
         `Q ${b} ${h - b} ${b} ${h - b - r}`,
-        "Z",
+        // Left bezel up to Logo notch bottom -> curved wing back to start
+        `L ${b} ${notchH + r}`,
+        `Q ${b} ${notchH} ${b + r} ${notchH}`,
+        `L ${ox} ${notchH}`,
+        `C ${ox + 7 * lsx} ${notchH} ${ox + 13 * lsx} ${69 * lsy} ${ox + 16 * lsx} ${60 * lsy}`,
+        `L ${ox + 26 * lsx} ${27 * lsy}`,
+        `C ${ox + 29 * lsx} ${19 * lsy} ${ox + 35 * lsx} ${b} ${ox + 44 * lsx} ${b}`,
       ].join(" ");
 
       setContour({ w, h, d });
@@ -215,6 +220,14 @@ export function ViewportFrame() {
       document.body.style.overflow = prev;
     };
   }, [menuOpen]);
+
+  const { scrollYProgress } = useScroll();
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.0005,
+  });
+  const activeProgress = prefersReduced ? scrollYProgress : smoothScrollProgress;
 
   const sweepEase = [0.76, 0, 0.24, 1] as const;
 
@@ -285,7 +298,7 @@ export function ViewportFrame() {
         </div>
       </div>
 
-      {/* Subtle frame separator stroke + animated shooting-star meteor streak */}
+      {/* Scroll-Driven Frame Progress Border (0% at top -> fills clockwise to 100% at bottom) */}
       {contour && (
         <svg
           className={styles.frameStrokeSvg}
@@ -294,43 +307,26 @@ export function ViewportFrame() {
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="pgFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#efd915" stopOpacity="0.42" />
-              <stop offset="18%" stopColor="#ffffff" stopOpacity="0.06" />
-              <stop offset="36%" stopColor="#efd915" stopOpacity="0.28" />
-              <stop offset="54%" stopColor="#ffffff" stopOpacity="0.04" />
-              <stop offset="72%" stopColor="#efd915" stopOpacity="0.36" />
-              <stop offset="88%" stopColor="#ffffff" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#efd915" stopOpacity="0.45" />
-            </linearGradient>
-            <filter id="pgMeteorGlow" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="5" result="blur" />
+            <filter id="pgProgressGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
           </defs>
-          {/* Subtle static separator stroke */}
-          <path d={contour.d} className={styles.frameBaseStroke} />
-          {/* Shooting-star outer yellow glow */}
-          <path
+          {/* Soft ambient glow trail following scroll progress */}
+          <motion.path
             d={contour.d}
-            pathLength={1000}
-            className={styles.frameMeteorGlow}
-            filter="url(#pgMeteorGlow)"
+            className={styles.frameProgressGlow}
+            filter="url(#pgProgressGlow)"
+            style={{ pathLength: activeProgress }}
           />
-          {/* Shooting-star crisp yellow tail */}
-          <path
+          {/* Crisp Power Gym yellow progress stroke */}
+          <motion.path
             d={contour.d}
-            pathLength={1000}
-            className={styles.frameMeteorTail}
-          />
-          {/* Shooting-star bright hot leading tip */}
-          <path
-            d={contour.d}
-            pathLength={1000}
-            className={styles.frameMeteorHead}
+            className={styles.frameProgressStroke}
+            style={{ pathLength: activeProgress }}
           />
         </svg>
       )}

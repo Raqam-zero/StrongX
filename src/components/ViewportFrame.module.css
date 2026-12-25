@@ -49,7 +49,7 @@
   width: var(--frame-border);
 }
 
-/* Full-viewport inner contour SVG stroke + Shooting-Star Meteor Animation */
+/* Full-viewport Scroll-Driven Progress Border */
 .frameStrokeSvg {
   position: fixed;
   inset: 0;
@@ -60,92 +60,20 @@
   overflow: visible;
 }
 
-.frameBaseStroke {
+.frameProgressGlow {
   fill: none;
-  stroke: url(#pgFrameGrad);
-  stroke-width: 1.25;
+  stroke: rgba(239, 217, 21, 0.55);
+  stroke-width: 4;
+  stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 
-.frameMeteorGlow {
+.frameProgressStroke {
   fill: none;
-  stroke: rgba(239, 217, 21, 0.72);
-  stroke-width: 4.5;
-  stroke-linecap: round;
-  stroke-dasharray: 110 890;
-  stroke-dashoffset: 120;
-  animation: meteorStreak 14s ease-in-out infinite;
-}
-
-.frameMeteorTail {
-  fill: none;
-  stroke: rgba(239, 217, 21, 0.85);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-dasharray: 72 928;
-  stroke-dashoffset: 120;
-  animation: meteorStreak 14s ease-in-out infinite;
-}
-
-.frameMeteorHead {
-  fill: none;
-  stroke: rgba(255, 250, 205, 0.95);
+  stroke: var(--color-yellow);
   stroke-width: 2;
   stroke-linecap: round;
-  stroke-dasharray: 14 986;
-  stroke-dashoffset: 62;
-  animation: meteorStreakHead 14s ease-in-out infinite;
-}
-
-@keyframes meteorStreak {
-  0% {
-    stroke-dashoffset: 120;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.9;
-  }
-  68% {
-    opacity: 0.85;
-  }
-  80% {
-    stroke-dashoffset: -1040;
-    opacity: 0;
-  }
-  100% {
-    stroke-dashoffset: -1040;
-    opacity: 0;
-  }
-}
-
-@keyframes meteorStreakHead {
-  0% {
-    stroke-dashoffset: 62;
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  68% {
-    opacity: 0.95;
-  }
-  80% {
-    stroke-dashoffset: -1098;
-    opacity: 0;
-  }
-  100% {
-    stroke-dashoffset: -1098;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .frameMeteorGlow,
-  .frameMeteorTail,
-  .frameMeteorHead {
-    animation: none;
-    opacity: 0;
-  }
+  vector-effect: non-scaling-stroke;
 }
 
 /* Shared 90-degree concave corner fillet SVG */
