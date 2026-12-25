@@ -64,7 +64,7 @@
   height: 56.25vw;
   min-width: 177.78vh;
   min-height: 100vh;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1.12);
   border: 0;
   pointer-events: none;
 }

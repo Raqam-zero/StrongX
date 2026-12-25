@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Header } from "./Header";
@@ -8,7 +8,7 @@ import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
 
 const HERO_VIDEO_ID = "9J3gUemvjLg";
-const HERO_VIDEO_SRC = `https://www.youtube.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
+const HERO_VIDEO_SRC = `https://www.youtube.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
 
 const HERO_INITIAL = {
   opacity: 0.001,
@@ -91,6 +91,7 @@ const SOCIAL_LINKS = [
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -111,6 +112,18 @@ export function HeroSection() {
           typeof event.data === "string" ? JSON.parse(event.data) : event.data;
         if (data?.event === "onError") {
           setVideoFailed(true);
+          return;
+        }
+        const state = data?.info?.playerState ?? data?.data;
+        if (state === 0 && iframeRef.current?.contentWindow) {
+          iframeRef.current.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: "seekTo", args: [8, true] }),
+            "*"
+          );
+          iframeRef.current.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+            "*"
+          );
         }
       } catch {
         // Ignore non-JSON YouTube messages
@@ -190,12 +203,19 @@ export function HeroSection() {
             aria-hidden="true"
           >
             <iframe
+              ref={iframeRef}
               className={styles.bgVideo}
               src={HERO_VIDEO_SRC}
               title="Power Gym Hero Background Video"
               allow="autoplay; encrypted-media; picture-in-picture"
               tabIndex={-1}
-              onLoad={() => setVideoReady(true)}
+              onLoad={() => {
+                setVideoReady(true);
+                iframeRef.current?.contentWindow?.postMessage(
+                  JSON.stringify({ event: "listening", id: 1 }),
+                  "*"
+                );
+              }}
               onError={() => setVideoFailed(true)}
             />
           </div>
