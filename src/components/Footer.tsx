@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, MessageCircle, MapPin } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./Footer.module.css";
 
@@ -82,14 +82,14 @@ export function Footer() {
                 </a>
               </li>
               <li className={styles.contactRow}>
-                <Mail className={styles.contactIcon} size={16} aria-hidden="true" />
+                <MessageCircle className={styles.contactIcon} size={16} aria-hidden="true" />
                 <a
-                  href="https://www.instagram.com/powergym.sa/"
+                  href="https://wa.me/966544477777"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.link}
                 >
-                  @powergym.sa
+                  WhatsApp Support
                 </a>
               </li>
               <li className={styles.contactRow}>
@@ -154,25 +154,15 @@ export function Footer() {
         </div>
 
         <div className={styles.bottomBar}>
-          <p className={styles.copyright}>© Copyright 2024. All rights Reserved</p>
+          <p className={styles.copyright}>© Copyright 2026 Power Gym. All rights Reserved</p>
           <p className={styles.credit}>
             Created by{" "}
+            {/* TODO: Replace # with RAQAM 0 official website link once provided */}
             <a
-              href="https://twitter.com/HelloTruonghuy"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className={styles.creditLink}
             >
-              Truong Huy
-            </a>{" "}
-            in{" "}
-            <a
-              href="https://framer.link/huy87"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.creditLink}
-            >
-              Framer
+              RAQAM 0
             </a>
           </p>
         </div>
