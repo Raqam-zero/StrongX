@@ -95,42 +95,78 @@ export function GymBarScrollbar({
     };
   }, [containerRef, variant, updateProgress]);
 
-  const scrollToClientY = useCallback(
-    (clientY: number) => {
-      const track = trackRef.current;
-      if (!track) return;
-      const rect = track.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
-
+  const scrollToRatio = useCallback(
+    (ratio: number, smooth = false) => {
+      const clamped = Math.min(1, Math.max(0, ratio));
       if (variant === "contained" && containerRef?.current) {
         const el = containerRef.current;
         const maxScroll = el.scrollHeight - el.clientHeight;
-        el.scrollTop = ratio * maxScroll;
+        if (smooth) {
+          el.scrollTo({ top: clamped * maxScroll, behavior: "smooth" });
+        } else {
+          el.scrollTop = clamped * maxScroll;
+        }
       } else {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: ratio * maxScroll, behavior: "auto" });
+        window.scrollTo({
+          top: clamped * maxScroll,
+          behavior: smooth ? "smooth" : "auto",
+        });
       }
     },
     [containerRef, variant]
   );
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  const THUMB_H = 64;
+
+  const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    if (!track) return;
     e.preventDefault();
+    const rect = track.getBoundingClientRect();
+    const usableH = Math.max(1, rect.height - THUMB_H);
+    const thumbTopPx = progress * usableH;
+    const clickY = e.clientY - rect.top;
+
+    // Native scrollbar behavior:
+    // - Grabbing the thumb drags smoothly relative to the exact grab point (no jump)
+    // - Clicking the rail outside the thumb smoothly jumps to that position
+    const hitThumb = clickY >= thumbTopPx - 6 && clickY <= thumbTopPx + THUMB_H + 6;
+    const grabOffset = hitThumb ? clickY - thumbTopPx : THUMB_H / 2;
+
+    if (!hitThumb) {
+      scrollToRatio((clickY - THUMB_H / 2) / usableH, true);
+    }
+
     setIsDragging(true);
-    scrollToClientY(e.clientY);
+    try {
+      track.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture unsupported
+    }
 
     const onMove = (ev: PointerEvent) => {
-      scrollToClientY(ev.clientY);
+      const currentRect = track.getBoundingClientRect();
+      const currentUsableH = Math.max(1, currentRect.height - THUMB_H);
+      const nextTop = ev.clientY - currentRect.top - grabOffset;
+      scrollToRatio(nextTop / currentUsableH, false);
     };
 
-    const onUp = () => {
+    const onUp = (ev: PointerEvent) => {
       setIsDragging(false);
+      try {
+        track.releasePointerCapture(ev.pointerId);
+      } catch {
+        // Ignore
+      }
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
     };
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
   };
 
   if (!isScrollable) return null;
@@ -141,7 +177,7 @@ export function GymBarScrollbar({
       className={`${styles.trackWrap} ${
         variant === "contained" ? styles.contained : styles.page
       } ${isDragging ? styles.dragging : ""}`}
-      onPointerDown={handlePointerDown}
+      onPointerDown={handleTrackPointerDown}
       role="scrollbar"
       aria-controls={variant === "contained" ? "branches" : "hero-section"}
       aria-orientation="vertical"
@@ -158,7 +194,7 @@ export function GymBarScrollbar({
       </div>
       <div
         className={styles.thumb}
-        style={{ top: `calc(${progress * 100}% - 32px)` }}
+        style={{ top: `calc(${progress} * (100% - 64px))` }}
       >
         <OlympicBarbellIcon />
       </div>

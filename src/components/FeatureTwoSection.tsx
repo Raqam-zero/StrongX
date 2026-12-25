@@ -184,7 +184,6 @@ export function FeatureTwoSection() {
                   initial={false}
                   animate={{
                     opacity: isCenter ? 1 : 0,
-                    scale: isCenter ? 1 : 1.04,
                   }}
                   transition={prefersReduced ? { duration: 0 } : SLIDE_TRANSITION}
                   style={{ zIndex: isCenter ? 2 : 1 }}
