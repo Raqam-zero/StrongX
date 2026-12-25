@@ -151,7 +151,7 @@ export function Header({ variant }: HeaderProps) {
                       <Clock size={18} strokeWidth={2} />
                     </span>
                     <span className={styles.utilityText}>
-                      Open 24 Hours — flagship branches (Closed Fri 1:00 AM–2:00 PM)
+                      Open 24 Hours · Flagship Branches
                     </span>
                   </div>
 

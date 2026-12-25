@@ -275,29 +275,42 @@ export function PricingSection() {
           })}
         </div>
 
-        <div className={styles.addonsCard}>
-          <div className={styles.addonsGroup}>
+        <div className={styles.addonsGrid}>
+          <div className={styles.addonCard}>
             <div className={styles.addonBlock}>
-              <h4 className={styles.addonTitle}>One-Day Pass (Category B+)</h4>
-              <p className={styles.addonDetails}>130 SAR</p>
+              <h4 className={styles.addonTitle}>One-Day Pass</h4>
+              <p className={styles.addonPrice}>130 SAR</p>
+              <p className={styles.addonDetails}>Available at Category B+ branches</p>
             </div>
-            <div className={styles.addonDivider} aria-hidden="true" />
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.addonsBtn}
+            >
+              <span>Get Day Pass</span>
+              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className={styles.addonCard}>
             <div className={styles.addonBlock}>
               <h4 className={styles.addonTitle}>Massage for Members</h4>
+              <p className={styles.addonPrice}>From 115 SAR</p>
               <p className={styles.addonDetails}>
                 1 session 115 SAR · 5 sessions 500 SAR · 10 sessions 900 SAR
               </p>
             </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.addonsBtn}
+            >
+              <span>Book Session</span>
+              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.addonsBtn}
-          >
-            <span>Book via WhatsApp</span>
-            <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>
