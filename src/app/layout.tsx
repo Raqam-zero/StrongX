@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Anton, Manrope } from "next/font/google";
+import { Unbounded, Roboto } from "next/font/google";
 import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
 
-const anton = Anton({
-  variable: "--font-anton",
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${manrope.variable}`}
+      className={`${unbounded.variable} ${roboto.variable}`}
     >
       <body>
         <ViewportFrame />

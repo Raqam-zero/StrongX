@@ -82,8 +82,8 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--type-hero);
-  font-weight: 400;
-  line-height: 0.9;
+  font-weight: 600;
+  line-height: 1.08;
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
@@ -241,8 +241,8 @@
 .sectionTitle {
   font-family: var(--font-display);
   font-size: var(--type-section);
-  font-weight: 400;
-  line-height: 0.92;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
@@ -283,8 +283,8 @@
   background: transparent;
   border: none;
   font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.48);
   cursor: pointer;
@@ -369,9 +369,9 @@
 
 .ticketName {
   font-family: var(--font-display);
-  font-size: 46px;
-  font-weight: 400;
-  line-height: 0.94;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
@@ -501,9 +501,9 @@
 
 .priceNum {
   font-family: var(--font-display);
-  font-size: 60px;
-  font-weight: 400;
-  line-height: 0.88;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
   color: #ffffff;
 }
 
@@ -598,8 +598,8 @@
   width: 19.3%;
   padding: 20px 16px;
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -675,9 +675,9 @@
 
 .smallPrintBig {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5.2vw, 72px);
-  font-weight: 400;
-  line-height: 0.94;
+  font-size: clamp(26px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
@@ -709,9 +709,9 @@
 
 .faqTitle {
   font-family: var(--font-display);
-  font-size: clamp(52px, 5.6vw, 78px);
-  font-weight: 400;
-  line-height: 0.92;
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
@@ -746,8 +746,8 @@
 
 .faqQuestion {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #ffffff;
@@ -834,9 +834,9 @@
 
 .bottomHeading {
   font-family: var(--font-display);
-  font-size: clamp(52px, 7.6vw, 112px);
-  font-weight: 400;
-  line-height: 0.92;
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;

@@ -21,16 +21,16 @@
   --color-dropdown-border: rgb(34, 34, 34);
   --color-black: #000000;
 
-  /* Font Families (Fitlee exact: Anton display + Manrope sans) */
-  --font-display: var(--font-anton), "Anton", sans-serif;
-  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+  /* Font Families (Gymix exact: Unbounded display + Roboto sans) */
+  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", sans-serif;
 
-  /* Fitlee Exact Type Scale */
-  --type-hero: clamp(56px, 8.8vw, 128px);
-  --type-section: clamp(44px, 5vw, 72px);
-  --type-subhead: clamp(28px, 3vw, 44px);
-  --type-card: 28px;
-  --type-body: 15px;
+  /* Gymix Uniform Proportional Type Scale */
+  --type-hero: clamp(32px, 5vw, 72px);
+  --type-section: clamp(26px, 3.2vw, 46px);
+  --type-subhead: clamp(20px, 2.2vw, 32px);
+  --type-card: 22px;
+  --type-body: 16px;
   --type-btn: 14px;
 
   /* Radii */
@@ -58,7 +58,6 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   background-color: var(--color-black);
-  font-synthesis-weight: none;
 }
 
 html,
