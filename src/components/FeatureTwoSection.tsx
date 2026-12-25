@@ -39,22 +39,22 @@ const FEATURES: FeatureRow[] = [
 
 const FACILITY_IMAGES = [
   {
-    src: "/images/ZRkgdTk7bfC1Hb0kDHPt7vPLqOk.png",
-    width: 1280,
-    height: 853,
-    alt: "Power Gym modern gym floor with strength machines",
+    src: "/images/powergym/facilities/facility-1.jpg",
+    width: 2000,
+    height: 1125,
+    alt: "Power Gym luxury washroom, drinking water, and recovery area",
   },
   {
-    src: "/images/LBvpiw960P7eEQsfPGn4gM6p5s.png",
-    width: 1440,
-    height: 1080,
-    alt: "Power Gym luxury locker and shower vanity area",
+    src: "/images/powergym/facilities/facility-2.jpg",
+    width: 2000,
+    height: 1125,
+    alt: "Power Gym smart lockers and hallway to training floor",
   },
   {
-    src: "/images/hhJrVbRqcHPwU6qm1bxtCr1NuXY.png",
-    width: 3000,
-    height: 2250,
-    alt: "Power Gym steam room and recovery area",
+    src: "/images/powergym/facilities/facility-3.jpg",
+    width: 2000,
+    height: 1125,
+    alt: "Power Gym modern dumbbell rack and strength training floor",
   },
 ];
 
