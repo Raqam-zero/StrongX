@@ -38,7 +38,6 @@ export interface ServicePageData {
   scheduleTitle?: string;
   tickerPosition: "beforePillars" | "afterPillars";
   trialBgImage: string;
-  faqs: { id: string; question: string; answer: string }[];
   scheduleSlots?: ScheduleSlot[];
   schedulesByBranch?: Record<string, ScheduleSlot[]>;
 }
@@ -3571,149 +3570,11 @@ export const GROUPX_SCHEDULES_BY_BRANCH: Record<string, ScheduleSlot[]> = {
   ]
 };
 
-export const SERVICE_FAQS: Record<ServiceSlug, { id: string; question: string; answer: string }[]> = {
-  "gym": [
-    {
-      "id": "gym-faq-1",
-      "question": "What are the benefits of joining a gym?",
-      "answer": "Joining a gym offers benefits such as access to a variety of workout equipment, professional guidance from trainers, opportunities for group classes, and a supportive environment for fitness goals."
-    },
-    {
-      "id": "gym-faq-2",
-      "question": "How do I join the gym?",
-      "answer": "To join our gym, you can visit our facility during operating hours to sign up with our membership team. You can also check our website for online membership registration options."
-    },
-    {
-      "id": "gym-faq-3",
-      "question": "What should I bring to the gym for my workout?",
-      "answer": "For your workout, bring comfortable workout attire, athletic shoes, a water bottle, and any personal fitness accessories you prefer. Towels are also recommended."
-    },
-    {
-      "id": "gym-faq-4",
-      "question": "Are personal trainers available, and how can I book a session?",
-      "answer": "Yes, we offer personal training services. To book a session with one of our certified trainers, you can inquire at our reception desk or through our website's booking system."
-    },
-    {
-      "id": "gym-faq-5",
-      "question": "How can I learn about gym membership fees and payment options?",
-      "answer": "Information about gym membership fees and payment options can be found on our website or by contacting our membership services directly. We offer various membership plans to suit different needs and budgets."
-    }
-  ],
-  "yoga": [
-    {
-      "id": "yoga-faq-1",
-      "question": "What are the benefits of joining Aerobics & Swedish classes?",
-      "answer": "Aerobics and Swedish classes improve cardiovascular stamina, burn calories, strengthen your core, and boost overall mobility and daily energy."
-    },
-    {
-      "id": "yoga-faq-2",
-      "question": "Do I need prior experience to join Aerobics classes?",
-      "answer": "No prior experience is necessary. Our Aerobics and Swedish classes cater to all fitness levels, with coaches guiding every movement."
-    },
-    {
-      "id": "yoga-faq-3",
-      "question": "How can I join Aerobics classes at Power Gym?",
-      "answer": "You can sign up via WhatsApp (+966 54 447 7777) or at the reception desk of any Power Gym branch (minimum age 16)."
-    },
-    {
-      "id": "yoga-faq-4",
-      "question": "What should I bring to an Aerobics class?",
-      "answer": "Bring comfortable athletic wear, supportive training shoes, a towel, and a water bottle."
-    },
-    {
-      "id": "yoga-faq-5",
-      "question": "Where can I check the Aerobics class schedule?",
-      "answer": "You can check the class timetable right here on this page or ask at your nearest Power Gym branch."
-    }
-  ],
-  "kickfit": [
-    {
-      "id": "kickfit-faq-1",
-      "question": "What is Kickfit and what are its benefits?",
-      "answer": "Kickfit is a fitness method combining martial arts kicks with aerobic exercises to improve cardiovascular health, enhance muscle strength, and reduce stress."
-    },
-    {
-      "id": "kickfit-faq-2",
-      "question": "Do I need prior experience to join Kickfit classes?",
-      "answer": "No, Kickfit classes are suitable for all levels, from beginners to experienced individuals. Trainers adjust exercises to accommodate each participant's fitness level."
-    },
-    {
-      "id": "kickfit-faq-3",
-      "question": "How can I register for Kickfit classes?",
-      "answer": "To register for Kickfit classes, you can visit our website's registration section or contact the reception desk at the fitness center."
-    },
-    {
-      "id": "kickfit-faq-4",
-      "question": "Is Kickfit suitable for someone with no martial arts experience?",
-      "answer": "Yes, Kickfit does not require prior martial arts experience. Instructors provide detailed guidance on techniques to ensure safe and effective participation."
-    },
-    {
-      "id": "kickfit-faq-5",
-      "question": "How can I learn more about Kickfit class schedules and teaching methods?",
-      "answer": "Information about class schedules and teaching methods is updated regularly on our website. You can also contact us directly for details on Kickfit classes and programs."
-    }
-  ],
-  "group-x": [
-    {
-      "id": "group-x-faq-1",
-      "question": "How can I modify or cancel my registration for Group-X classes?",
-      "answer": "To modify or cancel your registration for Group-X classes, you can directly contact the reception desk at the fitness center or manage your registration through our website."
-    },
-    {
-      "id": "group-x-faq-2",
-      "question": "How can I search for and choose a suitable Group-X class?",
-      "answer": "To search for and choose a suitable Group-X class, you can use the search tool on our website or seek advice from our reception staff."
-    },
-    {
-      "id": "group-x-faq-3",
-      "question": "How should I prepare before attending a Group-X class?",
-      "answer": "To prepare for a Group-X class, please bring appropriate workout attire, water, and be ready to participate in the fitness activities."
-    },
-    {
-      "id": "group-x-faq-4",
-      "question": "Do I need a membership card to attend Group-X classes?",
-      "answer": "To attend Group-X classes, you may require a membership card or purchase temporary passes available at the fitness center's reception."
-    },
-    {
-      "id": "group-x-faq-5",
-      "question": "How can I learn more about service fees and Group-X training packages?",
-      "answer": "Information regarding service fees and Group-X training packages is available on our website or by contacting our reception staff directly."
-    }
-  ],
-  "swimming": [
-    {
-      "id": "swimming-faq-1",
-      "question": "How do I sign up for swimming classes?",
-      "answer": "To sign up for swimming classes, you can directly visit the registration section on our website or contact the reception desk at the center."
-    },
-    {
-      "id": "swimming-faq-2",
-      "question": "What do I need to bring to swimming lessons?",
-      "answer": "You should bring swimwear, a towel, and personal items. For safety, bring swimming aids if necessary, and instructors will provide guidance."
-    },
-    {
-      "id": "swimming-faq-3",
-      "question": "How can I find out the pool's operating hours?",
-      "answer": "The pool's operating hours are displayed on our website and updated regularly. You can check opening hours online or contact our reception staff for details."
-    },
-    {
-      "id": "swimming-faq-4",
-      "question": "What swimming classes are suitable for beginners?",
-      "answer": "We offer swimming classes for all ages and skill levels, from beginners to experienced swimmers. Our instructors will support and guide you throughout your learning journey."
-    },
-    {
-      "id": "swimming-faq-5",
-      "question": "How can I ensure safety during swimming workouts?",
-      "answer": "To ensure safety during swimming workouts, follow the center's safety regulations. Maintain focus and use appropriate swimming equipment. Our instructors are always available to assist you when needed."
-    }
-  ]
-};
 
 export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
   gym: {
     tickerPosition: "beforePillars",
     trialBgImage: "/images/kmAvjr5zErm9krQKCtONNEZmxI4.png",
-    faqs: SERVICE_FAQS["gym"],
     slug: "gym",
     title: "GYM",
     heroImage: "/images/XYhhdydDWNLISWdBY9PbjRcsjU.png",
@@ -3797,7 +3658,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
   yoga: {
     tickerPosition: "afterPillars",
     trialBgImage: "/images/3139ydJyQfsLJEuR5JY4GHEdxc.png",
-    faqs: SERVICE_FAQS["yoga"],
     schedulesByBranch: YOGA_SCHEDULES_BY_BRANCH,
     slug: "yoga",
     title: "AEROBICS",
@@ -3883,7 +3743,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
   kickfit: {
     tickerPosition: "afterPillars",
     trialBgImage: "/images/AtsurXOyzElMbwhKYyWPSXWopFg.png",
-    faqs: SERVICE_FAQS["kickfit"],
     slug: "kickfit",
     title: "CROSSFIT",
     heroImage: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
@@ -3966,7 +3825,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
   "group-x": {
     tickerPosition: "afterPillars",
     trialBgImage: "/images/4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg",
-    faqs: SERVICE_FAQS["group-x"],
     schedulesByBranch: GROUPX_SCHEDULES_BY_BRANCH,
     slug: "group-x",
     title: "GROUP X",
@@ -4052,7 +3910,6 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
   swimming: {
     tickerPosition: "afterPillars",
     trialBgImage: "/images/3NQ2hTKw8x848o2BXtnEqeKOFt8.jpg",
-    faqs: SERVICE_FAQS["swimming"],
     slug: "swimming",
     title: "SWIMMING",
     heroImage: "/images/KPzxnIfLutfAwrnEMpfW2mU.jpg",

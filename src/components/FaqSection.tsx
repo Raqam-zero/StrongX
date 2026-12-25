@@ -67,7 +67,7 @@ function StrongXWatermark({ className }: { className: string }) {
   );
 }
 
-export function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] } = {}) {
+export function FaqSection() {
   const prefersReducedMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -101,7 +101,7 @@ export function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] } = {}) {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          {items.map((item, idx) => {
+          {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${item.id}-panel`;
             const buttonId = `${item.id}-button`;

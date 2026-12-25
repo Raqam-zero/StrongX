@@ -101,7 +101,7 @@ export default async function ServicePage({
 
       <ServiceAmenitiesSection />
 
-      <FaqSection items={service.faqs} />
+      <FaqSection />
 
       <TrialSignupSection bgImage={service.trialBgImage} />
 
