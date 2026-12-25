@@ -140,7 +140,7 @@ export function ViewportFrame() {
           onClick={() => setMenuOpen(false)}
         >
           <span className={styles.logoInner}>
-            <StrongXLogo compact />
+            <StrongXLogo compact variant="black" />
           </span>
         </Link>
         <LogoWing />

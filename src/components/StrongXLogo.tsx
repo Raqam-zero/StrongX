@@ -5,7 +5,7 @@ import Image from "next/image";
 
 interface StrongXLogoProps {
   compact?: boolean;
-  variant?: "yellow" | "white";
+  variant?: "yellow" | "white" | "black";
 }
 
 export function StrongXLogo({
@@ -13,9 +13,11 @@ export function StrongXLogo({
   variant = "yellow",
 }: StrongXLogoProps) {
   const src =
-    variant === "white"
-      ? "/images/powergym/logo-white.png"
-      : "/images/powergym/logo-yellow.png";
+    variant === "black"
+      ? "/images/powergym/logo-black.png"
+      : variant === "white"
+        ? "/images/powergym/logo-white.png"
+        : "/images/powergym/logo-yellow.png";
 
   return (
     <span
