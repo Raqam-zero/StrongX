@@ -22,22 +22,22 @@ const STATS: StatConfig[] = [
 
 const CAROUSEL_SLIDES = [
   {
-    src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
+    src: "/images/powergym/carousel/slide-1.jpg",
     width: 2000,
-    height: 1334,
-    alt: "Power Gym strength training athlete with resistance band",
+    height: 1125,
+    alt: "Power Gym champions in front of Power Gym 24 Hours flagship hall",
   },
   {
-    src: "/images/xi1UY2Vgw6DC8jegvqw9EfQio.png",
-    width: 3876,
-    height: 2792,
-    alt: "Power Gym modern gym equipment and workout floor",
+    src: "/images/powergym/carousel/slide-2.jpg",
+    width: 2000,
+    height: 1125,
+    alt: "Power Gym athlete training on leg press machine",
   },
   {
-    src: "/images/jkmyDBHwY4QKHAcbt9zzaXIFQA.png",
+    src: "/images/powergym/carousel/slide-3.jpg",
     width: 2000,
-    height: 1333,
-    alt: "Power Gym dumbbell rack and training area",
+    height: 1125,
+    alt: "Power Gym athlete and rowing machines training hall",
   },
 ];
 
