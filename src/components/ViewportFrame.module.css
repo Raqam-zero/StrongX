@@ -265,7 +265,7 @@
   position: relative;
   height: 100%;
   background-color: var(--frame-bg);
-  padding: 12px 12px 12px 4px;
+  padding: 12px 12px 12px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,6 +274,7 @@
 
 .ctaBtn {
   position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -291,7 +292,7 @@
   text-decoration: none;
   overflow: hidden;
   transform: skewX(-16deg);
-  margin-left: -10px;
+  margin-left: -24px;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
