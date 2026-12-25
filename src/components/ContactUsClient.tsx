@@ -129,23 +129,28 @@ export function ContactUsClient() {
 
             {/* Right: 3 Stacked Contact Cards */}
             <div className={styles.cardsCol}>
-              <a href="tel:+2590256215" className={styles.infoCard}>
+              <a href="tel:+966544477777" className={styles.infoCard}>
                 <div className={styles.iconWrap} aria-hidden="true">
                   <Phone size={28} strokeWidth={1.6} />
                 </div>
                 <div className={styles.cardText}>
-                  <span className={styles.cardLabel}>Phone number</span>
-                  <span className={styles.cardValue}>+259 (0) 256 215</span>
+                  <span className={styles.cardLabel}>Phone / WhatsApp</span>
+                  <span className={styles.cardValue}>+966 54 447 7777</span>
                 </div>
               </a>
 
-              <a href="mailto:contact@powergym.com" className={styles.infoCard}>
+              <a
+                href="https://www.instagram.com/powergym.sa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.infoCard}
+              >
                 <div className={styles.iconWrap} aria-hidden="true">
                   <Mail size={28} strokeWidth={1.6} />
                 </div>
                 <div className={styles.cardText}>
-                  <span className={styles.cardLabel}>Email adress</span>
-                  <span className={styles.cardValue}>contact@powergym.com</span>
+                  <span className={styles.cardLabel}>Instagram</span>
+                  <span className={styles.cardValue}>@powergym.sa</span>
                 </div>
               </a>
 
@@ -154,9 +159,9 @@ export function ContactUsClient() {
                   <MapPin size={28} strokeWidth={1.6} />
                 </div>
                 <div className={styles.cardText}>
-                  <span className={styles.cardLabel}>Adress</span>
+                  <span className={styles.cardLabel}>Location</span>
                   <span className={styles.cardValue}>
-                    123 Main Street, Cityville, Stateville, ZIP Code
+                    Eastern Province, Saudi Arabia
                   </span>
                 </div>
               </div>

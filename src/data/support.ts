@@ -126,8 +126,8 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@powergym.com",
-          "Phone: +259 (0) 256 215",
+          "Instagram: @powergym.sa",
+          "Phone / WhatsApp: +966 54 447 7777",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },
@@ -285,8 +285,8 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@powergym.com",
-          "Phone: +259 (0) 256 215",
+          "Instagram: @powergym.sa",
+          "Phone / WhatsApp: +966 54 447 7777",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },
@@ -336,7 +336,7 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Contact Us: Email our support team at contact@powergym.com with your order details and reason for the refund request."
+          "Contact Us: Reach our support team via WhatsApp at +966 54 447 7777 with your order details and reason for the refund request."
         ]
       },
       {
@@ -380,8 +380,8 @@ export const SUPPORT_PAGES: Record<SupportSlug, SupportPageData> = {
       {
         "type": "list",
         "items": [
-          "Email: contact@powergym.com",
-          "Phone: +259 (0) 256 215",
+          "Instagram: @powergym.sa",
+          "Phone / WhatsApp: +966 54 447 7777",
           "Address: 123 Main Street, Cityville, Stateville, ZIP Code"
         ]
       },

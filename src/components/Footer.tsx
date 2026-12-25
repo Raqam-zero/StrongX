@@ -6,10 +6,10 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./Footer.module.css";
 
-function XIcon() {
+function FacebookIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   );
 }
@@ -20,14 +20,6 @@ function InstagramIcon() {
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
   );
 }
@@ -85,22 +77,27 @@ export function Footer() {
             <ul className={styles.contactList}>
               <li className={styles.contactRow}>
                 <Phone className={styles.contactIcon} size={16} aria-hidden="true" />
-                <a href="tel:+2590256215" className={styles.link}>
-                  +259 (0) 256 215
+                <a href="tel:+966544477777" className={styles.link}>
+                  +966 54 447 7777
                 </a>
               </li>
               <li className={styles.contactRow}>
                 <Mail className={styles.contactIcon} size={16} aria-hidden="true" />
-                <a href="mailto:contact@powergym.com" className={styles.link}>
-                  contact@powergym.com
+                <a
+                  href="https://www.instagram.com/powergym.sa/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.link}
+                >
+                  @powergym.sa
                 </a>
               </li>
               <li className={styles.contactRow}>
                 <MapPin className={styles.contactIcon} size={16} aria-hidden="true" />
                 <span className={styles.address}>
-                  123 Main Street, Cityville,
+                  Eastern Province,
                   <br />
-                  Stateville, ZIP Code
+                  Saudi Arabia
                 </span>
               </li>
             </ul>
@@ -111,21 +108,7 @@ export function Footer() {
             <h3 className={styles.colHeading}>Social media</h3>
             <div className={styles.socialRow}>
               <a
-                href="https://twitter.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialBtn}
-                aria-label="Power Gym on X"
-              >
-                <span className={styles.socialIconMask}>
-                  <span className={styles.socialIconTrack}>
-                    <span className={styles.socialIconGlyph}><XIcon /></span>
-                    <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
-                  </span>
-                </span>
-              </a>
-              <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/powergym.sa/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
@@ -139,21 +122,21 @@ export function Footer() {
                 </span>
               </a>
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.facebook.com/PowerGym.sa/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}
-                aria-label="Power Gym on LinkedIn"
+                aria-label="Power Gym on Facebook"
               >
                 <span className={styles.socialIconMask}>
                   <span className={styles.socialIconTrack}>
-                    <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
-                    <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
+                    <span className={styles.socialIconGlyph}><FacebookIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><FacebookIcon /></span>
                   </span>
                 </span>
               </a>
               <a
-                href="https://www.youtube.com/"
+                href="https://www.youtube.com/@PowerGym_sa"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialBtn}

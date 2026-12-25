@@ -37,20 +37,8 @@ const BADGE_SHIMMER_FRAMES = [
 
 const SOCIAL_LINKS = [
   {
-    name: "X",
-    href: "https://twitter.com",
-    svg: (
-      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-        <path
-          d="M 21.751 7 L 24.818 7 L 18.118 14.658 L 26 25.079 L 19.828 25.079 L 14.995 18.759 L 9.463 25.079 L 6.395 25.079 L 13.561 16.888 L 6 7 L 12.328 7 L 16.697 12.777 Z M 20.675 23.243 L 22.375 23.243 L 11.405 8.74 L 9.581 8.74 Z"
-          fill="currentColor"
-        />
-      </svg>
-    ),
-  },
-  {
     name: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/powergym.sa/",
     svg: (
       <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
         <g transform="translate(6.5 6.5)">
@@ -63,12 +51,12 @@ const SOCIAL_LINKS = [
     ),
   },
   {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com",
+    name: "Facebook",
+    href: "https://www.facebook.com/PowerGym.sa/",
     svg: (
       <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
         <path
-          d="M 13.119 12.655 L 16.771 12.655 L 16.771 14.527 L 16.824 14.527 C 17.333 13.614 18.576 12.655 20.431 12.655 C 24.287 12.655 25 15.054 25 18.176 L 25 24.776 L 21.192 24.776 L 21.191 18.898 C 21.191 17.554 21.164 15.824 19.211 15.824 C 17.228 15.824 16.924 17.287 16.924 18.801 L 16.924 24.776 L 13.119 24.776 Z M 10.961 8.98 C 10.961 10.073 10.074 10.961 8.981 10.961 C 7.887 10.961 7 10.073 7 8.98 C 7 7.887 7.887 7 8.981 7 C 10.074 7 10.961 7.887 10.961 8.98 Z M 7 12.655 L 10.961 12.655 L 10.961 24.776 L 7 24.776 Z"
+          d="M 18.14 26 L 18.14 16.88 L 21.2 16.88 L 21.66 13.32 L 18.14 13.32 L 18.14 11.05 C 18.14 10.02 18.43 9.32 19.9 9.32 L 21.78 9.32 L 21.78 6.14 C 21.45 6.1 20.33 6 19.04 6 C 16.32 6 14.46 7.66 14.46 10.7 L 14.46 13.32 L 11.38 13.32 L 11.38 16.88 L 14.46 16.88 L 14.46 26 Z"
           fill="currentColor"
         />
       </svg>
@@ -76,7 +64,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "YouTube",
-    href: "https://www.youtube.com",
+    href: "https://www.youtube.com/@PowerGym_sa",
     svg: (
       <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
         <path

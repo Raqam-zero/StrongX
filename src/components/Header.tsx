@@ -156,8 +156,8 @@ export function Header({ variant }: HeaderProps) {
                       <span className={styles.utilityIconSmall}>
                         <Phone size={17} strokeWidth={2} />
                       </span>
-                      <a href="tel:+2590256215" className={styles.utilityLink}>
-                        +259 (0) 256 215
+                      <a href="tel:+966544477777" className={styles.utilityLink}>
+                        +966 54 447 7777
                       </a>
                     </div>
                     <div className={styles.utilityItem}>
@@ -165,10 +165,12 @@ export function Header({ variant }: HeaderProps) {
                         <Mail size={18} strokeWidth={2} />
                       </span>
                       <a
-                        href="mailto:contact@powergym.com"
+                        href="https://www.instagram.com/powergym.sa/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className={styles.utilityLink}
                       >
-                        contact@powergym.com
+                        @powergym.sa
                       </a>
                     </div>
                   </div>
@@ -255,8 +257,8 @@ export function Header({ variant }: HeaderProps) {
 
               <div className={styles.ctaSlot}>
                 <PrimaryButton
-                  label="Try for FREE"
-                  href="/#sign-up"
+                  label="Join Now"
+                  href="https://wa.me/966544477777"
                   showIcon={false}
                   className={styles.headerCta}
                 />
@@ -377,8 +379,8 @@ export function Header({ variant }: HeaderProps) {
 
                 <div className={styles.mobileCtaWrap}>
                   <PrimaryButton
-                    label="Try for FREE"
-                    href="/#sign-up"
+                    label="Join Now"
+                    href="https://wa.me/966544477777"
                     showIcon={false}
                     fullWidth
                     className={styles.mobileCtaBtn}
@@ -400,10 +402,12 @@ export function Header({ variant }: HeaderProps) {
                       <Mail size={20} strokeWidth={2} />
                     </span>
                     <a
-                      href="mailto:contact@powergym.com"
+                      href="https://www.instagram.com/powergym.sa/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={styles.mobileInfoText}
                     >
-                      contact@powergym.com
+                      @powergym.sa
                     </a>
                   </div>
                   <div className={styles.mobileInfoRow}>
@@ -411,10 +415,10 @@ export function Header({ variant }: HeaderProps) {
                       <Phone size={20} strokeWidth={2} />
                     </span>
                     <a
-                      href="tel:+2590256215"
+                      href="tel:+966544477777"
                       className={styles.mobileInfoText}
                     >
-                      +259 (0) 256 215
+                      +966 54 447 7777
                     </a>
                   </div>
                 </div>
