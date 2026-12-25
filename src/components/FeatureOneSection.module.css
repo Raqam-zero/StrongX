@@ -24,9 +24,10 @@
   width: 100%;
   max-width: 752px;
   font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 900;
-  line-height: 130%;
+  font-size: var(--type-section);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.015em;
   letter-spacing: 0;
   text-transform: uppercase;
   text-align: center;

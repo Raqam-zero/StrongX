@@ -43,9 +43,10 @@
 
 .heading {
   font-family: var(--font-orbitron), sans-serif;
-  font-weight: 900;
-  font-size: 36px;
-  line-height: 1.2;
+  font-weight: 400;
+  font-size: var(--type-section);
+  line-height: 0.96;
+  letter-spacing: 0.015em;
   letter-spacing: -0.02em;
   color: #1c1c1c;
   text-align: center;

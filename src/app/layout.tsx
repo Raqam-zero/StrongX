@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Anton, Manrope } from "next/font/google";
 import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
@@ -11,10 +11,10 @@ const anton = Anton({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${inter.variable}`}
+      className={`${anton.variable} ${manrope.variable}`}
     >
       <body>
         <ViewportFrame />
