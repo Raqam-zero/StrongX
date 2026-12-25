@@ -59,7 +59,7 @@
   align-items: stretch;
   gap: 24px;
   width: max-content;
-  animation: testimonialsScroll 36s linear infinite;
+  animation: testimonialsScroll 100s linear infinite;
 }
 
 .marqueeTrackReduced {
