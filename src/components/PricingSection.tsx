@@ -196,16 +196,125 @@ function RollingPlanButton({
   );
 }
 
+type CityKey = "all" | "dammam" | "khobar" | "qatif" | "ahsa";
+
+interface PricingBranchOption {
+  id: string;
+  name: string;
+  city: Exclude<CityKey, "all">;
+  planId?: "category-a" | "category-b-plus" | "category-b";
+  hours: string;
+}
+
+const CITY_OPTIONS: { key: CityKey; label: string }[] = [
+  { key: "all", label: "All Cities" },
+  { key: "dammam", label: "Dammam" },
+  { key: "khobar", label: "Al Khobar" },
+  { key: "qatif", label: "Qatif" },
+  { key: "ahsa", label: "Al-Ahsa" },
+];
+
+const PRICING_BRANCHES: PricingBranchOption[] = [
+  {
+    id: "al-shati",
+    name: "Al-Shati Corniche",
+    city: "dammam",
+    planId: "category-a",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-noor",
+    name: "Al-Noor",
+    city: "dammam",
+    planId: "category-b-plus",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-khaleej",
+    name: "Al-Khaleej",
+    city: "dammam",
+    planId: "category-b",
+    hours: "Sat–Thu 7:00 AM–12:00 AM · Fri 2:00 PM–12:00 AM",
+  },
+  {
+    id: "ibn-khaldun",
+    name: "Ibn Khaldun",
+    city: "dammam",
+    hours: "Sat–Thu 7:00 AM–12:00 AM · Fri 2:00 PM–12:00 AM",
+  },
+  {
+    id: "al-thuqba",
+    name: "Al-Thuqba",
+    city: "khobar",
+    planId: "category-b-plus",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-shweikah",
+    name: "Al-Shweikah",
+    city: "qatif",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-hyper",
+    name: "Al-Hyper, Al-Rashidiyah",
+    city: "ahsa",
+    planId: "category-b-plus",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-shahabiyah",
+    name: "Al-Shahabiyah",
+    city: "ahsa",
+    planId: "category-b",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "al-bandariyah",
+    name: "Al-Bandariyah",
+    city: "ahsa",
+    planId: "category-b",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+  {
+    id: "eastern-villages",
+    name: "Eastern Cities & Villages",
+    city: "ahsa",
+    planId: "category-b-plus",
+    hours: "Open 24 Hours (Fri 1 AM–2 PM maintenance)",
+  },
+];
+
 export function PricingSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
 
+  const [selectedCity, setSelectedCity] = useState<CityKey>("all");
+  const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState<PricingFilter>("memberships");
   const [duration, setDuration] = useState<DurationKey>("12m");
 
+  const cityBranches =
+    selectedCity === "all"
+      ? []
+      : PRICING_BRANCHES.filter((b) => b.city === selectedCity);
+
+  const selectedBranch =
+    PRICING_BRANCHES.find((b) => b.id === selectedBranchId) ?? null;
+
   const activeDurationObj =
     DURATION_OPTIONS.find((d) => d.key === duration) ?? DURATION_OPTIONS[3];
+
+  const handleCitySelect = (city: CityKey) => {
+    setSelectedCity(city);
+    if (city === "all") {
+      setSelectedBranchId(null);
+    } else {
+      const firstInCity = PRICING_BRANCHES.find((b) => b.city === city);
+      setSelectedBranchId(firstInCity ? firstInCity.id : null);
+    }
+  };
 
   return (
     <section
@@ -235,6 +344,59 @@ export function PricingSection() {
         </motion.h3>
 
         <div className={styles.controls}>
+          {/* Step 1: Filter by City */}
+          <div className={styles.cascadeGroup}>
+            <span className={styles.cascadeLabel}>1. Choose City</span>
+            <div className={styles.durationBar} role="group" aria-label="Filter by city">
+              {CITY_OPTIONS.map((city) => {
+                const isActive = selectedCity === city.key;
+                return (
+                  <button
+                    key={city.key}
+                    type="button"
+                    aria-pressed={isActive}
+                    className={`${styles.durationBtn} ${
+                      isActive ? styles.durationBtnActive : ""
+                    }`}
+                    onClick={() => handleCitySelect(city.key)}
+                  >
+                    {city.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Step 1b: Cascading Branch Selector for chosen City */}
+          {cityBranches.length > 0 && (
+            <div className={styles.cascadeGroup}>
+              <span className={styles.cascadeLabel}>2. Choose Branch</span>
+              <div className={styles.durationBar} role="group" aria-label="Filter by branch">
+                {cityBranches.map((branch) => {
+                  const isActive = selectedBranchId === branch.id;
+                  return (
+                    <button
+                      key={branch.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`${styles.branchPill} ${
+                        isActive ? styles.branchPillActive : ""
+                      }`}
+                      onClick={() => setSelectedBranchId(branch.id)}
+                    >
+                      {branch.name}
+                    </button>
+                  );
+                })}
+              </div>
+              {selectedBranch && (
+                <p className={styles.selectedBranchInfo}>
+                  <strong>{selectedBranch.name}</strong> — {selectedBranch.hours}
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Service Category Filter Tabs */}
           <div className={styles.filterTabs} role="tablist" aria-label="Pricing category">
             {FILTER_OPTIONS.map((tab) => {
@@ -288,18 +450,30 @@ export function PricingSection() {
             <div className={styles.cardsGrid}>
               {MEMBERSHIP_PLANS.map((plan) => {
                 const price = plan.prices[duration];
+                const isBranchMatch =
+                  selectedBranch?.planId !== undefined &&
+                  selectedBranch.planId === plan.id;
+                const isBranchDimmed =
+                  selectedBranch?.planId !== undefined &&
+                  selectedBranch.planId !== plan.id;
 
                 if (plan.featured) {
                   return (
                     <motion.div
                       key={plan.id}
-                      className={styles.cardFeatured}
+                      className={`${styles.cardFeatured} ${
+                        isBranchDimmed ? styles.cardDimmed : ""
+                      } ${isBranchMatch ? styles.cardMatched : ""}`}
                       initial={prefersReduced ? false : { opacity: 0, y: 60 }}
                       animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
                       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: plan.delay }}
                     >
-                      {plan.badge && (
-                        <span className={styles.popularBadge}>{plan.badge}</span>
+                      {(isBranchMatch || plan.badge) && (
+                        <span className={styles.popularBadge}>
+                          {isBranchMatch
+                            ? `Selected: ${selectedBranch?.name}`
+                            : plan.badge}
+                        </span>
                       )}
                       <div className={styles.cardTop}>
                         <h4 className={styles.planTitleBlack}>{plan.title}</h4>
@@ -338,13 +512,20 @@ export function PricingSection() {
                 return (
                   <motion.div
                     key={plan.id}
-                    className={styles.cardBorderWrap}
+                    className={`${styles.cardBorderWrap} ${
+                      isBranchDimmed ? styles.cardDimmed : ""
+                    } ${isBranchMatch ? styles.cardMatchedDark : ""}`}
                     initial={prefersReduced ? false : { opacity: 0, y: 60 }}
                     animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: plan.delay }}
                   >
                     <div className={styles.cardBorderBeam} aria-hidden="true" />
                     <div className={styles.cardDark}>
+                      {isBranchMatch && (
+                        <span className={styles.branchMatchBadge}>
+                          Selected: {selectedBranch?.name}
+                        </span>
+                      )}
                       <div className={styles.cardTop}>
                         <h4 className={styles.planTitleWhite}>{plan.title}</h4>
                         <p className={styles.branchesLineDark}>{plan.branches}</p>

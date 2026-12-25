@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { GymBarScrollbar } from "./GymBarScrollbar";
 import styles from "./AllBranchesSection.module.css";
 
 interface BranchItem {
@@ -178,6 +179,7 @@ function PinIcon() {
 
 export function AllBranchesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const branchListRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(BRANCHES[0].id);
@@ -235,67 +237,75 @@ export function AllBranchesSection() {
         transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.3 }}
       >
         <div className={styles.panel}>
-          {/* Left: Scrollable branch cards */}
-          <div className={styles.branchList} role="listbox" aria-label="Power Gym locations">
-            {BRANCHES.map((branch) => {
-              const isSelected = branch.id === selectedBranch.id;
-              return (
-                <div
-                  key={branch.id}
-                  role="option"
-                  aria-selected={isSelected}
-                  tabIndex={0}
-                  className={`${styles.branchCard} ${
-                    isSelected ? styles.branchCardSelected : ""
-                  }`}
-                  onClick={() => handleSelectBranch(branch.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleSelectBranch(branch.id);
-                    }
-                  }}
-                  data-branch-id={branch.id}
-                >
-                  <div className={styles.thumbWrap}>
-                    <Image
-                      src={branch.image.src}
-                      width={branch.image.width}
-                      height={branch.image.height}
-                      alt={branch.name}
-                      sizes="(max-width: 809px) 104px, 192px"
-                      className={styles.thumbImg}
-                    />
-                  </div>
+          {/* Left: Scrollable branch cards + Gym Barbell Scrollbar */}
+          <div className={styles.branchListOuter}>
+            <div
+              ref={branchListRef}
+              className={styles.branchList}
+              role="listbox"
+              aria-label="Power Gym locations"
+            >
+              {BRANCHES.map((branch) => {
+                const isSelected = branch.id === selectedBranch.id;
+                return (
+                  <div
+                    key={branch.id}
+                    role="option"
+                    aria-selected={isSelected}
+                    tabIndex={0}
+                    className={`${styles.branchCard} ${
+                      isSelected ? styles.branchCardSelected : ""
+                    }`}
+                    onClick={() => handleSelectBranch(branch.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSelectBranch(branch.id);
+                      }
+                    }}
+                    data-branch-id={branch.id}
+                  >
+                    <div className={styles.thumbWrap}>
+                      <Image
+                        src={branch.image.src}
+                        width={branch.image.width}
+                        height={branch.image.height}
+                        alt={branch.name}
+                        sizes="(max-width: 809px) 104px, 192px"
+                        className={styles.thumbImg}
+                      />
+                    </div>
 
-                  <div className={styles.cardBody}>
-                    <h4 className={styles.branchName}>{branch.name}</h4>
-                    <div className={styles.metaGroup}>
-                      <div className={styles.metaRow}>
-                        <span className={styles.metaIcon}>
-                          <PhoneIcon />
-                        </span>
-                        <a
-                          href={branch.whatsappHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.metaLink}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {branch.phone}
-                        </a>
-                      </div>
-                      <div className={styles.metaRow}>
-                        <span className={styles.metaIcon}>
-                          <PinIcon />
-                        </span>
-                        <p className={styles.metaText}>{branch.details}</p>
+                    <div className={styles.cardBody}>
+                      <h4 className={styles.branchName}>{branch.name}</h4>
+                      <div className={styles.metaGroup}>
+                        <div className={styles.metaRow}>
+                          <span className={styles.metaIcon}>
+                            <PhoneIcon />
+                          </span>
+                          <a
+                            href={branch.whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.metaLink}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {branch.phone}
+                          </a>
+                        </div>
+                        <div className={styles.metaRow}>
+                          <span className={styles.metaIcon}>
+                            <PinIcon />
+                          </span>
+                          <p className={styles.metaText}>{branch.details}</p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+            <GymBarScrollbar containerRef={branchListRef} variant="contained" />
           </div>
 
           {/* Right: Dark-styled Google Map + instant Directions bar */}

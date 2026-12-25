@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
@@ -101,16 +101,9 @@ const SOCIAL_LINKS = [
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
-  const sectionRef = useRef<HTMLElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -189,7 +182,6 @@ export function HeroSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="hero-section"
       className={styles.heroSection}
       aria-label="Hero section"
@@ -224,12 +216,8 @@ export function HeroSection() {
           )}
         </nav>
 
-        {/* Parallax Background Layer (Real Power Gym Fallback Photo + YouTube Video) */}
-        <motion.div
-          className={styles.bgParallaxLayer}
-          style={prefersReduced ? undefined : { y: bgParallaxY }}
-          aria-hidden="true"
-        >
+        {/* Fixed Background Layer (stays pinned in viewport as content scrolls over) */}
+        <div className={styles.bgParallaxLayer} aria-hidden="true">
           <picture className={styles.bgPicture}>
             <source media="(min-width: 1200px)" srcSet={desktopSrcSet} />
             <source media="(min-width: 810px)" srcSet={tabletSrcSet} />
@@ -266,7 +254,7 @@ export function HeroSection() {
               />
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Dark Overlay */}
         <div className={styles.overlay} aria-hidden="true" />

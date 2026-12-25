@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   { label: "Trainers", href: "/trainers" },
-  { label: "Blog", href: "/blog" },
+  // { label: "Blog", href: "/blog" }, // Hidden per client request; route preserved
   { label: "Contact Us", href: "/contact-us" },
 ];
 

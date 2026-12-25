@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk, Inter } from "next/font/google";
 import { ViewportFrame } from "@/components/ViewportFrame";
+import { GymBarScrollbar } from "@/components/GymBarScrollbar";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <ViewportFrame />
+        <GymBarScrollbar />
         {children}
       </body>
     </html>

@@ -241,8 +241,11 @@ export function OurServices() {
   const [offset, setOffset] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [dragOffsetPx, setDragOffsetPx] = useState(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const dragStartX = useRef<number | null>(null);
   const didDragRef = useRef(false);
+  const wheelLockRef = useRef(false);
 
   const handlePrev = () => {
     setOffset((prev) => (prev <= 0 ? MAX_OFFSET : prev - 1));
@@ -252,25 +255,65 @@ export function OurServices() {
     setOffset((prev) => (prev >= MAX_OFFSET ? 0 : prev + 1));
   };
 
-  const handlePointerStart = (clientX: number) => {
-    dragStartX.current = clientX;
-    didDragRef.current = false;
-    setIsDragging(true);
-  };
-
-  const handlePointerEnd = (clientX: number) => {
+  const finishDrag = (endClientX: number) => {
     if (dragStartX.current === null) return;
-    const diff = dragStartX.current - clientX;
-    if (Math.abs(diff) > 36) {
+    const deltaX = endClientX - dragStartX.current;
+    const viewportW = viewportRef.current?.clientWidth || 1200;
+    const cardW = viewportW / 5;
+
+    if (Math.abs(deltaX) > 12) {
       didDragRef.current = true;
-      if (diff > 0) handleNext();
-      else handlePrev();
       window.setTimeout(() => {
         didDragRef.current = false;
-      }, 150);
+      }, 160);
     }
+
+    const cardsMoved = Math.round(-deltaX / Math.max(cardW * 0.65, 80));
+    if (cardsMoved !== 0) {
+      setOffset((prev) => Math.max(0, Math.min(MAX_OFFSET, prev + cardsMoved)));
+    }
+
     dragStartX.current = null;
+    setDragOffsetPx(0);
     setIsDragging(false);
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    dragStartX.current = e.clientX;
+    didDragRef.current = false;
+    setIsDragging(true);
+
+    const onWindowMove = (ev: MouseEvent) => {
+      if (dragStartX.current === null) return;
+      const delta = ev.clientX - dragStartX.current;
+      if (Math.abs(delta) > 6) {
+        didDragRef.current = true;
+      }
+      setDragOffsetPx(delta);
+    };
+
+    const onWindowUp = (ev: MouseEvent) => {
+      window.removeEventListener("mousemove", onWindowMove);
+      window.removeEventListener("mouseup", onWindowUp);
+      finishDrag(ev.clientX);
+    };
+
+    window.addEventListener("mousemove", onWindowMove);
+    window.addEventListener("mouseup", onWindowUp);
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) {
+      return;
+    }
+    if (wheelLockRef.current) return;
+    wheelLockRef.current = true;
+    if (e.deltaX > 0) handleNext();
+    else handlePrev();
+    window.setTimeout(() => {
+      wheelLockRef.current = false;
+    }, 320);
   };
 
   return (
@@ -303,36 +346,43 @@ export function OurServices() {
       </div>
 
       <div
+        ref={viewportRef}
         className={`${styles.carouselViewport} ${
           isDragging ? styles.carouselDragging : ""
         }`}
         onDragStart={(e) => e.preventDefault()}
-        onMouseDown={(e) => {
-          if (e.button !== 0) return;
-          handlePointerStart(e.clientX);
-        }}
-        onMouseUp={(e) => handlePointerEnd(e.clientX)}
+        onMouseDown={handleMouseDown}
+        onWheel={handleWheel}
         onMouseLeave={() => {
-          dragStartX.current = null;
-          setIsDragging(false);
           setHoveredId(null);
         }}
         onTouchStart={(e) => {
           const x = e.touches[0]?.clientX;
-          if (x !== undefined) handlePointerStart(x);
+          if (x !== undefined) {
+            dragStartX.current = x;
+            didDragRef.current = false;
+            setIsDragging(true);
+          }
+        }}
+        onTouchMove={(e) => {
+          if (dragStartX.current === null) return;
+          const x = e.touches[0]?.clientX;
+          if (x !== undefined) {
+            setDragOffsetPx(x - dragStartX.current);
+          }
         }}
         onTouchEnd={(e) => {
           const x = e.changedTouches[0]?.clientX;
-          if (x !== undefined) handlePointerEnd(x);
+          if (x !== undefined) finishDrag(x);
         }}
       >
         <motion.div
           className={styles.columns}
-          animate={{ x: `-${offset * 20}%` }}
+          animate={{ x: `calc(-${offset * 20}% + ${dragOffsetPx}px)` }}
           transition={
-            prefersReduced
+            isDragging || prefersReduced
               ? { duration: 0 }
-              : { type: "spring", stiffness: 220, damping: 32 }
+              : { type: "spring", stiffness: 260, damping: 32 }
           }
         >
           {SERVICES.map((service) => (

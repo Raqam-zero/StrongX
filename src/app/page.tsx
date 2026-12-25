@@ -10,7 +10,7 @@ import { ExpertTrainersSection } from "@/components/ExpertTrainersSection";
 import { AllBranchesSection } from "@/components/AllBranchesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { PricingSection } from "@/components/PricingSection";
-import { LatestBlogsSection } from "@/components/LatestBlogsSection";
+// import { LatestBlogsSection } from "@/components/LatestBlogsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { TrialSignupSection } from "@/components/TrialSignupSection";
 import { Footer } from "@/components/Footer";
@@ -51,8 +51,8 @@ export default function HomePage() {
       {/* 12: Pricing */}
       <PricingSection />
 
-      {/* 13: Our Latest Blogs */}
-      <LatestBlogsSection />
+      {/* 13: Our Latest Blogs (hidden per client request; code preserved) */}
+      {/* <LatestBlogsSection /> */}
 
       {/* 14: Frequently Asked Questions */}
       <FaqSection />
