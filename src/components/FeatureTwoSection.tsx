@@ -58,11 +58,9 @@ const FACILITY_IMAGES = [
   },
 ];
 
-const SLIDE_SPRING = {
-  type: "spring" as const,
-  stiffness: 200,
-  damping: 40,
-  mass: 1,
+const SLIDE_TRANSITION = {
+  duration: 1.05,
+  ease: [0.22, 1, 0.36, 1] as const,
 };
 
 function revealTransition(delay: number) {
@@ -82,17 +80,14 @@ export function FeatureTwoSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Auto-advance every 1.5s downward (direction: "bottom", intervalControl: 1.5s in Framer)
+  // Gentle auto-advance every 4.5s (pauses on hover)
   useEffect(() => {
     if (prefersReduced || isHovered) return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % FACILITY_IMAGES.length);
-    }, 1500);
+    }, 4500);
     return () => window.clearInterval(id);
   }, [prefersReduced, isHovered]);
-
-  const total = FACILITY_IMAGES.length;
-  const prevIndex = (activeIndex - 1 + total) % total;
 
   return (
     <section
@@ -179,18 +174,7 @@ export function FeatureTwoSection() {
         >
           <div className={styles.slideshowViewport}>
             {FACILITY_IMAGES.map((img, i) => {
-              // direction="bottom": next slide (activeIndex + 1) sits at top (-1), active at 0, prev at bottom (+1)
-              let offset = activeIndex - i;
-              if (offset > 1) offset -= total;
-              if (offset < -1) offset += total;
-
-              let prevOffset = prevIndex - i;
-              if (prevOffset > 1) prevOffset -= total;
-              if (prevOffset < -1) prevOffset += total;
-
-              const isCenter = offset === 0;
-              const isWrapping = prevOffset === 1 && offset === -1;
-              const translateY = `calc(${offset * 100}% + ${offset * 24}px)`;
+              const isCenter = activeIndex === i;
 
               return (
                 <motion.div
@@ -199,11 +183,11 @@ export function FeatureTwoSection() {
                   aria-hidden={!isCenter}
                   initial={false}
                   animate={{
-                    y: translateY,
-                    opacity: isCenter ? 1 : 0.1,
-                    scale: isCenter ? 1 : 0.8,
+                    opacity: isCenter ? 1 : 0,
+                    scale: isCenter ? 1 : 1.04,
                   }}
-                  transition={prefersReduced || isWrapping ? { duration: 0 } : SLIDE_SPRING}
+                  transition={prefersReduced ? { duration: 0 } : SLIDE_TRANSITION}
+                  style={{ zIndex: isCenter ? 2 : 1 }}
                 >
                   <Image
                     src={img.src}

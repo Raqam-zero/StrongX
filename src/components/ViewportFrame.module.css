@@ -62,79 +62,79 @@
 
 .frameBaseStroke {
   fill: none;
-  stroke: rgba(239, 217, 21, 0.2);
+  stroke: url(#pgFrameGrad);
   stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
 }
 
 .frameMeteorGlow {
   fill: none;
-  stroke: rgba(239, 217, 21, 0.95);
-  stroke-width: 3.5;
+  stroke: rgba(239, 217, 21, 0.72);
+  stroke-width: 4.5;
   stroke-linecap: round;
-  stroke-dasharray: 88 912;
-  stroke-dashoffset: 100;
-  animation: meteorStreak 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  stroke-dasharray: 110 890;
+  stroke-dashoffset: 120;
+  animation: meteorStreak 14s ease-in-out infinite;
 }
 
 .frameMeteorTail {
   fill: none;
-  stroke: #efd915;
-  stroke-width: 2;
+  stroke: rgba(239, 217, 21, 0.85);
+  stroke-width: 1.8;
   stroke-linecap: round;
-  stroke-dasharray: 64 936;
-  stroke-dashoffset: 100;
-  animation: meteorStreak 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  stroke-dasharray: 72 928;
+  stroke-dashoffset: 120;
+  animation: meteorStreak 14s ease-in-out infinite;
 }
 
 .frameMeteorHead {
   fill: none;
-  stroke: #fff9c4;
-  stroke-width: 2.2;
+  stroke: rgba(255, 250, 205, 0.95);
+  stroke-width: 2;
   stroke-linecap: round;
-  stroke-dasharray: 16 984;
-  stroke-dashoffset: 100;
-  animation: meteorStreakHead 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  stroke-dasharray: 14 986;
+  stroke-dashoffset: 62;
+  animation: meteorStreakHead 14s ease-in-out infinite;
 }
 
 @keyframes meteorStreak {
   0% {
-    stroke-dashoffset: 110;
+    stroke-dashoffset: 120;
     opacity: 0;
   }
-  7% {
-    opacity: 1;
+  8% {
+    opacity: 0.9;
   }
-  72% {
-    opacity: 0.95;
+  68% {
+    opacity: 0.85;
   }
-  82% {
-    stroke-dashoffset: -1020;
+  80% {
+    stroke-dashoffset: -1040;
     opacity: 0;
   }
   100% {
-    stroke-dashoffset: -1020;
+    stroke-dashoffset: -1040;
     opacity: 0;
   }
 }
 
 @keyframes meteorStreakHead {
   0% {
-    stroke-dashoffset: 52;
+    stroke-dashoffset: 62;
     opacity: 0;
   }
-  7% {
+  8% {
     opacity: 1;
   }
-  72% {
-    opacity: 1;
+  68% {
+    opacity: 0.95;
   }
-  82% {
-    stroke-dashoffset: -1078;
+  80% {
+    stroke-dashoffset: -1098;
     opacity: 0;
   }
   100% {
-    stroke-dashoffset: -1078;
+    stroke-dashoffset: -1098;
     opacity: 0;
   }
 }

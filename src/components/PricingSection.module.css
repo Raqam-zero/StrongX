@@ -89,134 +89,120 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   width: 100%;
 }
 
-.serviceRow {
-  position: relative;
-  display: flex;
+.filterTabs {
+  display: inline-flex;
   flex-direction: row;
   align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  z-index: 10;
 }
 
-.controlLabel {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--color-white);
-  margin: 0;
-}
-
-.dropdownWrap {
-  position: relative;
-}
-
-.dropdownBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 104px;
-  padding: 8px 14px;
+.filterTab {
+  padding: 10px 22px;
   border-radius: 8px;
-  background-color: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-white);
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.dropdownMenu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 152px;
-  padding: 8px;
-  border-radius: 10px;
-  background-color: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 30;
-}
-
-.dropdownItem {
-  width: 100%;
-  text-align: left;
-  padding: 8px 12px;
-  border-radius: 6px;
   background: transparent;
   border: none;
-  color: var(--color-text-light);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-.dropdownItem:hover,
-.dropdownItemActive {
-  background-color: #2c2c2c;
-  color: var(--color-yellow);
+.filterTab:hover {
+  color: var(--color-white);
 }
 
-.billingRow {
-  display: flex;
+.filterTabActive {
+  background-color: var(--color-yellow);
+  color: #121212;
+}
+
+.filterTabActive:hover {
+  color: #121212;
+}
+
+.durationBar {
+  display: inline-flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
-.toggleTrack {
-  position: relative;
-  width: 52px;
-  height: 28px;
+.durationBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.durationBtn:hover {
+  border-color: rgba(239, 217, 21, 0.5);
+  color: var(--color-white);
+}
+
+.durationBtnActive {
+  background-color: #363105;
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}
+
+.durationBadge {
+  padding: 2px 7px;
   border-radius: 999px;
   background-color: var(--color-yellow);
-  border: none;
-  padding: 3px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
+  color: #121212;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.toggleKnob {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+.singleCardWrap {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 16px;
 }
 
-.toggleKnobAnnual {
-  transform: translateX(24px);
-}
-
-.toggleKnobMonthly {
-  transform: translateX(0px);
-}
-
-.saveBadge {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background-color: #363105;
-  color: var(--color-yellow);
+.hoursStrip {
+  width: 100%;
+  max-width: 1120px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(239, 217, 21, 0.2);
   font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.hoursStripHighlight {
+  color: var(--color-yellow);
   font-weight: 700;
-  font-size: 13px;
-  line-height: 1.4;
 }
 
 /* 3 Plan Cards Grid */

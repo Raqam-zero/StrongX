@@ -293,8 +293,17 @@ export function ViewportFrame() {
           aria-hidden="true"
         >
           <defs>
-            <filter id="pgMeteorGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <linearGradient id="pgFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#efd915" stopOpacity="0.42" />
+              <stop offset="18%" stopColor="#ffffff" stopOpacity="0.06" />
+              <stop offset="36%" stopColor="#efd915" stopOpacity="0.28" />
+              <stop offset="54%" stopColor="#ffffff" stopOpacity="0.04" />
+              <stop offset="72%" stopColor="#efd915" stopOpacity="0.36" />
+              <stop offset="88%" stopColor="#ffffff" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#efd915" stopOpacity="0.45" />
+            </linearGradient>
+            <filter id="pgMeteorGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />

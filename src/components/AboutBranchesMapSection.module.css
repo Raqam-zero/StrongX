@@ -44,14 +44,14 @@
 .mapWrap {
   position: relative;
   width: 100%;
-  max-width: 1120px;
+  max-width: 960px;
 }
 
 .mapImg {
   width: 100%;
   height: auto;
   display: block;
-  opacity: 0.22;
+  opacity: 0.28;
 }
 
 .dotAnchor {

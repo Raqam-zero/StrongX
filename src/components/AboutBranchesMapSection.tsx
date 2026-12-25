@@ -28,8 +28,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Open 24 hours",
     image: "/images/powergym/branches/06-alshweikah-cover.jpg",
-    left: "65.8%",
-    top: "22.8%",
+    left: "69.71%",
+    top: "34.38%",
     placeBelow: true,
   },
   {
@@ -39,8 +39,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category A — Open 24 hours",
     image: "/images/powergym/branches/01-alshati-cover.jpg",
-    left: "73.7%",
-    top: "27.0%",
+    left: "71.67%",
+    top: "36.78%",
     placeBelow: true,
   },
   {
@@ -50,8 +50,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B+ — Open 24 hours",
     image: "/images/powergym/branches/02-alnoor-cover.jpg",
-    left: "62.6%",
-    top: "29.8%",
+    left: "67.72%",
+    top: "36.78%",
     placeBelow: true,
   },
   {
@@ -61,8 +61,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     image: "/images/powergym/branches/03-alkhaleej-cover.jpg",
-    left: "72.6%",
-    top: "31.6%",
+    left: "71.67%",
+    top: "39.18%",
     placeBelow: true,
   },
   {
@@ -72,8 +72,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     image: "/images/powergym/branches/04-ibnkhaldun-cover.jpg",
-    left: "66.3%",
-    top: "33.5%",
+    left: "67.75%",
+    top: "41.58%",
   },
   {
     id: "al-thuqba-khobar",
@@ -82,8 +82,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B+ — Open 24 hours",
     image: "/images/powergym/branches/05-althuqba-cover.jpg",
-    left: "75.8%",
-    top: "37.2%",
+    left: "73.65%",
+    top: "43.97%",
   },
   {
     id: "al-hyper-rashidiyah-ahsa",
@@ -92,8 +92,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Open 24 hours",
     image: "/images/powergym/branches/07-hyper-cover.jpg",
-    left: "42.1%",
-    top: "75.3%",
+    left: "67.77%",
+    top: "46.37%",
   },
   {
     id: "al-shahabiyah-ahsa",
@@ -102,8 +102,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Open 24 hours",
     image: "/images/powergym/branches/08-alshahabiyah-cover.jpg",
-    left: "45.8%",
-    top: "80.5%",
+    left: "69.70%",
+    top: "48.78%",
   },
   {
     id: "al-bandariyah-ahsa",
@@ -112,8 +112,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Category B — Open 24 hours",
     image: "/images/powergym/branches/09-albandariyah-cover.jpg",
-    left: "39.5%",
-    top: "83.7%",
+    left: "65.74%",
+    top: "51.17%",
   },
   {
     id: "eastern-cities-villages-ahsa",
@@ -122,8 +122,8 @@ const MAP_DOTS: BranchDot[] = [
     whatsappHref: WHATSAPP_URL,
     address: "Open 24 hours",
     image: "/images/powergym/branches/10-eastern-villages-cover.jpg",
-    left: "51.1%",
-    top: "77.7%",
+    left: "73.65%",
+    top: "51.15%",
   },
 ];
 
@@ -158,12 +158,11 @@ export function AboutBranchesMapSection() {
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image
-            src="/images/powergym/saudi-dotted-map.svg"
+            src="/images/powergym/saudi-map-exact.png"
             alt="Power Gym 10 branches across Saudi Arabia"
-            width={1120}
-            height={701}
-            unoptimized
-            sizes="(max-width: 1199px) 100vw, 1120px"
+            width={1207}
+            height={1003}
+            sizes="(max-width: 1199px) 100vw, 960px"
             className={styles.mapImg}
           />
 
