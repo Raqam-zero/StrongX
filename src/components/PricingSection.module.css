@@ -418,9 +418,10 @@
 
 .planTitleWhite {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 500;
+  font-size: 22px;
   line-height: 1.3;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-white);
   margin: 0;
@@ -428,9 +429,10 @@
 
 .planTitleBlack {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 500;
+  font-size: 22px;
   line-height: 1.3;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #121212;
   margin: 0;
@@ -577,17 +579,19 @@
 
 .priceYellow {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 48px;
+  font-weight: 500;
+  font-size: 44px;
   line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--color-yellow);
 }
 
 .priceBlack {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 48px;
+  font-weight: 500;
+  font-size: 44px;
   line-height: 1.1;
+  letter-spacing: -0.02em;
   color: #121212;
 }
 

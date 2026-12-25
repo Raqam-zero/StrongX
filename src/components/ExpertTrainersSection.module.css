@@ -197,8 +197,8 @@
 
 .trainerRole {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 400;
+  font-size: 20px;
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--color-text-light);
@@ -208,9 +208,10 @@
 
 .trainerName {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 36px;
+  font-weight: 500;
+  font-size: 30px;
   line-height: 1.2;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-yellow);
   margin: 0;
@@ -259,9 +260,10 @@
 
 .infoName {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  font-weight: 500;
+  font-size: 22px;
   line-height: 1.3;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #121212;
   margin: 0;

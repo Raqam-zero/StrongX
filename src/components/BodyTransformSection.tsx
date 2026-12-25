@@ -333,7 +333,7 @@ export function BodyTransformSection() {
                         </div>
 
                         <div className={styles.metricRow}>
-                          <span className={styles.metricLabelCol}>Body fast</span>
+                          <span className={styles.metricLabelCol}>Body fat</span>
                           <div className={styles.metricValColBefore}>
                             <span className={styles.metricNum}>
                               {slide.bodyFatBefore}

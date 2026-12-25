@@ -3,7 +3,7 @@
   z-index: 1;
   width: 100%;
   background-color: var(--color-black);
-  padding: 112px 0 112px;
+  padding: 56px 0 112px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   scroll-margin-top: 64px;
   display: flex;
@@ -27,10 +27,9 @@
   width: 100%;
   font-family: var(--font-display);
   font-size: var(--type-section);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.12;
-  letter-spacing: 0.015em;
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   text-align: center;
   color: var(--color-yellow);
@@ -185,10 +184,10 @@
   transform: translate(-50%, -50%);
   z-index: 2;
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 900;
+  font-size: 24px;
+  font-weight: 500;
   line-height: 120%;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   text-align: center;
   color: var(--color-white);

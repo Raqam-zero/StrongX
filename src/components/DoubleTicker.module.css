@@ -2,7 +2,7 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  padding: 72px 0 72px;
+  padding: 12px 0 24px;
   scroll-margin-top: 64px;
   background-color: var(--color-black);
   overflow-x: clip;
@@ -80,10 +80,10 @@
 
 .itemText {
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 900;
+  font-size: 22px;
+  font-weight: 500;
   line-height: 140%;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: rgb(13, 13, 13);
   white-space: nowrap;
