@@ -27,17 +27,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
-  title: "Power Gym - Fitness website template",
+  title: {
+    default: "Power Gym | صالات القوة الرياضية",
+    template: "%s | Power Gym",
+  },
   description:
-    "Power Gym is a template for the fitness industry, with a luxurious dark mode interface. The template will help you design a website conveniently, quickly, and attract customers for you.",
+    "Power Gym — صالات القوة الرياضية. World-class fitness halls, bodybuilding equipment, swimming pool, recovery facilities, and group classes.",
   icons: {
-    icon: "/images/powergym/logo-yellow.png",
+    icon: [
+      { url: "/images/powergym/favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/images/powergym/favicon.png",
+    apple: "/images/powergym/apple-icon.png",
   },
   openGraph: {
-    title: "Power Gym - Fitness website template",
+    siteName: "Power Gym",
+    title: "Power Gym | صالات القوة الرياضية",
     description:
-      "Power Gym is a template for the fitness industry, with a luxurious dark mode interface. The template will help you design a website conveniently, quickly, and attract customers for you.",
-    images: ["/images/ghfyMwj84RI86feLdodTbUvJ6tw.jpg"],
+      "Power Gym — صالات القوة الرياضية. World-class fitness halls, bodybuilding equipment, swimming pool, recovery facilities, and group classes.",
+    images: ["/images/powergym/logo-yellow.png"],
   },
 };
 

@@ -32,7 +32,7 @@ export function StrongXLogo({
         height={394}
         priority={!compact}
         style={{
-          height: compact ? "34px" : "52px",
+          height: compact ? "34px" : "48px",
           width: "auto",
           objectFit: "contain",
           display: "block",

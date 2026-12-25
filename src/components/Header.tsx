@@ -135,7 +135,7 @@ export function Header({ variant }: HeaderProps) {
             aria-label="Power Gym logo"
             className={styles.logoLink}
           >
-            <StrongXLogo />
+            <StrongXLogo compact={!isHero} />
           </Link>
 
           <div className={styles.rightStack}>
