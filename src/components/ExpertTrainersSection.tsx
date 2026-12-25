@@ -40,9 +40,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
     image: {
-      src: "/images/0cLxYA4WrWZauEbVxzvhnZnEeMA.jpg",
-      width: 2000,
-      height: 3000,
+      src: "/images/powergym/trainers/01-hassan-alqaisoom-cover.jpg",
+      width: 1408,
+      height: 1760,
     },
     instagramUrl: "https://www.instagram.com/ifbbpro_hassanq/",
     column: "left",
@@ -57,9 +57,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
     image: {
-      src: "/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg",
-      width: 928,
-      height: 1111,
+      src: "/images/powergym/trainers/02-abdullah-buhaleem-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/abdullah_ifbb_pro/",
     column: "right",
@@ -74,9 +74,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
     image: {
-      src: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
-      width: 2000,
-      height: 3000,
+      src: "/images/powergym/trainers/03-ali-abu-almakarem-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/abualmakarem.92/",
     column: "left",
@@ -91,10 +91,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Meshaal is a professional champion of Power Gym who competed at Saudi Classic 2026.",
     image: {
-      src: "/images/jzrHysSekMuteP7XfXiBXwbPvBI.png",
-      width: 1652,
-      height: 1500,
-      objectPosition: "58.4% 48.6%",
+      src: "/images/powergym/trainers/04-meshaal-alhassan-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/mishal.fit/",
     column: "right",
@@ -109,9 +108,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Mohamed is an international professional champion preparing for the Evls Prague Pro.",
     image: {
-      src: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
-      width: 502,
-      height: 700,
+      src: "/images/powergym/trainers/05-mohamed-albagshi-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/muhammda_/",
     column: "left",
@@ -126,9 +125,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Abdullah is a bodybuilding champion who reached the podium with Power Gym.",
     image: {
-      src: "/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg",
-      width: 979,
-      height: 1067,
+      src: "/images/powergym/trainers/06-abdullah-alboali-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/powergym.sa/",
     column: "right",
@@ -143,9 +142,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Baqer is a bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg",
-      width: 1179,
-      height: 1333,
+      src: "/images/powergym/trainers/07-baqer-alhassan-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/baqer.16/",
     column: "left",
@@ -160,9 +159,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Yousef is a bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
-      width: 836,
-      height: 865,
+      src: "/images/powergym/trainers/08-yousef-alnuaimi-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/al.ysfe/",
     column: "right",
@@ -177,9 +176,9 @@ const TRAINERS: TrainerData[] = [
     hoverBio:
       "Akram is a certified personal coach and bodybuilding champion with Power Gym.",
     image: {
-      src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
-      width: 2000,
-      height: 1334,
+      src: "/images/powergym/trainers/09-akram-buarish-cover.jpg",
+      width: 1152,
+      height: 2096,
     },
     instagramUrl: "https://www.instagram.com/coach_kr45/",
     column: "left",
