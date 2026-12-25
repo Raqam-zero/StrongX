@@ -77,8 +77,7 @@ export function FaqSection() {
 
   return (
     <section className={styles.section} aria-labelledby="faq-heading">
-      {/* Top-right and bottom-left faint darker-yellow Power Gym logo watermarks */}
-      <StrongXWatermark className={styles.watermarkTopRight} />
+      {/* Bottom-left faint darker-yellow Power Gym logo watermark */}
       <StrongXWatermark className={styles.watermarkBottomLeft} />
 
       <div className={styles.container}>
