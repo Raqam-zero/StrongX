@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
-import { Orbitron, Space_Grotesk, Inter } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -55,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${spaceGrotesk.variable} ${inter.variable}`}
+      className={`${anton.variable} ${inter.variable}`}
     >
       <body>
         <ViewportFrame />

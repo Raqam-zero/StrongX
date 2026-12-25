@@ -21,9 +21,9 @@
   --color-dropdown-border: rgb(34, 34, 34);
   --color-black: #000000;
 
-  /* Font Families */
-  --font-display: var(--font-orbitron), "Orbitron", sans-serif;
-  --font-sans: var(--font-space-grotesk), "Space Grotesk", var(--font-inter), sans-serif;
+  /* Font Families (Fitlee: Anton display + Inter sans) */
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
 
   /* Radii */
   --radius-sm: 4px;

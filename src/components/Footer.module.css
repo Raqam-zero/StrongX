@@ -1,8 +1,8 @@
 .footer {
   width: 100%;
-  background-color: #070708;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 64px 48px 96px;
+  background-color: #09090b;
+  border-top: 1px solid #222224;
+  padding: 72px 48px 96px;
 }
 
 .container {
@@ -11,218 +11,103 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 48px;
 }
 
-/* Hyperfit-exact Top Bar: Logo | Frosted Pill Cluster | Split BACK TO TOP */
-.hyperTopBar {
+/* Row 1: Fitlee CTA Row */
+.ctaRow {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 32px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid #222224;
 }
 
-.logoLink {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.pillNav {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px;
-}
-
-.pillLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: none;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2em;
+.ctaHeading {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #ffffff;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.pillLink:hover,
-.pillLink:focus-visible {
-  background-color: var(--color-yellow);
-  color: #070708;
-}
-
-/* Split BACK TO TOP button matching Hyperfit */
-.backToTopSplit {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.backToTopPill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background-color: #ffffff;
-  color: #070708;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.backToTopCircle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  color: #070708;
-  transition: background-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.backToTopSplit:hover .backToTopPill,
-.backToTopSplit:hover .backToTopCircle,
-.backToTopSplit:focus-visible .backToTopPill,
-.backToTopSplit:focus-visible .backToTopCircle {
-  background-color: var(--color-yellow);
-}
-
-.backToTopSplit:hover .backToTopCircle {
-  transform: translateY(-2px);
-}
-
-/* Middle Grid */
-.middleGrid {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 56px;
-}
-
-.brandCol {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  max-width: 440px;
-  width: 100%;
-}
-
-.brandDesc {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
+  max-width: 620px;
   margin: 0;
 }
 
-.contactBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.contactLine,
-.contactLineStatic {
+.ctaBtn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 4px;
+  background-color: var(--color-yellow);
+  color: #070708;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.contactLine:hover {
-  color: var(--color-yellow);
-}
-
-.contactIcon {
-  color: var(--color-yellow);
   flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(239, 217, 21, 0.24);
+  transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
-.extIcon {
-  opacity: 0.65;
-}
-
-.socialRow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-}
-
-.socialBtn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.88);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease, transform 0.2s ease;
-}
-
-.socialBtn:hover,
-.socialBtn:focus-visible {
-  background-color: var(--color-yellow);
-  border-color: var(--color-yellow);
-  color: #070708;
+.ctaBtn:hover,
+.ctaBtn:focus-visible {
+  background-color: #f7e63c;
   transform: translateY(-2px);
 }
 
-.navCols {
+/* Dual-line vertical roll effect matching Fitlee links/buttons */
+.rollMask {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35em;
+}
+
+.rollTrack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rollLine {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+}
+
+.ctaBtn:hover .rollTrack,
+.rollingLink:hover .rollTrack,
+.socialCard:hover .rollTrack {
+  transform: translateY(-50%);
+}
+
+/* Row 2: 3 Info Columns (Explore | Visit | Hours) */
+.infoGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  grid-template-columns: 1fr 1.2fr 1.3fr;
   gap: 48px;
+  padding: 52px 0;
+  border-bottom: 1px solid #222224;
 }
 
 .col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .colHeading {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-yellow);
   margin: 0;
@@ -232,25 +117,135 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
 }
 
-.link {
+.rollingLink {
+  display: inline-flex;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.link:hover,
-.link:focus-visible {
+.rollingLink:hover {
   color: var(--color-yellow);
 }
 
+.staticLine {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+.hoursBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hoursLine {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.hoursLineMuted {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Row 3: Social Strip Cards */
+.socialGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #222224;
+}
+
+.socialCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px;
+  border-right: 1px solid #222224;
+  text-decoration: none;
+  transition: background-color 0.22s ease;
+}
+
+.socialCard:last-child {
+  border-right: none;
+}
+
+.socialCard:hover {
+  background-color: rgba(239, 217, 21, 0.06);
+}
+
+.socialCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.socialPlatform {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.socialArrow {
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.2s ease, transform 0.22s ease;
+}
+
+.socialCard:hover .socialArrow {
+  color: var(--color-yellow);
+  transform: translate(2px, -2px);
+}
+
+.socialHandle {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Row 4: Full-Width Giant Anton Wordmark */
+.wordmarkRow {
+  padding: 36px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #222224;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 16vw, 220px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Row 5: Legal & Credit Bar */
 .bottomBar {
   display: flex;
   flex-direction: row;
@@ -258,22 +253,39 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
 }
 
 .copyright,
 .credit {
   font-family: var(--font-sans);
   font-size: 13px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.55);
   margin: 0;
+}
+
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legalLink {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legalLink:hover {
+  color: var(--color-yellow);
 }
 
 .creditLink {
   color: var(--color-yellow);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -281,35 +293,33 @@
   text-decoration: underline;
 }
 
-@media (max-width: 1024px) {
-  .hyperTopBar {
+@media (max-width: 960px) {
+  .ctaRow {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .middleGrid {
-    flex-direction: column;
+  .infoGrid {
+    grid-template-columns: 1fr;
     gap: 36px;
   }
 
-  .brandCol {
-    max-width: 100%;
+  .socialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .navCols {
-    width: 100%;
-    gap: 32px;
+  .socialCard {
+    border-bottom: 1px solid #222224;
+  }
+
+  .socialCard:nth-child(2n) {
+    border-right: none;
   }
 }
 
 @media (max-width: 640px) {
   .footer {
     padding: 48px 24px 96px;
-  }
-
-  .pillLink {
-    padding: 10px 15px;
-    font-size: 13px;
   }
 
   .bottomBar {

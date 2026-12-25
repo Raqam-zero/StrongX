@@ -3,13 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./ViewportFrame.module.css";
@@ -221,14 +215,6 @@ export function ViewportFrame() {
     };
   }, [menuOpen]);
 
-  const { scrollYProgress } = useScroll();
-  const smoothScrollProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    restDelta: 0.0005,
-  });
-  const activeProgress = prefersReduced ? scrollYProgress : smoothScrollProgress;
-
   const sweepEase = [0.76, 0, 0.24, 1] as const;
 
   return (
@@ -298,7 +284,7 @@ export function ViewportFrame() {
         </div>
       </div>
 
-      {/* Scroll-Driven Frame Progress Border (0% at top -> fills clockwise to 100% at bottom) */}
+      {/* Soft, eye-comfortable premium gradient border stroke (no harsh glow) */}
       {contour && (
         <svg
           className={styles.frameStrokeSvg}
@@ -307,29 +293,15 @@ export function ViewportFrame() {
           aria-hidden="true"
         >
           <defs>
-            <filter id="pgProgressGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
+            <linearGradient id="pgFrameSoftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#efd915" stopOpacity="0.28" />
+              <stop offset="24%" stopColor="#ffffff" stopOpacity="0.09" />
+              <stop offset="50%" stopColor="#efd915" stopOpacity="0.2" />
+              <stop offset="76%" stopColor="#ffffff" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#efd915" stopOpacity="0.3" />
+            </linearGradient>
           </defs>
-          {/* Subtle static separator stroke separating outer frame from page content */}
           <path d={contour.d} className={styles.frameBaseStroke} />
-          {/* Soft ambient glow trail following scroll progress */}
-          <motion.path
-            d={contour.d}
-            className={styles.frameProgressGlow}
-            filter="url(#pgProgressGlow)"
-            style={{ pathLength: activeProgress }}
-          />
-          {/* Crisp Power Gym yellow progress stroke */}
-          <motion.path
-            d={contour.d}
-            className={styles.frameProgressStroke}
-            style={{ pathLength: activeProgress }}
-          />
         </svg>
       )}
 
