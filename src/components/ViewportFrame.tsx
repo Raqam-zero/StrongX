@@ -39,6 +39,60 @@ function CornerFillet({ className }: { className?: string }) {
   );
 }
 
+function LogoWing() {
+  return (
+    <svg
+      viewBox="0 0 56 74"
+      fill="none"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={styles.logoWingSvg}
+      aria-hidden="true"
+    >
+      <path
+        d="M0 0H56V14H44C35 14 29 19 26 27L16 60C13 69 7 74 0 74V0Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function MenuWing() {
+  return (
+    <svg
+      viewBox="0 0 52 74"
+      fill="none"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={styles.menuWingSvg}
+      aria-hidden="true"
+    >
+      <path
+        d="M52 0H0V14H10C19 14 25 19 28 27L38 60C41 69 46 74 52 74V0Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function CtaWing() {
+  return (
+    <svg
+      viewBox="0 0 60 80"
+      fill="none"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={styles.ctaWingSvg}
+      aria-hidden="true"
+    >
+      <path
+        d="M60 0H42C33 0 27 5 24 14L14 52C11 61 6 66 0 66V80H60V0Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 export function ViewportFrame() {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
@@ -77,7 +131,7 @@ export function ViewportFrame() {
       {/* Bottom-left inner rounded corner */}
       <CornerFillet className={styles.viewportCornerBL} />
 
-      {/* Top-Left Slanted Logo Notch */}
+      {/* Top-Left Logo Notch with continuous curved wing */}
       <div className={styles.logoNotchWrap}>
         <Link
           href="/"
@@ -89,13 +143,13 @@ export function ViewportFrame() {
             <StrongXLogo compact />
           </span>
         </Link>
+        <LogoWing />
         <CornerFillet className={styles.logoCornerBottom} />
-        <CornerFillet className={styles.logoCornerRight} />
       </div>
 
-      {/* Top-Right Slanted Menu Toggle Notch */}
+      {/* Top-Right Menu Toggle Notch with continuous curved wing */}
       <div className={styles.menuNotchWrap}>
-        <CornerFillet className={styles.menuCornerLeft} />
+        <MenuWing />
         <button
           type="button"
           className={`${styles.menuToggleBtn} ${
@@ -112,10 +166,10 @@ export function ViewportFrame() {
         <CornerFillet className={styles.menuCornerBottom} />
       </div>
 
-      {/* Bottom-Right Slanted Fixed CTA Notch */}
+      {/* Bottom-Right Fixed CTA Notch hugging the slanted Join Now button */}
       <div className={styles.ctaNotchWrap}>
         <CornerFillet className={styles.ctaCornerTop} />
-        <CornerFillet className={styles.ctaCornerLeft} />
+        <CtaWing />
         <div className={styles.ctaNotch}>
           <a
             href={WHATSAPP_URL}

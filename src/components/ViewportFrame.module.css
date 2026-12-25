@@ -2,6 +2,7 @@
   --frame-bg: #070708;
   --frame-border: 14px;
   --frame-notch-h: 74px;
+  --frame-cta-h: 80px;
   --frame-corner: 20px;
   position: fixed;
   inset: 0;
@@ -48,7 +49,7 @@
   width: var(--frame-border);
 }
 
-/* Shared concave 20x20 corner fillet SVG */
+/* Shared 90-degree concave corner fillet SVG */
 .cornerSvg {
   display: block;
   width: var(--frame-corner);
@@ -67,40 +68,29 @@
   pointer-events: none;
 }
 
-/* Top-left slanted Logo Notch */
+/* Top-left Logo Notch with seamless curved SVG wing */
 .logoNotchWrap {
   position: fixed;
   top: 0;
   left: 0;
   height: var(--frame-notch-h);
   z-index: 130;
-  pointer-events: auto;
+  pointer-events: none;
   display: flex;
-  align-items: center;
+  flex-direction: row;
+  align-items: stretch;
 }
 
 .logoNotch {
   position: relative;
   height: 100%;
-  padding: 0 38px 0 26px;
+  background-color: var(--frame-bg);
+  padding: 6px 10px 6px calc(var(--frame-border) + 12px);
   display: flex;
   align-items: center;
   justify-content: flex-start;
   text-decoration: none;
-}
-
-.logoNotch::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -24px;
-  right: 0;
-  background-color: var(--frame-bg);
-  border-bottom-right-radius: 16px;
-  transform: skewX(-16deg);
-  transform-origin: top right;
-  z-index: -1;
+  pointer-events: auto;
 }
 
 .logoInner {
@@ -108,7 +98,16 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  padding-top: 4px;
+}
+
+.logoWingSvg {
+  display: block;
+  height: 100%;
+  width: 56px;
+  margin-left: -1px;
+  color: var(--frame-bg);
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
 /* Concave fillet directly under the Logo notch on the left edge */
@@ -120,54 +119,43 @@
   pointer-events: none;
 }
 
-/* Concave fillet to the right of the Logo notch along the top edge */
-.logoCornerRight {
-  position: absolute;
-  top: var(--frame-border);
-  left: calc(100% - 4px);
-  z-index: 122;
-  pointer-events: none;
-}
-
-/* Top-right slanted Menu Toggle Notch */
+/* Top-right Menu Toggle Notch with seamless curved SVG wing */
 .menuNotchWrap {
   position: fixed;
   top: 0;
   right: 0;
   height: var(--frame-notch-h);
   z-index: 130;
-  pointer-events: auto;
+  pointer-events: none;
   display: flex;
-  align-items: center;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.menuWingSvg {
+  display: block;
+  height: 100%;
+  width: 52px;
+  margin-right: -1px;
+  color: var(--frame-bg);
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
 .menuToggleBtn {
   position: relative;
   height: 100%;
-  width: 98px;
-  padding: 6px 26px 0 34px;
+  min-width: 68px;
+  background-color: var(--frame-bg);
+  padding: 6px calc(var(--frame-border) + 12px) 6px 12px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  background: transparent;
   border: none;
-}
-
-.menuToggleBtn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: -24px;
-  background-color: var(--frame-bg);
-  border-bottom-left-radius: 16px;
-  transform: skewX(-16deg);
-  transform-origin: bottom left;
-  z-index: -1;
+  pointer-events: auto;
 }
 
 .hamburgerLineTop,
@@ -223,49 +211,38 @@
   pointer-events: none;
 }
 
-/* Concave fillet left of the Menu notch along the top edge */
-.menuCornerLeft {
-  position: absolute;
-  top: var(--frame-border);
-  right: calc(100% - 17px);
-  z-index: 122;
-  transform: rotate(90deg);
-  pointer-events: none;
-}
-
-/* Bottom-right slanted Fixed CTA Notch */
+/* Bottom-right Fixed CTA Notch shaped smoothly around the slanted button */
 .ctaNotchWrap {
   position: fixed;
   bottom: 0;
   right: 0;
-  height: 80px;
+  height: var(--frame-cta-h);
   z-index: 130;
-  pointer-events: auto;
+  pointer-events: none;
   display: flex;
-  align-items: center;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.ctaWingSvg {
+  display: block;
+  height: 100%;
+  width: 60px;
+  margin-right: -1px;
+  color: var(--frame-bg);
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
 .ctaNotch {
   position: relative;
   height: 100%;
-  padding: 14px 24px 16px 36px;
+  background-color: var(--frame-bg);
+  padding: 15px 18px 15px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.ctaNotch::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: -24px;
-  background-color: var(--frame-bg);
-  border-top-left-radius: 16px;
-  transform: skewX(-16deg);
-  transform-origin: top left;
-  z-index: -1;
+  pointer-events: auto;
 }
 
 .ctaBtn {
@@ -273,11 +250,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-width: 196px;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 4px;
+  min-width: 190px;
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 6px;
   background-color: var(--color-yellow);
   color: #070708;
   font-family: var(--font-display);
@@ -287,7 +263,8 @@
   text-transform: uppercase;
   text-decoration: none;
   overflow: hidden;
-  transform: skewX(-10deg);
+  transform: skewX(-16deg);
+  margin-left: -10px;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
@@ -314,24 +291,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transform: skewX(10deg);
+  transform: skewX(16deg);
 }
 
 /* Concave fillet above the CTA notch on the right edge */
 .ctaCornerTop {
   position: absolute;
   right: var(--frame-border);
-  bottom: 100%;
-  z-index: 122;
-  transform: rotate(180deg);
-  pointer-events: none;
-}
-
-/* Concave fillet left of the CTA notch along the bottom edge */
-.ctaCornerLeft {
-  position: absolute;
-  bottom: var(--frame-border);
-  right: calc(100% + 2px);
+  bottom: var(--frame-cta-h);
   z-index: 122;
   transform: rotate(180deg);
   pointer-events: none;
@@ -509,30 +476,31 @@
   .frameRoot {
     --frame-border: 12px;
     --frame-notch-h: 66px;
+    --frame-cta-h: 72px;
     --frame-corner: 18px;
   }
 
-  .logoNotch {
-    padding: 0 32px 0 22px;
+  .logoWingSvg {
+    width: 48px;
   }
 
-  .menuToggleBtn {
-    width: 88px;
-    padding: 4px 22px 0 28px;
+  .menuWingSvg {
+    width: 46px;
   }
 
-  .ctaNotchWrap {
-    height: 70px;
+  .ctaWingSvg {
+    width: 52px;
   }
 
   .ctaNotch {
-    padding: 12px 20px 14px 30px;
+    padding: 13px 16px 13px 4px;
   }
 
   .ctaBtn {
-    min-width: 168px;
-    height: 44px;
+    min-width: 166px;
+    height: 46px;
     font-size: 13px;
+    margin-left: -8px;
   }
 
   .menuInner {
@@ -553,20 +521,29 @@
   .frameRoot {
     --frame-border: 10px;
     --frame-notch-h: 58px;
+    --frame-cta-h: 64px;
     --frame-corner: 16px;
   }
 
   .logoNotch {
-    padding: 0 26px 0 18px;
+    padding: 4px 8px 4px calc(var(--frame-border) + 10px);
   }
 
   .logoInner img {
     height: 34px !important;
   }
 
+  .logoWingSvg {
+    width: 42px;
+  }
+
+  .menuWingSvg {
+    width: 40px;
+  }
+
   .menuToggleBtn {
-    width: 78px;
-    padding: 4px 18px 0 24px;
+    min-width: 56px;
+    padding: 4px calc(var(--frame-border) + 10px) 4px 8px;
     gap: 8px;
   }
 
@@ -578,18 +555,19 @@
     width: 28px;
   }
 
-  .ctaNotchWrap {
-    height: 62px;
+  .ctaWingSvg {
+    width: 44px;
   }
 
   .ctaNotch {
-    padding: 10px 16px 12px 26px;
+    padding: 11px 14px 11px 4px;
   }
 
   .ctaBtn {
-    min-width: 144px;
-    height: 40px;
+    min-width: 146px;
+    height: 42px;
     padding: 0 18px;
     font-size: 12px;
+    margin-left: -6px;
   }
 }
