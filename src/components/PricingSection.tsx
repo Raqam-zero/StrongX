@@ -1,174 +1,61 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check } from "lucide-react";
 import styles from "./PricingSection.module.css";
 
-export type PricingService =
-  | "Gym"
-  | "Aerobics"
-  | "CrossFit"
-  | "Group X"
-  | "Swimming"
-  | "Cardio"
-  | "Jacuzzi"
-  | "Massage"
-  | "InBody";
-
-interface ServicePricing {
-  label: string;
-  annualPrice: number;
+interface MembershipPlan {
+  id: string;
+  title: string;
+  badge?: string;
+  branches: string;
   monthlyPrice: number;
-  personalTrainerPrice: number;
-  features: string[];
+  annualPrice: number;
+  featured?: boolean;
+  delay: number;
 }
 
-// Complete extracted pricing matrix (verified against live site & home_page.mjs)
-const SERVICE_PRICING: Record<PricingService, ServicePricing> = {
-  Gym: {
-    label: "GYM",
-    annualPrice: 24,
-    monthlyPrice: 30,
-    personalTrainerPrice: 20,
-    features: [
-      "Use the gym equipment",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  Aerobics: {
-    label: "AEROBICS",
-    annualPrice: 20,
-    monthlyPrice: 25,
-    personalTrainerPrice: 18,
-    features: [
-      "Take Aerobics classes",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  CrossFit: {
-    label: "CROSSFIT",
-    annualPrice: 24,
-    monthlyPrice: 30,
-    personalTrainerPrice: 16,
-    features: [
-      "Use the gym equipment",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  "Group X": {
-    label: "GROUP X",
-    annualPrice: 16,
-    monthlyPrice: 20,
-    personalTrainerPrice: 20,
-    features: [
-      "Take Group X classes",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  Swimming: {
-    label: "SWIMMING",
-    annualPrice: 15,
-    monthlyPrice: 20,
-    personalTrainerPrice: 16,
-    features: [
-      "Use the swimming pool",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  Cardio: {
-    label: "CARDIO",
-    annualPrice: 20,
-    monthlyPrice: 25,
-    personalTrainerPrice: 18,
-    features: [
-      "Use the cardio zone",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  Jacuzzi: {
-    label: "JACUZZI",
-    annualPrice: 18,
-    monthlyPrice: 22,
-    personalTrainerPrice: 18,
-    features: [
-      "Use hot & cold jacuzzi",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  Massage: {
-    label: "MASSAGE",
-    annualPrice: 25,
-    monthlyPrice: 30,
-    personalTrainerPrice: 20,
-    features: [
-      "Sports recovery massage",
-      "Use steam room",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-  InBody: {
-    label: "INBODY",
-    annualPrice: 15,
-    monthlyPrice: 20,
-    personalTrainerPrice: 18,
-    features: [
-      "Monthly InBody scan",
-      "Nutrition & training plan",
-      "Use the shower",
-      "Use the locker",
-    ],
-  },
-};
+const WHATSAPP_URL = "https://wa.me/966544477777";
 
-const FULL_SERVICES_FEATURES = [
-  "Use the gym equipment",
-  "Use the swimming pool",
-  "Take Group X classes",
-  "Take Aerobics classes",
-  "Use steam room",
-  "Use the shower",
-  "Use the locker",
+const SHARED_FEATURES = [
+  "Gym, cardio and free weights",
+  "Swimming pool, hot & cold jacuzzi, steam room",
+  "CrossFit and Swedish group classes",
+  "Free monthly nutrition plan",
+  "Free monthly training plan",
+  "Free coach guidance",
+  "Free monthly InBody scan",
 ];
 
-const PERSONAL_TRAINER_FEATURES = [
-  "Personalize exercises",
-  "Use the swimming pool",
-  "Use steam room",
-  "Use the shower",
-  "Use the locker",
+const MEMBERSHIP_PLANS: MembershipPlan[] = [
+  {
+    id: "category-b",
+    title: "CATEGORY B",
+    branches: "Branches: Al-Khaleej, Al-Shahabiyah, Al-Bandariyah",
+    monthlyPrice: 300,
+    annualPrice: 1300,
+    delay: 0.25,
+  },
+  {
+    id: "category-b-plus",
+    title: "CATEGORY B+",
+    badge: "Most Popular",
+    branches: "Branches: Al-Noor, Al-Thuqba, Al-Hyper, Eastern Cities & Villages",
+    monthlyPrice: 400,
+    annualPrice: 1500,
+    featured: true,
+    delay: 0.35,
+  },
+  {
+    id: "category-a",
+    title: "CATEGORY A",
+    branches: "Branch: Al-Shati Corniche, Dammam",
+    monthlyPrice: 700,
+    annualPrice: 2000,
+    delay: 0.45,
+  },
 ];
-
-const SERVICES_ORDER: PricingService[] = [
-  "Gym",
-  "Aerobics",
-  "CrossFit",
-  "Group X",
-  "Swimming",
-  "Cardio",
-  "Jacuzzi",
-  "Massage",
-  "InBody",
-];
-
-const STRIPE_URL = "https://stripe.com/";
-const CALENDLY_URL =
-  "https://calendly.com/hello-truonghuy/personal-trainer-at-Power Gym";
 
 function AnimatedPriceNumber({
   value,
@@ -208,7 +95,8 @@ function AnimatedPriceNumber({
     return () => cancelAnimationFrame(rafId);
   }, [value, prefersReduced]);
 
-  return <>${prefersReduced ? value : display}</>;
+  const shown = prefersReduced ? value : display;
+  return <>{shown.toLocaleString("en-US")}</>;
 }
 
 function RollingPlanButton({
@@ -237,33 +125,10 @@ function RollingPlanButton({
 
 export function PricingSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
 
-  const [selectedService, setSelectedService] = useState<PricingService>("Gym");
   const [isAnnual, setIsAnnual] = useState(true);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  useEffect(() => {
-    if (!dropdownOpen) return;
-    function onDocClick(e: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, [dropdownOpen]);
-
-  const serviceData = SERVICE_PRICING[selectedService];
-  const leftPrice = isAnnual
-    ? serviceData.annualPrice
-    : serviceData.monthlyPrice;
-  const fullServicesPrice = isAnnual ? 48 : 64;
 
   return (
     <section
@@ -273,13 +138,13 @@ export function PricingSection() {
       data-section="pricing"
       aria-label="Pricing"
     >
-      {/* Faint Olive Dollar Watermarks (Space Grotesk, matching reference positions & sizes) */}
+      {/* Faint Olive Watermarks */}
       <div className={styles.bgDollars} aria-hidden="true">
-        <span className={styles.dollarTopLeft}>$</span>
-        <span className={styles.dollarTopCenter}>$</span>
-        <span className={styles.dollarTopRight}>$</span>
-        <span className={styles.dollarBottomLeft}>$</span>
-        <span className={styles.dollarBottomRight}>$</span>
+        <span className={styles.dollarTopLeft}>SAR</span>
+        <span className={styles.dollarTopCenter}>SAR</span>
+        <span className={styles.dollarTopRight}>SAR</span>
+        <span className={styles.dollarBottomLeft}>SAR</span>
+        <span className={styles.dollarBottomRight}>SAR</span>
       </div>
 
       <div className={styles.inner}>
@@ -293,55 +158,6 @@ export function PricingSection() {
         </motion.h3>
 
         <div className={styles.controls}>
-          {/* Service selector dropdown */}
-          <div className={styles.serviceRow}>
-            <span className={styles.controlLabel}>Choose service:</span>
-            <div className={styles.dropdownWrap} ref={dropdownRef}>
-              <button
-                type="button"
-                className={styles.dropdownBtn}
-                aria-expanded={dropdownOpen}
-                aria-haspopup="listbox"
-                onClick={() => setDropdownOpen((o) => !o)}
-              >
-                <span>{selectedService}</span>
-                <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
-              </button>
-
-              <AnimatePresence>
-                {dropdownOpen && (
-                  <motion.div
-                    role="listbox"
-                    aria-label="Select service"
-                    className={styles.dropdownMenu}
-                    initial={prefersReduced ? false : { opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    {SERVICES_ORDER.map((svc) => (
-                      <button
-                        key={svc}
-                        type="button"
-                        role="option"
-                        aria-selected={svc === selectedService}
-                        className={`${styles.dropdownItem} ${
-                          svc === selectedService ? styles.dropdownItemActive : ""
-                        }`}
-                        onClick={() => {
-                          setSelectedService(svc);
-                          setDropdownOpen(false);
-                        }}
-                      >
-                        {svc}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-
           {/* Monthly vs Annual toggle */}
           <div className={styles.billingRow}>
             <span className={styles.controlLabel}>Monthly billing</span>
@@ -360,127 +176,108 @@ export function PricingSection() {
               />
             </button>
             <span className={styles.controlLabel}>Annual Billing</span>
-            <span className={styles.saveBadge}>Save 20%</span>
           </div>
         </div>
 
         {/* 3 Plan Cards */}
         <div className={styles.cardsGrid}>
-          {/* Left Card: Selected Service */}
-          <motion.div
-            className={styles.cardBorderWrap}
-            initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-            animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
-            transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.25 }}
-          >
-            <div className={styles.cardBorderBeam} aria-hidden="true" />
-            <div className={styles.cardDark}>
-              <div className={styles.cardTop}>
-                <h4 className={styles.planTitleWhite}>{serviceData.label}</h4>
-                <div className={styles.priceRow}>
-                  <span className={styles.priceYellow}>
-                    <AnimatedPriceNumber
-                      value={leftPrice}
-                      prefersReduced={prefersReduced}
-                    />
-                  </span>
-                  <span className={styles.priceUnitDark}>/month</span>
-                </div>
-                <ul className={styles.featuresList}>
-                  {serviceData.features.map((feat) => (
-                    <li key={feat} className={styles.featureItem}>
-                      <span className={styles.featureCheckDark} aria-hidden="true">
-                        <Check size={12} strokeWidth={2.5} />
-                      </span>
-                      <span className={styles.featureTextDark}>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <RollingPlanButton
-                href={STRIPE_URL}
-                label="Choose this plan"
-                variant="olive"
-              />
-            </div>
-          </motion.div>
+          {MEMBERSHIP_PLANS.map((plan) => {
+            const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
+            const unit = isAnnual ? "SAR /year" : "SAR /month";
 
-          {/* Center Card: Full Services (Highlighted Yellow) */}
-          <motion.div
-            className={styles.cardFeatured}
-            initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-            animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
-            transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.35 }}
-          >
-            <div className={styles.cardTop}>
-              <h4 className={styles.planTitleBlack}>FULL SERVICES</h4>
-              <div className={styles.priceRow}>
-                <span className={styles.priceBlack}>
-                  <AnimatedPriceNumber
-                    value={fullServicesPrice}
-                    prefersReduced={prefersReduced}
+            if (plan.featured) {
+              return (
+                <motion.div
+                  key={plan.id}
+                  className={styles.cardFeatured}
+                  initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+                  animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+                  transition={{ type: "spring", stiffness: 100, damping: 30, delay: plan.delay }}
+                >
+                  <div className={styles.cardTop}>
+                    <div className={styles.titleRow}>
+                      <h4 className={styles.planTitleBlack}>{plan.title}</h4>
+                      {plan.badge && (
+                        <span className={styles.popularBadge}>{plan.badge}</span>
+                      )}
+                    </div>
+                    <p className={styles.branchesLineLight}>{plan.branches}</p>
+                    <div className={styles.priceRow}>
+                      <span className={styles.priceBlack}>
+                        <AnimatedPriceNumber
+                          value={price}
+                          prefersReduced={prefersReduced}
+                        />
+                      </span>
+                      <span className={styles.priceUnitLight}>{unit}</span>
+                    </div>
+                    <ul className={styles.featuresList}>
+                      {SHARED_FEATURES.map((feat) => (
+                        <li key={feat} className={styles.featureItem}>
+                          <span className={styles.featureCheckLight} aria-hidden="true">
+                            <Check size={12} strokeWidth={2.5} />
+                          </span>
+                          <span className={styles.featureTextLight}>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <RollingPlanButton
+                    href={WHATSAPP_URL}
+                    label="Choose this plan"
+                    variant="black"
                   />
-                </span>
-                <span className={styles.priceUnitLight}>/month</span>
-              </div>
-              <ul className={styles.featuresList}>
-                {FULL_SERVICES_FEATURES.map((feat) => (
-                  <li key={feat} className={styles.featureItem}>
-                    <span className={styles.featureCheckLight} aria-hidden="true">
-                      <Check size={12} strokeWidth={2.5} />
-                    </span>
-                    <span className={styles.featureTextLight}>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <RollingPlanButton
-              href={STRIPE_URL}
-              label="Choose this plan"
-              variant="black"
-            />
-          </motion.div>
+                </motion.div>
+              );
+            }
 
-          {/* Right Card: Personal Trainer */}
-          <motion.div
-            className={styles.cardBorderWrap}
-            initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-            animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
-            transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.45 }}
-          >
-            <div className={styles.cardBorderBeam} aria-hidden="true" />
-            <div className={styles.cardDark}>
-              <div className={styles.cardTop}>
-                <h4 className={styles.planTitleWhite}>PERSONAL TRAINER</h4>
-                <div className={styles.priceRow}>
-                  <span className={styles.priceYellow}>
-                    <AnimatedPriceNumber
-                      value={serviceData.personalTrainerPrice}
-                      prefersReduced={prefersReduced}
-                    />
-                    +
-                  </span>
-                  <span className={styles.priceUnitDark}>/session</span>
-                </div>
-                <ul className={styles.featuresList}>
-                  {PERSONAL_TRAINER_FEATURES.map((feat) => (
-                    <li key={feat} className={styles.featureItem}>
-                      <span className={styles.featureCheckDark} aria-hidden="true">
-                        <Check size={12} strokeWidth={2.5} />
+            return (
+              <motion.div
+                key={plan.id}
+                className={styles.cardBorderWrap}
+                initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+                animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+                transition={{ type: "spring", stiffness: 100, damping: 30, delay: plan.delay }}
+              >
+                <div className={styles.cardBorderBeam} aria-hidden="true" />
+                <div className={styles.cardDark}>
+                  <div className={styles.cardTop}>
+                    <h4 className={styles.planTitleWhite}>{plan.title}</h4>
+                    <p className={styles.branchesLineDark}>{plan.branches}</p>
+                    <div className={styles.priceRow}>
+                      <span className={styles.priceYellow}>
+                        <AnimatedPriceNumber
+                          value={price}
+                          prefersReduced={prefersReduced}
+                        />
                       </span>
-                      <span className={styles.featureTextDark}>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <RollingPlanButton
-                href={CALENDLY_URL}
-                label="Book a call"
-                variant="olive"
-              />
-            </div>
-          </motion.div>
+                      <span className={styles.priceUnitDark}>{unit}</span>
+                    </div>
+                    <ul className={styles.featuresList}>
+                      {SHARED_FEATURES.map((feat) => (
+                        <li key={feat} className={styles.featureItem}>
+                          <span className={styles.featureCheckDark} aria-hidden="true">
+                            <Check size={12} strokeWidth={2.5} />
+                          </span>
+                          <span className={styles.featureTextDark}>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <RollingPlanButton
+                    href={WHATSAPP_URL}
+                    label="Choose this plan"
+                    variant="olive"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+
+        <p className={styles.extraLine}>
+          One-day pass: 130 SAR — Massage for members: 1 session 115 SAR, 5 sessions 500 SAR, 10 sessions 900 SAR.
+        </p>
       </div>
     </section>
   );
