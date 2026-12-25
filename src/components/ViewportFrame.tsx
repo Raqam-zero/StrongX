@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -24,6 +24,12 @@ const SERVICE_LINKS = [
   { label: "Group X", href: "/group-x" },
   { label: "Swimming", href: "/swimming" },
 ];
+
+interface FrameContour {
+  w: number;
+  h: number;
+  d: string;
+}
 
 function CornerFillet({ className }: { className?: string }) {
   return (
@@ -97,6 +103,97 @@ export function ViewportFrame() {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contour, setContour] = useState<FrameContour | null>(null);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const logoLinkRef = useRef<HTMLAnchorElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const ctaBoxRef = useRef<HTMLDivElement>(null);
+
+  // Measure exact responsive bezel + notch dimensions so the stroke & meteor path hugs every curve 1:1
+  useEffect(() => {
+    const computeContour = () => {
+      const root = rootRef.current;
+      const logoEl = logoLinkRef.current;
+      const menuEl = menuBtnRef.current;
+      const ctaEl = ctaBoxRef.current;
+      if (!root || !logoEl || !menuEl || !ctaEl) return;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cs = getComputedStyle(root);
+      const b = parseFloat(cs.getPropertyValue("--frame-border")) || 14;
+      const notchH = parseFloat(cs.getPropertyValue("--frame-notch-h")) || 74;
+      const ctaH = parseFloat(cs.getPropertyValue("--frame-cta-h")) || 80;
+      const r = parseFloat(cs.getPropertyValue("--frame-corner")) || 20;
+
+      const wingLogo = w <= 767 ? 42 : w <= 1023 ? 48 : 56;
+      const wingMenu = w <= 767 ? 40 : w <= 1023 ? 46 : 52;
+      const wingCta = w <= 767 ? 44 : w <= 1023 ? 52 : 60;
+
+      const logoW = logoEl.getBoundingClientRect().width;
+      const menuW = menuEl.getBoundingClientRect().width;
+      const ctaW = ctaEl.getBoundingClientRect().width;
+
+      const ox = logoW - 1;
+      const lsx = wingLogo / 56;
+      const lsy = notchH / 74;
+
+      const mx = w - menuW - wingMenu + 1;
+      const msx = wingMenu / 52;
+      const msy = notchH / 74;
+
+      const cx = w - ctaW - wingCta + 1;
+      const csx = wingCta / 60;
+      const csy = ctaH / 80;
+      const cy0 = h - ctaH;
+
+      const d = [
+        // Start bottom-left vertical edge going up to Logo notch
+        `M ${b} ${h - b - r}`,
+        `L ${b} ${notchH + r}`,
+        `Q ${b} ${notchH} ${b + r} ${notchH}`,
+        // Logo notch bottom + curved wing up to top bezel
+        `L ${ox} ${notchH}`,
+        `C ${ox + 7 * lsx} ${notchH} ${ox + 13 * lsx} ${69 * lsy} ${ox + 16 * lsx} ${60 * lsy}`,
+        `L ${ox + 26 * lsx} ${27 * lsy}`,
+        `C ${ox + 29 * lsx} ${19 * lsy} ${ox + 35 * lsx} ${b} ${ox + 44 * lsx} ${b}`,
+        // Top bezel to Menu wing + curved wing down to Menu notch
+        `L ${mx + 10 * msx} ${b}`,
+        `C ${mx + 19 * msx} ${b} ${mx + 25 * msx} ${19 * msy} ${mx + 28 * msx} ${27 * msy}`,
+        `L ${mx + 38 * msx} ${60 * msy}`,
+        `C ${mx + 41 * msx} ${69 * msy} ${mx + 46 * msx} ${notchH} ${mx + wingMenu} ${notchH}`,
+        // Menu notch bottom -> curve into right edge
+        `L ${w - b - r} ${notchH}`,
+        `Q ${w - b} ${notchH} ${w - b} ${notchH + r}`,
+        // Right bezel down to CTA notch top -> curve left
+        `L ${w - b} ${cy0 - r}`,
+        `Q ${w - b} ${cy0} ${w - b - r} ${cy0}`,
+        // CTA notch top + curved wing down to bottom bezel
+        `L ${cx + 42 * csx} ${cy0}`,
+        `C ${cx + 33 * csx} ${cy0} ${cx + 27 * csx} ${cy0 + 5 * csy} ${cx + 24 * csx} ${cy0 + 14 * csy}`,
+        `L ${cx + 14 * csx} ${cy0 + 52 * csy}`,
+        `C ${cx + 11 * csx} ${cy0 + 61 * csy} ${cx + 6 * csx} ${h - b} ${cx} ${h - b}`,
+        // Bottom bezel left -> curve around bottom-left corner back to start
+        `L ${b + r} ${h - b}`,
+        `Q ${b} ${h - b} ${b} ${h - b - r}`,
+        "Z",
+      ].join(" ");
+
+      setContour({ w, h, d });
+    };
+
+    computeContour();
+    const raf = requestAnimationFrame(computeContour);
+    const ro = new ResizeObserver(computeContour);
+    if (rootRef.current) ro.observe(rootRef.current);
+    window.addEventListener("resize", computeContour);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", computeContour);
+    };
+  }, []);
 
   // Close menu on Escape
   useEffect(() => {
@@ -121,7 +218,7 @@ export function ViewportFrame() {
   const sweepEase = [0.76, 0, 0.24, 1] as const;
 
   return (
-    <div className={styles.frameRoot} data-component="viewport-frame">
+    <div ref={rootRef} className={styles.frameRoot} data-component="viewport-frame">
       {/* 4 Fixed Viewport Bezel Edges */}
       <div className={styles.edgeTop} aria-hidden="true" />
       <div className={styles.edgeBottom} aria-hidden="true" />
@@ -134,13 +231,14 @@ export function ViewportFrame() {
       {/* Top-Left Logo Notch with continuous curved wing */}
       <div className={styles.logoNotchWrap}>
         <Link
+          ref={logoLinkRef}
           href="/"
           className={styles.logoNotch}
           aria-label="Power Gym Home"
           onClick={() => setMenuOpen(false)}
         >
           <span className={styles.logoInner}>
-            <StrongXLogo compact variant="black" />
+            <StrongXLogo compact />
           </span>
         </Link>
         <LogoWing />
@@ -151,6 +249,7 @@ export function ViewportFrame() {
       <div className={styles.menuNotchWrap}>
         <MenuWing />
         <button
+          ref={menuBtnRef}
           type="button"
           className={`${styles.menuToggleBtn} ${
             menuOpen ? styles.menuToggleBtnOpen : ""
@@ -170,7 +269,7 @@ export function ViewportFrame() {
       <div className={styles.ctaNotchWrap}>
         <CornerFillet className={styles.ctaCornerTop} />
         <CtaWing />
-        <div className={styles.ctaNotch}>
+        <div ref={ctaBoxRef} className={styles.ctaNotch}>
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -184,6 +283,47 @@ export function ViewportFrame() {
           </a>
         </div>
       </div>
+
+      {/* Subtle frame separator stroke + animated shooting-star meteor streak */}
+      {contour && (
+        <svg
+          className={styles.frameStrokeSvg}
+          viewBox={`0 0 ${contour.w} ${contour.h}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id="pgMeteorGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          {/* Subtle static separator stroke */}
+          <path d={contour.d} className={styles.frameBaseStroke} />
+          {/* Shooting-star outer yellow glow */}
+          <path
+            d={contour.d}
+            pathLength={1000}
+            className={styles.frameMeteorGlow}
+            filter="url(#pgMeteorGlow)"
+          />
+          {/* Shooting-star crisp yellow tail */}
+          <path
+            d={contour.d}
+            pathLength={1000}
+            className={styles.frameMeteorTail}
+          />
+          {/* Shooting-star bright hot leading tip */}
+          <path
+            d={contour.d}
+            pathLength={1000}
+            className={styles.frameMeteorHead}
+          />
+        </svg>
+      )}
 
       {/* Full-Screen Layered Slide-Out Navigation Menu */}
       <AnimatePresence>

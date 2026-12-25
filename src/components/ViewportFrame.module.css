@@ -1,5 +1,5 @@
 .frameRoot {
-  --frame-bg: #ffffff;
+  --frame-bg: #070708;
   --frame-border: 14px;
   --frame-notch-h: 74px;
   --frame-cta-h: 80px;
@@ -47,6 +47,105 @@
   bottom: 0;
   right: 0;
   width: var(--frame-border);
+}
+
+/* Full-viewport inner contour SVG stroke + Shooting-Star Meteor Animation */
+.frameStrokeSvg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 135;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.frameBaseStroke {
+  fill: none;
+  stroke: rgba(239, 217, 21, 0.2);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.frameMeteorGlow {
+  fill: none;
+  stroke: rgba(239, 217, 21, 0.95);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 88 912;
+  stroke-dashoffset: 100;
+  animation: meteorStreak 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.frameMeteorTail {
+  fill: none;
+  stroke: #efd915;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 64 936;
+  stroke-dashoffset: 100;
+  animation: meteorStreak 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.frameMeteorHead {
+  fill: none;
+  stroke: #fff9c4;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 984;
+  stroke-dashoffset: 100;
+  animation: meteorStreakHead 8.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes meteorStreak {
+  0% {
+    stroke-dashoffset: 110;
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.95;
+  }
+  82% {
+    stroke-dashoffset: -1020;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1020;
+    opacity: 0;
+  }
+}
+
+@keyframes meteorStreakHead {
+  0% {
+    stroke-dashoffset: 52;
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  82% {
+    stroke-dashoffset: -1078;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1078;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frameMeteorGlow,
+  .frameMeteorTail,
+  .frameMeteorHead {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* Shared 90-degree concave corner fillet SVG */
@@ -161,8 +260,8 @@
 .hamburgerLineTop,
 .hamburgerLineBottom {
   display: block;
-  height: 2.5px;
-  background-color: #070708;
+  height: 2px;
+  background-color: var(--color-white);
   border-radius: 2px;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -182,7 +281,7 @@
 .menuToggleBtn:hover .hamburgerLineBottom,
 .menuToggleBtn:focus-visible .hamburgerLineTop,
 .menuToggleBtn:focus-visible .hamburgerLineBottom {
-  background-color: #9e8c00;
+  background-color: var(--color-yellow);
 }
 
 .menuToggleBtn:hover .hamburgerLineTop {
@@ -191,14 +290,14 @@
 
 .menuToggleBtnOpen .hamburgerLineTop {
   width: 28px;
-  transform: translateY(6.25px) rotate(45deg);
-  background-color: #070708;
+  transform: translateY(6px) rotate(45deg);
+  background-color: var(--color-yellow);
 }
 
 .menuToggleBtnOpen .hamburgerLineBottom {
   width: 28px;
-  transform: translateY(-6.25px) rotate(-45deg);
-  background-color: #070708;
+  transform: translateY(-6px) rotate(-45deg);
+  background-color: var(--color-yellow);
 }
 
 /* Concave fillet under the Menu notch on the right edge */
@@ -255,7 +354,6 @@
   padding: 0 26px;
   border-radius: 6px;
   background-color: var(--color-yellow);
-  border: 1.5px solid #070708;
   color: #070708;
   font-family: var(--font-display);
   font-weight: 900;
@@ -266,11 +364,7 @@
   overflow: hidden;
   transform: skewX(-16deg);
   margin-left: -10px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 .ctaBtn::before {
@@ -280,15 +374,9 @@
   bottom: 0;
   left: 0;
   width: 0;
-  background-color: #070708;
+  background-color: #ffffff;
   transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 0;
-}
-
-.ctaBtn:hover,
-.ctaBtn:focus-visible {
-  color: var(--color-yellow);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 }
 
 .ctaBtn:hover::before,
