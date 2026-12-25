@@ -30,9 +30,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category A — Open 24 hours",
     coordinates: "26.4530, 50.1190",
     image: {
-      src: "/images/powergym/branches/01-alshati-jawhara-dammam.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/01-alshati-cover.jpg",
+      width: 2016,
+      height: 1152,
     },
   },
   {
@@ -43,9 +43,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category B+ — Open 24 hours",
     coordinates: "26.4040, 50.0360",
     image: {
-      src: "/images/powergym/branches/02-alnoor-dammam.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/02-alnoor-cover.jpg",
+      width: 1680,
+      height: 1280,
     },
   },
   {
@@ -56,10 +56,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     coordinates: "26.4344, 50.1235",
     image: {
-      // TODO [PHOTO NEEDED]: Replace placeholder with real Al-Khaleej — Dammam branch photo
-      src: "/images/powergym/branches/placeholder-hall.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/03-alkhaleej-cover.jpg",
+      width: 2048,
+      height: 1152,
     },
   },
   {
@@ -70,10 +69,9 @@ const BRANCHES: BranchItem[] = [
     details: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     coordinates: "26.4207, 50.0888",
     image: {
-      // TODO [PHOTO NEEDED]: Replace placeholder with real Ibn Khaldun — Dammam branch photo
-      src: "/images/powergym/branches/placeholder-hall.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/04-ibnkhaldun-cover.jpg",
+      width: 2048,
+      height: 1152,
     },
   },
   {
@@ -84,9 +82,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category B+ — Open 24 hours",
     coordinates: "26.2794, 50.1883",
     image: {
-      src: "/images/powergym/branches/05-althuqba-khobar.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/05-althuqba-cover.jpg",
+      width: 2048,
+      height: 1152,
     },
   },
   {
@@ -97,9 +95,9 @@ const BRANCHES: BranchItem[] = [
     details: "Open 24 hours",
     coordinates: "26.5567, 50.0020",
     image: {
-      src: "/images/powergym/branches/06-alshweikah-qatif.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/06-alshweikah-cover.jpg",
+      width: 2048,
+      height: 1152,
     },
   },
   {
@@ -110,9 +108,9 @@ const BRANCHES: BranchItem[] = [
     details: "Open 24 hours",
     coordinates: "25.4080, 49.5660",
     image: {
-      src: "/images/powergym/branches/07-hyper-rashidiyah-ahsa.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/07-hyper-cover.jpg",
+      width: 2016,
+      height: 1056,
     },
   },
   {
@@ -123,9 +121,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category B — Open 24 hours",
     coordinates: "25.3547, 49.5853",
     image: {
-      src: "/images/powergym/branches/08-alshahabiyah-ahsa.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/08-alshahabiyah-cover.jpg",
+      width: 2016,
+      height: 1152,
     },
   },
   {
@@ -136,9 +134,9 @@ const BRANCHES: BranchItem[] = [
     details: "Category B — Open 24 hours",
     coordinates: "25.3833, 49.5867",
     image: {
-      src: "/images/powergym/branches/09-albandariyah-ahsa.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/09-albandariyah-cover.jpg",
+      width: 2016,
+      height: 1056,
     },
   },
   {
@@ -149,9 +147,9 @@ const BRANCHES: BranchItem[] = [
     details: "Open 24 hours",
     coordinates: "25.3800, 49.6500",
     image: {
-      src: "/images/powergym/branches/10-eastern-villages-ahsa.jpg",
-      width: 1200,
-      height: 900,
+      src: "/images/powergym/branches/10-eastern-villages-cover.jpg",
+      width: 1792,
+      height: 1344,
     },
   },
 ];
