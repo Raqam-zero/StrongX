@@ -10,7 +10,7 @@ interface BranchDot {
   id: string;
   name: string;
   phone: string;
-  telHref: string;
+  whatsappHref: string;
   address: string;
   image: string;
   left: string;
@@ -18,86 +18,88 @@ interface BranchDot {
   placeBelow?: boolean;
 }
 
+const WHATSAPP_URL = "https://wa.me/966544477777";
+
 const MAP_DOTS: BranchDot[] = [
   {
-    id: "dammam-corniche",
-    name: "Dammam Corniche – Al-Shati",
+    id: "al-shati-corniche-dammam",
+    name: "Al-Shati Corniche — Dammam",
     phone: "055 982 4903",
-    telHref: "tel:+966559824903",
-    address: "Al-Shati, Dammam",
-    image: "/images/LsEJrnNgbBAk08pLHwNcDRF4oLo.jpeg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category A — Open 24 hours",
+    image: "/images/powergym/branches/01-alshati-jawhara-dammam.jpg",
     left: "14.5%",
     top: "24%",
     placeBelow: true,
   },
   {
-    id: "hay-al-noor",
-    name: "Hay Al-Noor – Dammam",
+    id: "al-noor-dammam",
+    name: "Al-Noor — Dammam",
     phone: "055 918 7516",
-    telHref: "tel:+966559187516",
-    address: "Hay Al-Noor, Dammam",
-    image: "/images/LMf0H8b1MNKO0RwpkoYqfCtUaOg.jpeg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category B+ — Open 24 hours",
+    image: "/images/powergym/branches/02-alnoor-dammam.jpg",
     left: "10.5%",
     top: "45%",
   },
   {
-    id: "al-khaleej",
-    name: "Al-Khaleej – Dammam",
+    id: "al-khaleej-dammam",
+    name: "Al-Khaleej — Dammam",
     phone: "055 948 2513",
-    telHref: "tel:+966559482513",
-    address: "Al-Khaleej, Dammam",
-    image: "/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
+    image: "/images/powergym/branches/placeholder-hall.jpg",
     left: "31%",
     top: "17%",
     placeBelow: true,
   },
   {
-    id: "ibn-khaldun",
-    name: "Ibn Khaldun – Dammam",
+    id: "ibn-khaldun-dammam",
+    name: "Ibn Khaldun — Dammam",
     phone: "050 840 9349",
-    telHref: "tel:+966508409349",
-    address: "Ibn Khaldun, Dammam",
-    image: "/images/LCCMMGLq0ltGKumFa9u0MHb5o.jpg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
+    image: "/images/powergym/branches/placeholder-hall.jpg",
     left: "29%",
     top: "59%",
   },
   {
-    id: "al-thuqba",
-    name: "Al-Thuqba – Al Khobar",
+    id: "al-thuqba-khobar",
+    name: "Al-Thuqba — Al Khobar",
     phone: "055 947 3846",
-    telHref: "tel:+966559473846",
-    address: "Al-Thuqba, Al Khobar",
-    image: "/images/DOzktr1SJvtZ2JWlN1robGanA.jpg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category B+ — Open 24 hours",
+    image: "/images/powergym/branches/05-althuqba-khobar.jpg",
     left: "38.5%",
     top: "48%",
   },
   {
-    id: "al-shuwaykah",
-    name: "Al-Shuwaykah – Qatif",
+    id: "al-shweikah-qatif",
+    name: "Al-Shweikah — Qatif",
     phone: "055 947 2039",
-    telHref: "tel:+966559472039",
-    address: "Al-Shuwaykah, Qatif",
-    image: "/images/PGAbUTA6vfEEZzEnxTdQDESoOU.png",
+    whatsappHref: WHATSAPP_URL,
+    address: "Open 24 hours",
+    image: "/images/powergym/branches/06-alshweikah-qatif.jpg",
     left: "38.5%",
     top: "64%",
   },
   {
-    id: "al-shahabiyah",
-    name: "Al-Shahabiyah – Al-Ahsa",
+    id: "al-shahabiyah-ahsa",
+    name: "Al-Shahabiyah — Al-Ahsa",
     phone: "050 836 4367",
-    telHref: "tel:+966508364367",
-    address: "Al-Shahabiyah, Al-Ahsa",
-    image: "/images/HJRDzDi84uefoHHZYsokhFiak.png",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category B — Open 24 hours",
+    image: "/images/powergym/branches/08-alshahabiyah-ahsa.jpg",
     left: "48.5%",
     top: "73%",
   },
   {
-    id: "al-bandariyah",
-    name: "Al-Bandariyah – Al-Ahsa",
+    id: "al-bandariyah-ahsa",
+    name: "Al-Bandariyah — Al-Ahsa",
     phone: "050 976 0943",
-    telHref: "tel:+966509760943",
-    address: "Al-Bandariyah, Al-Ahsa",
-    image: "/images/W1L5fI4RpqurtydbmGY5crv0ItM.jpg",
+    whatsappHref: WHATSAPP_URL,
+    address: "Category B — Open 24 hours",
+    image: "/images/powergym/branches/09-albandariyah-ahsa.jpg",
     left: "77%",
     top: "30%",
     placeBelow: true,
@@ -213,7 +215,9 @@ export function AboutBranchesMapSection() {
                       <div className={styles.tooltipBody}>
                         <p className={styles.tooltipTitle}>{dot.name}</p>
                         <a
-                          href={dot.telHref}
+                          href={dot.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className={styles.tooltipPhoneLink}
                         >
                           <Phone

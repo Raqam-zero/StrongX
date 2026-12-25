@@ -9,8 +9,8 @@ interface BranchItem {
   id: string;
   name: string;
   phone: string;
-  telHref: string;
-  address: string;
+  whatsappHref: string;
+  details: string;
   coordinates: string;
   image: {
     src: string;
@@ -19,135 +19,139 @@ interface BranchItem {
   };
 }
 
+const WHATSAPP_URL = "https://wa.me/966544477777";
+
 const BRANCHES: BranchItem[] = [
   {
-    id: "dammam-corniche",
-    name: "Dammam Corniche – Al-Shati",
+    id: "al-shati-corniche-dammam",
+    name: "Al-Shati Corniche — Dammam",
     phone: "055 982 4903",
-    telHref: "tel:+966559824903",
-    address: "Al-Shati, Dammam",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category A — Open 24 hours",
     coordinates: "26.4530, 50.1190",
     image: {
-      src: "/images/W1L5fI4RpqurtydbmGY5crv0ItM.jpg",
-      width: 2500,
-      height: 1666,
+      src: "/images/powergym/branches/01-alshati-jawhara-dammam.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "hay-al-noor",
-    name: "Hay Al-Noor – Dammam",
+    id: "al-noor-dammam",
+    name: "Al-Noor — Dammam",
     phone: "055 918 7516",
-    telHref: "tel:+966559187516",
-    address: "Hay Al-Noor, Dammam",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category B+ — Open 24 hours",
     coordinates: "26.4040, 50.0360",
     image: {
-      src: "/images/LsEJrnNgbBAk08pLHwNcDRF4oLo.jpeg",
-      width: 2000,
-      height: 1334,
+      src: "/images/powergym/branches/02-alnoor-dammam.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "al-khaleej",
-    name: "Al-Khaleej – Dammam",
+    id: "al-khaleej-dammam",
+    name: "Al-Khaleej — Dammam",
     phone: "055 948 2513",
-    telHref: "tel:+966559482513",
-    address: "Al-Khaleej, Dammam",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     coordinates: "26.4344, 50.1235",
     image: {
-      src: "/images/LMf0H8b1MNKO0RwpkoYqfCtUaOg.jpeg",
-      width: 2750,
-      height: 1833,
+      // TODO [PHOTO NEEDED]: Replace placeholder with real Al-Khaleej — Dammam branch photo
+      src: "/images/powergym/branches/placeholder-hall.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "ibn-khaldun",
-    name: "Ibn Khaldun – Dammam",
+    id: "ibn-khaldun-dammam",
+    name: "Ibn Khaldun — Dammam",
     phone: "050 840 9349",
-    telHref: "tel:+966508409349",
-    address: "Ibn Khaldun, Dammam",
+    whatsappHref: WHATSAPP_URL,
+    details: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
     coordinates: "26.4207, 50.0888",
     image: {
-      src: "/images/64IsefqJykeOf5kk2ETV1gkGQ.jpg",
-      width: 1000,
-      height: 667,
+      // TODO [PHOTO NEEDED]: Replace placeholder with real Ibn Khaldun — Dammam branch photo
+      src: "/images/powergym/branches/placeholder-hall.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "al-thuqba",
-    name: "Al-Thuqba – Al Khobar",
+    id: "al-thuqba-khobar",
+    name: "Al-Thuqba — Al Khobar",
     phone: "055 947 3846",
-    telHref: "tel:+966559473846",
-    address: "Al-Thuqba, Al Khobar",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category B+ — Open 24 hours",
     coordinates: "26.2794, 50.1883",
     image: {
-      src: "/images/LCCMMGLq0ltGKumFa9u0MHb5o.jpg",
-      width: 2121,
-      height: 1414,
+      src: "/images/powergym/branches/05-althuqba-khobar.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "al-shuwaykah",
-    name: "Al-Shuwaykah – Qatif",
+    id: "al-shweikah-qatif",
+    name: "Al-Shweikah — Qatif",
     phone: "055 947 2039",
-    telHref: "tel:+966559472039",
-    address: "Al-Shuwaykah, Qatif",
+    whatsappHref: WHATSAPP_URL,
+    details: "Open 24 hours",
     coordinates: "26.5567, 50.0020",
     image: {
-      src: "/images/PGAbUTA6vfEEZzEnxTdQDESoOU.png",
-      width: 1500,
-      height: 1000,
+      src: "/images/powergym/branches/06-alshweikah-qatif.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "al-shahabiyah",
-    name: "Al-Shahabiyah – Al-Ahsa",
-    phone: "050 836 4367",
-    telHref: "tel:+966508364367",
-    address: "Al-Shahabiyah, Al-Ahsa",
-    coordinates: "25.3547, 49.5853",
-    image: {
-      src: "/images/DOzktr1SJvtZ2JWlN1robGanA.jpg",
-      width: 2121,
-      height: 1414,
-    },
-  },
-  {
-    id: "al-bandariyah",
-    name: "Al-Bandariyah – Al-Ahsa",
-    phone: "050 976 0943",
-    telHref: "tel:+966509760943",
-    address: "Al-Bandariyah, Al-Ahsa",
-    coordinates: "25.3833, 49.5867",
-    image: {
-      src: "/images/HJRDzDi84uefoHHZYsokhFiak.png",
-      width: 1920,
-      height: 1170,
-    },
-  },
-  {
-    id: "al-rashidiyah-hyper",
-    name: "Al-Rashidiyah (Hyper) – Al-Ahsa",
+    id: "al-hyper-rashidiyah-ahsa",
+    name: "Al-Hyper, Al-Rashidiyah — Al-Ahsa",
     phone: "+966 54 447 7777",
-    telHref: "tel:+966544477777",
-    address: "Al-Rashidiyah, Al-Mubarraz, Al-Ahsa",
+    whatsappHref: WHATSAPP_URL,
+    details: "Open 24 hours",
     coordinates: "25.4080, 49.5660",
     image: {
-      src: "/images/mQQvrq8NMRY7rWMxsKhWbEmR8dM.jpg",
-      width: 3028,
-      height: 2010,
+      src: "/images/powergym/branches/07-hyper-rashidiyah-ahsa.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
-    id: "eastern-towns-villages",
-    name: "Eastern Towns & Villages – Al-Ahsa",
+    id: "al-shahabiyah-ahsa",
+    name: "Al-Shahabiyah — Al-Ahsa",
+    phone: "050 836 4367",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category B — Open 24 hours",
+    coordinates: "25.3547, 49.5853",
+    image: {
+      src: "/images/powergym/branches/08-alshahabiyah-ahsa.jpg",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
+    id: "al-bandariyah-ahsa",
+    name: "Al-Bandariyah — Al-Ahsa",
+    phone: "050 976 0943",
+    whatsappHref: WHATSAPP_URL,
+    details: "Category B — Open 24 hours",
+    coordinates: "25.3833, 49.5867",
+    image: {
+      src: "/images/powergym/branches/09-albandariyah-ahsa.jpg",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
+    id: "eastern-cities-villages-ahsa",
+    name: "Eastern Cities & Villages — Al-Ahsa",
     phone: "+966 54 447 7777",
-    telHref: "tel:+966544477777",
-    address: "Eastern Towns & Villages, Al-Ahsa",
+    whatsappHref: WHATSAPP_URL,
+    details: "Open 24 hours",
     coordinates: "25.3800, 49.6500",
     image: {
-      src: "/images/ZRkgdTk7bfC1Hb0kDHPt7vPLqOk.png",
-      width: 1280,
-      height: 853,
+      src: "/images/powergym/branches/10-eastern-villages-ahsa.jpg",
+      width: 1200,
+      height: 900,
     },
   },
 ];
@@ -261,7 +265,9 @@ export function AllBranchesSection() {
                           <PhoneIcon />
                         </span>
                         <a
-                          href={branch.telHref}
+                          href={branch.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className={styles.metaLink}
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -272,7 +278,7 @@ export function AllBranchesSection() {
                         <span className={styles.metaIcon}>
                           <PinIcon />
                         </span>
-                        <p className={styles.metaText}>{branch.address}</p>
+                        <p className={styles.metaText}>{branch.details}</p>
                       </div>
                     </div>
                   </div>
