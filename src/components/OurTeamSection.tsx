@@ -17,51 +17,35 @@ interface TeamMember {
   role: string;
   bio: string;
   image: string;
-  xUrl: string;
   instagramUrl: string;
-  linkedinUrl: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: "william-johnson",
-    name: "WILLIAM JOHNSON",
-    role: "CEO of Power Gym",
-    bio: "William founded Power Gym with a vision to build welcoming, high-performance fitness communities across Saudi Arabia.",
-    image: "/images/NSDeulniGqV0nsLyk9I88UaCMA.jpg",
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
+    id: "hassan-al-qaisoom",
+    name: "HASSAN AL-QAISOOM",
+    role: "IFBB Pro",
+    bio: "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
+    image: "/images/powergym/trainers/01-hassan-alqaisoom-cover.jpg",
+    instagramUrl: "https://www.instagram.com/ifbbpro_hassanq/",
   },
   {
-    id: "james-smith",
-    name: "JAMES SMITH",
-    role: "Head Coach of Power Gym",
-    bio: "James leads our coaching standards and personalized training programs with over 12 years of strength and conditioning experience.",
-    image: "/images/Cgo78Yi2ZzQ3JfFQbErHQ8hH7Uc.jpg",
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
+    id: "abdullah-buhaleem",
+    name: "ABDULLAH BUHALEEM",
+    role: "IFBB Pro",
+    bio: "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
+    image: "/images/powergym/trainers/02-abdullah-buhaleem-cover.jpg",
+    instagramUrl: "https://www.instagram.com/abdullah_ifbb_pro/",
   },
   {
-    id: "emma-davis",
-    name: "EMMA DAVIS",
-    role: "Nutritionist of Power Gym",
-    bio: "Emma designs sustainable nutrition plans tailored to each member's training goals, recovery, and everyday lifestyle.",
-    image: "/images/dNbhdQBOx4OhHvAFb6UW99xBRQU.jpg",
-    xUrl: "https://twitter.com/",
-    instagramUrl: "https://www.instagram.com/",
-    linkedinUrl: "https://www.linkedin.com/",
+    id: "ali-abu-al-makarem",
+    name: "ALI ABU AL-MAKAREM",
+    role: "IFBB Pro",
+    bio: "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
+    image: "/images/powergym/trainers/03-ali-abu-almakarem-cover.jpg",
+    instagramUrl: "https://www.instagram.com/abualmakarem.92/",
   },
 ];
-
-function XIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 function InstagramIcon() {
   return (
@@ -69,14 +53,6 @@ function InstagramIcon() {
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.16V23h-4V8z" />
     </svg>
   );
 }
@@ -149,21 +125,6 @@ function TeamMemberCard({
         {/* Social buttons top-right (white background stays white on hover; icon rolls up) */}
         <div className={styles.socialRail}>
           <a
-            href={member.xUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialBtn}
-            aria-label={`${member.name} on X`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span className={styles.socialIconMask}>
-              <span className={styles.socialIconTrack}>
-                <span className={styles.socialIconGlyph}><XIcon /></span>
-                <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
-              </span>
-            </span>
-          </a>
-          <a
             href={member.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -175,21 +136,6 @@ function TeamMemberCard({
               <span className={styles.socialIconTrack}>
                 <span className={styles.socialIconGlyph}><InstagramIcon /></span>
                 <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
-              </span>
-            </span>
-          </a>
-          <a
-            href={member.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialBtn}
-            aria-label={`${member.name} on LinkedIn`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span className={styles.socialIconMask}>
-              <span className={styles.socialIconTrack}>
-                <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
-                <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
               </span>
             </span>
           </a>
