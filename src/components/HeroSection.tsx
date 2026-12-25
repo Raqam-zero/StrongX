@@ -1,11 +1,21 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { getImageProps } from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
+
+const QUICK_NAV_LINKS = [
+  { label: "Services", href: "#our-services" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Trainers", href: "/trainers" },
+  { label: "Branches", href: "#branches" },
+  { label: "About", href: "/about-us" },
+  { label: "Contact", href: "/contact-us" },
+];
 
 const HERO_VIDEO_ID = "9J3gUemvjLg";
 const HERO_VIDEO_SRC = `https://www.youtube.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
@@ -91,9 +101,16 @@ const SOCIAL_LINKS = [
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
+  const sectionRef = useRef<HTMLElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -138,7 +155,7 @@ export function HeroSection() {
   }, [prefersReduced]);
 
   const common = {
-    alt: "Power Gym athlete training with cable rope in gym",
+    alt: "Power Gym training hall with yellow-and-black equipment",
     sizes: "100vw",
     quality: 85,
   };
@@ -147,31 +164,32 @@ export function HeroSection() {
     props: { srcSet: desktopSrcSet },
   } = getImageProps({
     ...common,
-    src: "/images/mQQvrq8NMRY7rWMxsKhWbEmR8dM.jpg",
-    width: 3028,
-    height: 2010,
+    src: "/images/powergym/carousel/slide-1.jpg",
+    width: 2000,
+    height: 1125,
   });
 
   const {
     props: { srcSet: tabletSrcSet },
   } = getImageProps({
     ...common,
-    src: "/images/TnJyQlSTxUuWAUUwGnecriw03Bg.jpg",
-    width: 1964,
-    height: 2010,
+    src: "/images/powergym/carousel/slide-1.jpg",
+    width: 2000,
+    height: 1125,
   });
 
   const {
     props: { srcSet: mobileSrcSet, ...mobileRest },
   } = getImageProps({
     ...common,
-    src: "/images/hrhQ5vHOEaOzdKWVZoBXgfZzvv0.jpg",
-    width: 1945,
-    height: 2010,
+    src: "/images/powergym/carousel/slide-3.jpg",
+    width: 2000,
+    height: 1125,
   });
 
   return (
     <section
+      ref={sectionRef}
       id="hero-section"
       className={styles.heroSection}
       aria-label="Hero section"
@@ -183,43 +201,72 @@ export function HeroSection() {
       <div className={styles.mobileHeaderSpacer} aria-hidden="true" />
 
       <div className={styles.heroStage}>
-        {/* Fallback Background Image (shown until video loads or if video fails) */}
-        <picture className={styles.bgPicture}>
-          <source media="(min-width: 1200px)" srcSet={desktopSrcSet} />
-          <source media="(min-width: 810px)" srcSet={tabletSrcSet} />
-          <img
-            {...mobileRest}
-            srcSet={mobileSrcSet}
-            alt="Power Gym athlete training with cable rope in gym"
-            fetchPriority="high"
-            className={styles.bgImage}
-          />
-        </picture>
+        {/* Non-sticky top quick-access navigation (scrolls away with hero) */}
+        <nav className={styles.quickNav} aria-label="Quick section links">
+          {QUICK_NAV_LINKS.map((item) =>
+            item.href.startsWith("#") ? (
+              <a
+                key={item.label}
+                href={item.href}
+                className={styles.quickNavLink}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={styles.quickNavLink}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </nav>
 
-        {/* Muted Looping YouTube Background Video (no controls) */}
-        {!prefersReduced && !videoFailed && (
-          <div
-            className={`${styles.bgVideoWrap} ${videoReady ? styles.bgVideoReady : ""}`}
-            aria-hidden="true"
-          >
-            <iframe
-              ref={iframeRef}
-              className={styles.bgVideo}
-              src={HERO_VIDEO_SRC}
-              title="Power Gym Hero Background Video"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              tabIndex={-1}
-              onLoad={() => {
-                setVideoReady(true);
-                iframeRef.current?.contentWindow?.postMessage(
-                  JSON.stringify({ event: "listening", id: 1 }),
-                  "*"
-                );
-              }}
-              onError={() => setVideoFailed(true)}
+        {/* Parallax Background Layer (Real Power Gym Fallback Photo + YouTube Video) */}
+        <motion.div
+          className={styles.bgParallaxLayer}
+          style={prefersReduced ? undefined : { y: bgParallaxY }}
+          aria-hidden="true"
+        >
+          <picture className={styles.bgPicture}>
+            <source media="(min-width: 1200px)" srcSet={desktopSrcSet} />
+            <source media="(min-width: 810px)" srcSet={tabletSrcSet} />
+            <img
+              {...mobileRest}
+              srcSet={mobileSrcSet}
+              alt="Power Gym training hall with yellow-and-black equipment"
+              fetchPriority="high"
+              className={styles.bgImage}
             />
-          </div>
-        )}
+          </picture>
+
+          {/* Muted Looping YouTube Background Video (no controls) */}
+          {!prefersReduced && !videoFailed && (
+            <div
+              className={`${styles.bgVideoWrap} ${videoReady ? styles.bgVideoReady : ""}`}
+              aria-hidden="true"
+            >
+              <iframe
+                ref={iframeRef}
+                className={styles.bgVideo}
+                src={HERO_VIDEO_SRC}
+                title="Power Gym Hero Background Video"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                tabIndex={-1}
+                onLoad={() => {
+                  setVideoReady(true);
+                  iframeRef.current?.contentWindow?.postMessage(
+                    JSON.stringify({ event: "listening", id: 1 }),
+                    "*"
+                  );
+                }}
+                onError={() => setVideoFailed(true)}
+              />
+            </div>
+          )}
+        </motion.div>
 
         {/* Dark Overlay */}
         <div className={styles.overlay} aria-hidden="true" />

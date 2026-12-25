@@ -181,6 +181,7 @@ export function AllBranchesSection() {
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(BRANCHES[0].id);
+  const [mapLoaded, setMapLoaded] = useState<boolean>(false);
 
   const selectedBranch =
     BRANCHES.find((b) => b.id === selectedId) ?? BRANCHES[0];
@@ -189,9 +190,21 @@ export function AllBranchesSection() {
     selectedBranch.coordinates
   )}&z=15&output=embed`;
 
+  const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    selectedBranch.coordinates
+  )}`;
+
+  const handleSelectBranch = (id: string) => {
+    if (id !== selectedId) {
+      setMapLoaded(false);
+      setSelectedId(id);
+    }
+  };
+
   return (
     <section
       ref={sectionRef}
+      id="branches"
       className={styles.section}
       data-section="all-branches"
       aria-label="All branches"
@@ -235,11 +248,11 @@ export function AllBranchesSection() {
                   className={`${styles.branchCard} ${
                     isSelected ? styles.branchCardSelected : ""
                   }`}
-                  onClick={() => setSelectedId(branch.id)}
+                  onClick={() => handleSelectBranch(branch.id)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSelectedId(branch.id);
+                      handleSelectBranch(branch.id);
                     }
                   }}
                   data-branch-id={branch.id}
@@ -285,16 +298,50 @@ export function AllBranchesSection() {
             })}
           </div>
 
-          {/* Right: Live embedded light-style Google Map */}
+          {/* Right: Dark-styled Google Map + instant Directions bar */}
           <div className={styles.mapWrap}>
+            {!mapLoaded && (
+              <div className={styles.mapLoading} aria-hidden="true">
+                <span className={styles.mapLoadingDot} />
+                <span>Loading map…</span>
+              </div>
+            )}
             <iframe
               key={selectedBranch.id}
               title={`Map of ${selectedBranch.name}`}
               src={mapSrc}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className={styles.mapIframe}
+              onLoad={() => setMapLoaded(true)}
+              className={`${styles.mapIframe} ${
+                mapLoaded ? styles.mapIframeLoaded : ""
+              }`}
             />
+            <div className={styles.mapActionBar}>
+              <div className={styles.mapBranchInfo}>
+                <span className={styles.mapBranchName}>{selectedBranch.name}</span>
+                <span className={styles.mapBranchHours}>{selectedBranch.details}</span>
+              </div>
+              <div className={styles.mapActions}>
+                <a
+                  href={directionsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.directionsBtn}
+                >
+                  <span>Get Directions</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={selectedBranch.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.whatsappBtn}
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </motion.div>

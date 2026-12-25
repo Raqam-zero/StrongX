@@ -92,9 +92,13 @@ export default async function ServicePage({
 
       {service.middleSection === "transformations" && <BodyTransformSection />}
 
-      {service.middleSection === "schedule" && service.schedulesByBranch && (
+      {(slug === "gym" || service.middleSection === "schedule") && (
         <ServiceScheduleSection
-          title={service.scheduleTitle || `${service.title} CLASS SCHEDULE`}
+          title={
+            slug === "gym"
+              ? "POWER GYM OPERATING HOURS"
+              : service.scheduleTitle || `${service.title} OPERATING HOURS`
+          }
           schedulesByBranch={service.schedulesByBranch}
         />
       )}

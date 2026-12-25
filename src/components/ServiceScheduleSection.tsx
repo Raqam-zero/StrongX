@@ -8,31 +8,125 @@ import styles from "./ServiceScheduleSection.module.css";
 
 interface ServiceScheduleSectionProps {
   title: string;
-  schedulesByBranch: Record<string, ScheduleSlot[]>;
+  schedulesByBranch?: Record<string, ScheduleSlot[]>;
 }
 
-const BRANCHES = [
-  "New York",
-  "Washington",
-  "California",
-  "Montana",
-  "Arizona",
-  "New Mexico",
-  "Colorado",
-  "Texas",
+interface PowerGymBranchSchedule {
+  name: string;
+  city: string;
+  category?: string;
+  is24Hours: boolean;
+}
+
+const POWER_GYM_BRANCHES: PowerGymBranchSchedule[] = [
+  { name: "Al-Shati Corniche — Dammam", city: "Dammam", category: "Category A", is24Hours: true },
+  { name: "Al-Noor — Dammam", city: "Dammam", category: "Category B+", is24Hours: true },
+  { name: "Al-Khaleej — Dammam", city: "Dammam", category: "Category B", is24Hours: false },
+  { name: "Ibn Khaldun — Dammam", city: "Dammam", is24Hours: false },
+  { name: "Al-Thuqba — Al Khobar", city: "Al Khobar", category: "Category B+", is24Hours: true },
+  { name: "Al-Shweikah — Qatif", city: "Qatif", is24Hours: true },
+  { name: "Al-Hyper, Al-Rashidiyah — Al-Ahsa", city: "Al-Ahsa", is24Hours: true },
+  { name: "Al-Shahabiyah — Al-Ahsa", city: "Al-Ahsa", category: "Category B", is24Hours: true },
+  { name: "Al-Bandariyah — Al-Ahsa", city: "Al-Ahsa", category: "Category B", is24Hours: true },
+  { name: "Eastern Cities & Villages — Al-Ahsa", city: "Al-Ahsa", is24Hours: true },
 ];
 
 const DAYS: Array<keyof ScheduleSlot["classes"]> = [
+  "Saturday",
+  "Sunday",
   "Monday",
   "Tuesday",
   "wednesday",
   "Thursday",
   "Friday",
-  "Saturday",
-  "Sunday",
 ];
 
-function StrongXWatermark({ className }: { className: string }) {
+const DAY_LABELS: Record<keyof ScheduleSlot["classes"], string> = {
+  Saturday: "Saturday",
+  Sunday: "Sunday",
+  Monday: "Monday",
+  Tuesday: "Tuesday",
+  wednesday: "Wednesday",
+  Thursday: "Thursday",
+  Friday: "Friday",
+};
+
+function buildBranchSchedule(branch: PowerGymBranchSchedule): ScheduleSlot[] {
+  if (branch.is24Hours) {
+    return [
+      {
+        timeStart: "00:00",
+        timeEnd: "01:00",
+        classes: {
+          Saturday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          Sunday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          Monday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          Tuesday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          wednesday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          Thursday: { name: "Open 24 Hours", instructor: "Full Gym Access", color: "#efd915" },
+          Friday: { name: "Open Until 1 AM", instructor: "Full Gym Access", color: "#efd915" },
+        },
+      },
+      {
+        timeStart: "01:00",
+        timeEnd: "14:00",
+        classes: {
+          Saturday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          Sunday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          Monday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          Tuesday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          wednesday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          Thursday: { name: "Open 24 Hours", instructor: "Gym · Pool · Recovery", color: "#efd915" },
+          Friday: { name: "Maintenance", instructor: "Closed 1 AM – 2 PM", color: "#ff5c5c" },
+        },
+      },
+      {
+        timeStart: "14:00",
+        timeEnd: "24:00",
+        classes: {
+          Saturday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          Sunday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          Monday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          Tuesday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          wednesday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          Thursday: { name: "Open 24 Hours", instructor: "Gym · Classes · Recovery", color: "#efd915" },
+          Friday: { name: "Open from 2 PM", instructor: "Full Gym Access", color: "#efd915" },
+        },
+      },
+    ];
+  }
+
+  return [
+    {
+      timeStart: "07:00",
+      timeEnd: "14:00",
+      classes: {
+        Saturday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        Sunday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        Monday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        Tuesday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        wednesday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        Thursday: { name: "Open", instructor: "7:00 AM – 12:00 AM", color: "#efd915" },
+        Friday: { name: "Closed", instructor: "Opens 2:00 PM", color: "#ff5c5c" },
+      },
+    },
+    {
+      timeStart: "14:00",
+      timeEnd: "24:00",
+      classes: {
+        Saturday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        Sunday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        Monday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        Tuesday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        wednesday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        Thursday: { name: "Open", instructor: "Full Gym Access", color: "#efd915" },
+        Friday: { name: "Open", instructor: "2:00 PM – 12:00 AM", color: "#efd915" },
+      },
+    },
+  ];
+}
+
+function PowerGymWatermark({ className }: { className: string }) {
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
@@ -46,14 +140,19 @@ function StrongXWatermark({ className }: { className: string }) {
 
 export function ServiceScheduleSection({
   title,
-  schedulesByBranch,
 }: ServiceScheduleSectionProps) {
   const prefersReduced = useReducedMotion();
-  const [selectedBranch, setSelectedBranch] = useState("New York");
+  const [selectedBranchName, setSelectedBranchName] = useState(
+    POWER_GYM_BRANCHES[0].name
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const slots =
-    schedulesByBranch[selectedBranch] || schedulesByBranch["New York"] || [];
+
+  const selectedBranch =
+    POWER_GYM_BRANCHES.find((b) => b.name === selectedBranchName) ??
+    POWER_GYM_BRANCHES[0];
+
+  const slots = buildBranchSchedule(selectedBranch);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -80,10 +179,17 @@ export function ServiceScheduleSection({
         >
           <h2 className={styles.heading}>{title}</h2>
           <p className={styles.dateRange}>
-            <span className={styles.dateMuted}>From </span>
-            <span className={styles.dateBold}>Jun 24, 2024</span>
-            <span className={styles.dateMuted}> to </span>
-            <span className={styles.dateBold}>Jun 30, 2024</span>
+            <span className={styles.dateBold}>
+              {selectedBranch.is24Hours
+                ? "Open 24 Hours"
+                : "Sat–Thu 7:00 AM – 12:00 AM · Fri 2:00 PM – 12:00 AM"}
+            </span>
+            {selectedBranch.is24Hours && (
+              <span className={styles.dateMuted}>
+                {" "}
+                · Closed Friday 1:00 AM to 2:00 PM for maintenance
+              </span>
+            )}
           </p>
 
           <div className={styles.branchRow}>
@@ -96,7 +202,7 @@ export function ServiceScheduleSection({
                 aria-expanded={dropdownOpen}
                 aria-haspopup="listbox"
               >
-                <span>{selectedBranch}</span>
+                <span>{selectedBranch.name}</span>
                 <ChevronDown
                   size={16}
                   className={`${styles.chevron} ${
@@ -111,25 +217,25 @@ export function ServiceScheduleSection({
                   role="listbox"
                   aria-label="Choose branch"
                 >
-                  {BRANCHES.map((branch) => (
+                  {POWER_GYM_BRANCHES.map((branch) => (
                     <li
-                      key={branch}
+                      key={branch.name}
                       role="option"
-                      aria-selected={branch === selectedBranch}
+                      aria-selected={branch.name === selectedBranch.name}
                     >
                       <button
                         type="button"
                         className={`${styles.dropdownItem} ${
-                          branch === selectedBranch
+                          branch.name === selectedBranch.name
                             ? styles.dropdownItemActive
                             : ""
                         }`}
                         onClick={() => {
-                          setSelectedBranch(branch);
+                          setSelectedBranchName(branch.name);
                           setDropdownOpen(false);
                         }}
                       >
-                        {branch}
+                        {branch.name}
                       </button>
                     </li>
                   ))}
@@ -142,7 +248,7 @@ export function ServiceScheduleSection({
         <div className={styles.tableScrollWrap}>
           <div className={styles.tableCard}>
             {/* Large centered Power Gym Watermark */}
-            <StrongXWatermark className={styles.watermark} />
+            <PowerGymWatermark className={styles.watermark} />
 
             <div className={styles.tableGrid}>
               {/* Header Row */}
@@ -150,7 +256,7 @@ export function ServiceScheduleSection({
                 <div className={styles.timeHeaderCell} />
                 {DAYS.map((day) => (
                   <div key={day} className={styles.dayHeaderCell}>
-                    {day}
+                    {DAY_LABELS[day]}
                   </div>
                 ))}
               </div>

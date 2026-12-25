@@ -130,11 +130,18 @@ function springDelay(delay: number) {
 function ServiceColumn({
   service,
   prefersReduced,
+  isHovered,
+  isDimmed,
+  onHoverChange,
+  didDragRef,
 }: {
   service: ServiceItem;
   prefersReduced: boolean | null;
+  isHovered: boolean;
+  isDimmed: boolean;
+  onHoverChange: (id: string | null) => void;
+  didDragRef: React.MutableRefObject<boolean>;
 }) {
-  const [hovered, setHovered] = useState(false);
 
   const renderImage = () => {
     if (service.mobileSrc && service.mobileWidth && service.mobileHeight) {
@@ -165,6 +172,7 @@ function ServiceColumn({
             {...mobileRest}
             srcSet={mobileSrcSet}
             alt={service.label}
+            draggable={false}
             className={styles.image}
             style={{
               objectPosition: service.objectPosition ?? "50% 50%",
@@ -181,6 +189,7 @@ function ServiceColumn({
         width={service.width}
         height={service.height}
         sizes="(min-width: 810px) 20vw, 100vw"
+        draggable={false}
         className={styles.image}
         style={{
           objectPosition: service.objectPosition ?? "50% 50%",
@@ -192,19 +201,31 @@ function ServiceColumn({
   return (
     <motion.div
       id={service.id}
-      className={styles.columnOuter}
+      className={`${styles.columnOuter} ${
+        isDimmed ? styles.columnDimmed : ""
+      } ${isHovered ? styles.columnActive : ""}`}
       initial={prefersReduced ? false : { opacity: 0, y: 104 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={springDelay(service.delay)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => onHoverChange(service.id)}
+      onMouseLeave={() => onHoverChange(null)}
     >
-      <Link href={service.href} className={styles.columnLink}>
+      <Link
+        href={service.href}
+        className={styles.columnLink}
+        draggable={false}
+        onDragStart={(e) => e.preventDefault()}
+        onClick={(e) => {
+          if (didDragRef.current) {
+            e.preventDefault();
+          }
+        }}
+      >
         <motion.div
           className={styles.imageWrap}
-          animate={{ scale: !prefersReduced && hovered ? 1.15 : 1 }}
-          transition={{ duration: 0.5, ease: [0.42, 0, 0.58, 1] }}
+          animate={{ scale: !prefersReduced && isHovered ? 1.1 : 1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {renderImage()}
         </motion.div>
@@ -218,7 +239,10 @@ function ServiceColumn({
 export function OurServices() {
   const prefersReduced = useReducedMotion();
   const [offset, setOffset] = useState(0);
-  const touchStartX = useRef<number | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
   const handlePrev = () => {
     setOffset((prev) => (prev <= 0 ? MAX_OFFSET : prev - 1));
@@ -226,6 +250,27 @@ export function OurServices() {
 
   const handleNext = () => {
     setOffset((prev) => (prev >= MAX_OFFSET ? 0 : prev + 1));
+  };
+
+  const handlePointerStart = (clientX: number) => {
+    dragStartX.current = clientX;
+    didDragRef.current = false;
+    setIsDragging(true);
+  };
+
+  const handlePointerEnd = (clientX: number) => {
+    if (dragStartX.current === null) return;
+    const diff = dragStartX.current - clientX;
+    if (Math.abs(diff) > 36) {
+      didDragRef.current = true;
+      if (diff > 0) handleNext();
+      else handlePrev();
+      window.setTimeout(() => {
+        didDragRef.current = false;
+      }, 150);
+    }
+    dragStartX.current = null;
+    setIsDragging(false);
   };
 
   return (
@@ -258,16 +303,27 @@ export function OurServices() {
       </div>
 
       <div
-        className={styles.carouselViewport}
+        className={`${styles.carouselViewport} ${
+          isDragging ? styles.carouselDragging : ""
+        }`}
+        onDragStart={(e) => e.preventDefault()}
+        onMouseDown={(e) => {
+          if (e.button !== 0) return;
+          handlePointerStart(e.clientX);
+        }}
+        onMouseUp={(e) => handlePointerEnd(e.clientX)}
+        onMouseLeave={() => {
+          dragStartX.current = null;
+          setIsDragging(false);
+          setHoveredId(null);
+        }}
         onTouchStart={(e) => {
-          touchStartX.current = e.touches[0]?.clientX ?? null;
+          const x = e.touches[0]?.clientX;
+          if (x !== undefined) handlePointerStart(x);
         }}
         onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
-          const diff = touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
-          if (diff > 40) handleNext();
-          else if (diff < -40) handlePrev();
-          touchStartX.current = null;
+          const x = e.changedTouches[0]?.clientX;
+          if (x !== undefined) handlePointerEnd(x);
         }}
       >
         <motion.div
@@ -284,6 +340,10 @@ export function OurServices() {
               key={service.id}
               service={service}
               prefersReduced={prefersReduced}
+              isHovered={hoveredId === service.id}
+              isDimmed={hoveredId !== null && hoveredId !== service.id}
+              onHoverChange={setHoveredId}
+              didDragRef={didDragRef}
             />
           ))}
         </motion.div>

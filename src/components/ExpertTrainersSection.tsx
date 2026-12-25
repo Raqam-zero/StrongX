@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -376,18 +378,42 @@ function TrainerCard({
   );
 }
 
-export function ExpertTrainersSection() {
+const ROLE_FILTERS = [
+  "All",
+  "IFBB Pro",
+  "Bodybuilding Champion",
+  "Personal Coach",
+] as const;
+
+type RoleFilter = (typeof ROLE_FILTERS)[number];
+
+interface ExpertTrainersSectionProps {
+  mode?: "preview" | "full";
+}
+
+export function ExpertTrainersSection({
+  mode = "preview",
+}: ExpertTrainersSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.05 });
   const prefersReduced = useReducedMotion();
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [selectedRole, setSelectedRole] = useState<RoleFilter>("All");
 
-  const leftTrainers = TRAINERS.filter((t) => t.column === "left");
-  const rightTrainers = TRAINERS.filter((t) => t.column === "right");
+  const visibleTrainers =
+    mode === "preview"
+      ? TRAINERS.slice(0, 4)
+      : selectedRole === "All"
+      ? TRAINERS
+      : TRAINERS.filter((t) => t.hoverRole === selectedRole);
+
+  const leftTrainers = visibleTrainers.filter((_, idx) => idx % 2 === 0);
+  const rightTrainers = visibleTrainers.filter((_, idx) => idx % 2 === 1);
 
   return (
     <section
       ref={sectionRef}
+      id="trainers"
       className={styles.section}
       data-section="expert-trainers"
       aria-label="Expert trainers"
@@ -421,6 +447,36 @@ export function ExpertTrainersSection() {
         >
           Achieve your fitness goals with our experienced and passionate trainers at Power Gym.
         </motion.p>
+
+        {mode === "full" && (
+          <div className={styles.filterBar} role="tablist" aria-label="Filter trainers by role">
+            {ROLE_FILTERS.map((role) => {
+              const count =
+                role === "All"
+                  ? TRAINERS.length
+                  : TRAINERS.filter((t) => t.hoverRole === role).length;
+              const isActive = selectedRole === role;
+              return (
+                <button
+                  key={role}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`${styles.filterPill} ${
+                    isActive ? styles.filterPillActive : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedRole(role);
+                    setActiveCardId(null);
+                  }}
+                >
+                  <span>{role}</span>
+                  <span className={styles.filterCount}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className={styles.grid}>
@@ -450,6 +506,15 @@ export function ExpertTrainersSection() {
           ))}
         </div>
       </div>
+
+      {mode === "preview" && (
+        <div className={styles.viewAllWrap}>
+          <Link href="/trainers" className={styles.viewAllBtn}>
+            <span>View All {TRAINERS.length} Trainers</span>
+            <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
