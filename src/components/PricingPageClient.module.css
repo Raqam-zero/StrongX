@@ -1,0 +1,739 @@
+.page {
+  width: 100%;
+  background-color: #09090b;
+  color: #ffffff;
+}
+
+/* 1. Fitlee Dramatic Hero Banner with Power Gym Yellow Spotlight */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  background-color: #09090b;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 108px 56px 56px;
+}
+
+.quickNav {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+}
+
+.quickNavLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.quickNavLink:hover,
+.quickNavLinkActive {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+/* Atmospheric Diagonal Yellow Spotlight Beam */
+.heroBeam {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 62% at 62% 24%, rgba(239, 217, 21, 0.34), transparent 72%),
+    radial-gradient(ellipse 42% 52% at 32% 65%, rgba(239, 217, 21, 0.16), transparent 70%);
+}
+
+.heroTitleWrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.heroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-hero);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.heroTitleTop {
+  color: #ffffff;
+}
+
+.heroTitleFade {
+  background: linear-gradient(180deg, rgba(239, 217, 21, 0.92) 0%, rgba(239, 217, 21, 0.28) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroPortraitWrap {
+  position: relative;
+  z-index: 2;
+  width: min(420px, 78vw);
+  height: 430px;
+  margin-top: -36px;
+  margin-bottom: -48px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.heroPortrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: contrast(1.08) saturate(0.92);
+}
+
+.heroPortraitFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0) 40%, #09090b 96%),
+    radial-gradient(circle at 50% 45%, transparent 52%, #09090b 100%);
+}
+
+.heroBottomRow {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heroSubtext {
+  max-width: 390px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.heroCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 4px;
+  background-color: var(--color-yellow);
+  color: #070708;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(239, 217, 21, 0.28);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.heroCtaBtn:hover {
+  background-color: #f7e63c;
+  transform: translateY(-2px);
+}
+
+/* Rolling Text Hover */
+.rollMask {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+
+.rollTrack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rollLine {
+  display: block;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+
+.heroCtaBtn:hover .rollTrack,
+.passCta:hover .rollTrack {
+  transform: translateY(-50%);
+}
+
+/* 2. Plans Section */
+.plansSection {
+  width: 100%;
+  padding: 96px 56px;
+  border-top: 1px solid #222224;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.sectionHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+}
+
+.sectionTitle,
+.sectionTitleLeft {
+  font-family: var(--font-display);
+  font-size: var(--type-section);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.sectionSubtext,
+.sectionSubtextLeft {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.controlsStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.branchRowWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.branchHoursNote {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+.branchHoursNote strong {
+  color: var(--color-yellow);
+}
+
+.pillBtn,
+.branchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background-color: #141416;
+  border: 1px solid #26262a;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.pillBtn:hover,
+.branchBtn:hover {
+  border-color: rgba(239, 217, 21, 0.55);
+  color: #ffffff;
+}
+
+.pillBtnActive,
+.branchBtnActive {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: #070708;
+  font-weight: 800;
+}
+
+.saveTag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(7, 7, 8, 0.16);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.segmentedTabs {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 10px;
+  background-color: #141416;
+  border: 1px solid #26262a;
+  gap: 4px;
+}
+
+.segTab {
+  padding: 10px 22px;
+  border-radius: 7px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.segTabActive {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+/* Fitlee Pass Cards Grid */
+.passesGrid {
+  width: 100%;
+  max-width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.singlePassWrap {
+  width: 100%;
+  max-width: 460px;
+}
+
+.passCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px;
+  border-radius: 12px;
+  background-color: #111114;
+  border: 1px solid #222226;
+  transition: border-color 0.28s ease, transform 0.28s ease, opacity 0.28s ease;
+}
+
+.passCard:hover {
+  border-color: rgba(239, 217, 21, 0.45);
+  transform: translateY(-3px);
+}
+
+.passCardFeatured {
+  border-color: rgba(239, 217, 21, 0.65);
+  background: linear-gradient(180deg, rgba(239, 217, 21, 0.08) 0%, #111114 42%);
+}
+
+.passCardMatched {
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 0 1px var(--color-yellow), 0 18px 42px rgba(239, 217, 21, 0.16);
+}
+
+.passCardDimmed {
+  opacity: 0.42;
+}
+
+.passCardDimmed:hover {
+  opacity: 0.9;
+}
+
+.passTopMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #222226;
+}
+
+.passCode {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.passBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.passBadgeYellow {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+.passHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.passName {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.passSub {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+}
+
+.passList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.passListItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.passCheck {
+  color: var(--color-yellow);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.passFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid #222226;
+}
+
+.passPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.passPriceNum {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 0.9;
+  color: #ffffff;
+}
+
+.passPriceUnit {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.passCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.passCta:hover {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: #070708;
+}
+
+.passCtaYellow {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: #070708;
+}
+
+.passCtaYellow:hover {
+  background-color: #f7e63c;
+}
+
+/* 3. Side by Side Matrix */
+.compareSection {
+  width: 100%;
+  padding: 88px 56px;
+  border-top: 1px solid #222224;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #222226;
+  border-radius: 12px;
+  background-color: #0e0e11;
+}
+
+.compareTable {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compareTable thead th {
+  padding: 20px 24px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-bottom: 1px solid #222226;
+}
+
+.colHighlight {
+  color: var(--color-yellow) !important;
+  background-color: rgba(239, 217, 21, 0.05);
+}
+
+.colHighlightCell {
+  background-color: rgba(239, 217, 21, 0.04);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.compareTable tbody tr {
+  border-bottom: 1px solid #1c1c20;
+}
+
+.compareTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.rowLabel {
+  padding: 18px 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.compareTable tbody td {
+  padding: 18px 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tableCheck {
+  color: var(--color-yellow);
+  display: inline-block;
+}
+
+/* 4. Small Print 3-Column Strip */
+.smallPrintSection {
+  width: 100%;
+  padding: 88px 56px;
+  border-top: 1px solid #222224;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.smallPrintGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #222226;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0e0e11;
+}
+
+.smallPrintCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 32px;
+  border-right: 1px solid #222226;
+}
+
+.smallPrintCard:last-child {
+  border-right: none;
+}
+
+.smallPrintNum {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--color-yellow);
+}
+
+.smallPrintTitle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.smallPrintDesc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+@media (max-width: 1040px) {
+  .quickNav {
+    display: none;
+  }
+
+  .passesGrid,
+  .smallPrintGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .smallPrintCard {
+    border-right: none;
+    border-bottom: 1px solid #222226;
+  }
+
+  .smallPrintCard:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 92px 24px 44px;
+  }
+
+  .heroBottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plansSection,
+  .compareSection,
+  .smallPrintSection {
+    padding: 64px 24px;
+  }
+}

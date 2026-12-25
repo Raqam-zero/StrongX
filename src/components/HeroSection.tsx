@@ -10,7 +10,7 @@ import styles from "./HeroSection.module.css";
 
 const QUICK_NAV_LINKS = [
   { label: "Services", href: "#our-services" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Trainers", href: "/trainers" },
   { label: "Branches", href: "#branches" },
   { label: "About", href: "/about-us" },

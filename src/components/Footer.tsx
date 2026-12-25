@@ -12,7 +12,7 @@ const EXPLORE_LINKS = [
   { label: "Gym", href: "/gym" },
   { label: "About", href: "/about-us" },
   { label: "Trainers", href: "/trainers" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Branches", href: "/#branches" },
   { label: "Contact", href: "/contact-us" },
 ];
