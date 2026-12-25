@@ -160,7 +160,8 @@
   transform: translate(-50%, -50%);
   width: 580px;
   height: 500px;
-  color: rgba(239, 217, 21, 0.055);
+  opacity: 0.055;
+  object-fit: contain;
   pointer-events: none;
   z-index: 0;
 }
