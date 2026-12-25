@@ -55,12 +55,12 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "amelia-rose",
-    verticalRole: "Yoga Trainer",
+    verticalRole: "Aerobics Trainer",
     verticalName: "Amelia Rose",
     hoverName: "amelia rose",
-    hoverRole: "Yoga Trainer",
+    hoverRole: "Aerobics Trainer",
     hoverBio:
-      "Maya Rose is a yoga teacher with 8 years of experience, holds a C-IYTY certification, and has taught hundreds of yoga classes at Power Gym.",
+      "Maya Rose is an aerobics instructor with 8 years of experience, holds a certified group fitness credential, and has taught hundreds of aerobics & Swedish classes at Power Gym.",
     image: {
       src: "/images/BkUA7IDTw1F9XeejipAbrAOqMU.jpg",
       width: 928,
@@ -74,12 +74,12 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "william-garcia",
-    verticalRole: "Kickfit Trainer",
+    verticalRole: "CrossFit Trainer",
     verticalName: "William Garcia",
     hoverName: "omma amir",
-    hoverRole: "Kickfit Trainer",
+    hoverRole: "CrossFit Trainer",
     hoverBio:
-      "Omma Amir is a kickfit instructor with over 10 years of experience, ISSA-CPT certified, and has successfully trained thousands of students.",
+      "Omma Amir is a CrossFit & functional training instructor with over 10 years of experience, ISSA-CPT certified, and has successfully trained thousands of students.",
     image: {
       src: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
       width: 2000,
@@ -93,12 +93,12 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "evelyn-clarke",
-    verticalRole: "Group-X Trainer",
+    verticalRole: "Group X Trainer",
     verticalName: "Evelyn Clarke",
     hoverName: "EVELYN CLARKE",
-    hoverRole: "Group-X Trainer",
+    hoverRole: "Group X Trainer",
     hoverBio:
-      "Evelyn Clarke is a Group-X instructor with over 8 years of experience, holds a Les Mills Master Trainer certification, and has taught thousands of Group-X classes in various formats.",
+      "Evelyn Clarke is a Group X instructor with over 8 years of experience, holds a Les Mills Master Trainer certification, and has taught thousands of Group X classes in various formats.",
     image: {
       src: "/images/jzrHysSekMuteP7XfXiBXwbPvBI.png",
       width: 1652,

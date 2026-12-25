@@ -14,9 +14,9 @@ interface HeaderProps {
 
 const SERVICE_ITEMS = [
   { label: "Gym", href: "/gym" },
-  { label: "Yoga", href: "/yoga" },
-  { label: "Kickfit", href: "/kickfit" },
-  { label: "Group-X", href: "/group-x" },
+  { label: "Aerobics", href: "/yoga" },
+  { label: "CrossFit", href: "/kickfit" },
+  { label: "Group X", href: "/group-x" },
   { label: "Swimming", href: "/swimming" },
 ];
 

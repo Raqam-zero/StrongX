@@ -20,6 +20,7 @@ interface ServiceItem {
   delay: number;
 }
 
+// TODO: Replace service images with real Power Gym photos in /public/images/powergym/
 const SERVICES: ServiceItem[] = [
   {
     id: "service-gym",
@@ -36,7 +37,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "service-yoga",
-    label: "YOGA",
+    label: "AEROBICS",
     href: "/yoga",
     src: "/images/LqURARtPkDasnz8xNZRw6V7LVc.png",
     width: 989,
@@ -46,7 +47,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "service-kickfit",
-    label: "KICKFIT",
+    label: "CROSSFIT",
     href: "/kickfit",
     src: "/images/ZiSz1ONCwWlZSSTVgpW4sZm1hI.png",
     width: 714,
@@ -56,7 +57,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "service-group-x",
-    label: "GROUP-X",
+    label: "GROUP X",
     href: "/group-x",
     src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
     width: 836,

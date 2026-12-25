@@ -4,7 +4,21 @@ import React, { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import styles from "./DoubleTicker.module.css";
 
-const ITEMS = ["GYM", "YOGA", "KICKFIT", "GROUP-X", "SWIMMING"];
+const ITEMS = [
+  "GYM",
+  "AEROBICS",
+  "CROSSFIT",
+  "GROUP X",
+  "SWIMMING",
+  "CARDIO",
+  "JACUZZI",
+  "STEAM & SAUNA",
+  "MASSAGE",
+  "INBODY",
+  "NUTRITION",
+  "COACHING",
+  "CHAMPIONSHIPS",
+];
 
 function TickerSequence() {
   return (
@@ -42,7 +56,7 @@ function RibbonTrack({ direction }: { direction: "left" | "right" }) {
         x: {
           repeat: Infinity,
           repeatType: "loop",
-          duration: 28,
+          duration: 48,
           ease: "linear",
         },
       }}

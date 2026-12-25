@@ -7,7 +7,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./TrialSignupSection.module.css";
 
-const SERVICES = ["Gym", "Yoga", "Kickfit", "Group-X", "Swimming"] as const;
+const SERVICES = ["Gym", "Aerobics", "CrossFit", "Group X", "Swimming"] as const;
 const BRANCHES = [
   "New York",
   "Washington",

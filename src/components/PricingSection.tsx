@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import styles from "./PricingSection.module.css";
 
-export type PricingService = "Gym" | "Yoga" | "Kickfit" | "Group-X" | "Swimming";
+export type PricingService = "Gym" | "Aerobics" | "CrossFit" | "Group X" | "Swimming";
 
 interface ServicePricing {
   label: string;
@@ -29,20 +29,20 @@ const SERVICE_PRICING: Record<PricingService, ServicePricing> = {
       "Use the locker",
     ],
   },
-  Yoga: {
-    label: "YOGA",
+  Aerobics: {
+    label: "AEROBICS",
     annualPrice: 20,
     monthlyPrice: 25,
     personalTrainerPrice: 18,
     features: [
-      "Take Yoga classes",
+      "Take Aerobics classes",
       "Use steam room",
       "Use the shower",
       "Use the locker",
     ],
   },
-  Kickfit: {
-    label: "KICKFIT",
+  CrossFit: {
+    label: "CROSSFIT",
     annualPrice: 24,
     monthlyPrice: 30,
     personalTrainerPrice: 16,
@@ -53,13 +53,13 @@ const SERVICE_PRICING: Record<PricingService, ServicePricing> = {
       "Use the locker",
     ],
   },
-  "Group-X": {
-    label: "GROUP-X",
+  "Group X": {
+    label: "GROUP X",
     annualPrice: 16,
     monthlyPrice: 20,
     personalTrainerPrice: 20,
     features: [
-      "Take Group-X classes",
+      "Take Group X classes",
       "Use steam room",
       "Use the shower",
       "Use the locker",
@@ -82,8 +82,8 @@ const SERVICE_PRICING: Record<PricingService, ServicePricing> = {
 const FULL_SERVICES_FEATURES = [
   "Use the gym equipment",
   "Use the swimming pool",
-  "Take Group-X classes",
-  "Take Yoga classes",
+  "Take Group X classes",
+  "Take Aerobics classes",
   "Use steam room",
   "Use the shower",
   "Use the locker",
@@ -99,9 +99,9 @@ const PERSONAL_TRAINER_FEATURES = [
 
 const SERVICES_ORDER: PricingService[] = [
   "Gym",
-  "Yoga",
-  "Kickfit",
-  "Group-X",
+  "Aerobics",
+  "CrossFit",
+  "Group X",
   "Swimming",
 ];
 

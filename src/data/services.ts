@@ -3800,76 +3800,76 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     faqs: SERVICE_FAQS["yoga"],
     schedulesByBranch: YOGA_SCHEDULES_BY_BRANCH,
     slug: "yoga",
-    title: "YOGA",
+    title: "AEROBICS",
     heroImage: "/images/MVepaKBwhGM7GZtdO6F0pv4pMrA.png",
-    introHeading: "WHAT IS THE YOGA?",
+    introHeading: "WHAT IS AEROBICS?",
     introDescription:
-      "Yoga is an ancient practice that combines physical postures, breathing exercises, and meditation for physical and mental well-being.",
+      "Swedish & Aerobics classes combine rhythmic cardio movements, bodyweight conditioning, and structured group routines to boost stamina, flexibility, and overall fitness.",
     carouselImages: [
       "/images/g6miVJN8rT1ZehSYPVkuGNXTck.png",
       "/images/MVepaKBwhGM7GZtdO6F0pv4pMrA.png",
       "/images/4odJZo6iCrmGJkDTwL6UllQ4c0U.png",
     ],
-    pillarsHeading: "WE PROVIDE THE BEST YOGA SERVICES FOR YOU",
+    pillarsHeading: "WE PROVIDE THE BEST AEROBICS SERVICES FOR YOU",
     pillars: [
-      "Modern and well-equipped facilities.",
-      "Professional and dedicated team of instructors.",
-      "Diverse and inclusive class schedule.",
+      "Modern and well-equipped studio facilities.",
+      "Professional and dedicated team of coaches.",
+      "Diverse and structured Swedish & aerobics class schedule.",
     ],
-    areasHeading: "YOGA CLASSES",
+    areasHeading: "AEROBICS & SWEDISH CLASSES",
     areasSubtext:
-      "We offer 6 popular Yoga classes to provide our customers with a wide range of options.",
+      "We offer structured Swedish & Aerobics sessions designed for endurance, mobility, and conditioning.",
     areasBgImage: "/images/qaevAzreUmx2spUV3KIGZ1ipaG4.png",
     areas: [
       {
-        title: "HATHA YOGA",
+        title: "SWEDISH FITNESS",
         description:
-          "Basic and most popular type of yoga, focusing on yoga postures (asanas) and breathing exercises (pranayama). Suitable for everyone at all levels, from beginners to experienced practitioners.",
+          "Classic Swedish group exercises focusing on full-body conditioning, posture, flexibility, and muscular endurance for all fitness levels.",
         image: "/images/rzfR5rJLf14IqbbtKiy7T4Rc.jpg",
         column: "left",
       },
       {
-        title: "VINYASA YOGA",
+        title: "HIGH-ENERGY AEROBICS",
         description:
-          "Links yoga postures together in a flowing sequence with the breath, creating a continuous flow of movement. Requires more strength and stamina than Hatha yoga, but also offers many health benefits, including increased strength, flexibility, and endurance.",
+          "Upbeat rhythmic cardio sessions that elevate heart rate, burn calories, and improve cardiovascular stamina.",
         image: "/images/00iSBtJKDnHBSnIwlPqO9Fv8Hg0.png",
         column: "right",
       },
       {
-        title: "ASHTANGA YOGA",
+        title: "CORE & MOBILITY",
         description:
-          "Has a fixed sequence of yoga postures that are performed in a specific order. Requires high levels of discipline and focus, but also offers many health benefits, including increased strength, flexibility, and endurance.",
+          "Targeted core stability and joint mobility drills that strengthen your midsection and support heavy gym training.",
         image: "/images/nyROXNQPZ267wFUx1rxHurQREec.png",
         column: "left",
       },
       {
-        title: "YIN YOGA",
+        title: "STEP AEROBICS",
         description:
-          "Focuses on passively stretching the muscles and connective tissues for long periods of time. Helps to relax the muscles, improve flexibility, and reduce stress.",
+          "Dynamic step-platform routines designed to build lower-body power, coordination, and aerobic conditioning.",
         image: "/images/wbFElAcmzzKBFCFT3UsGTNWzU.jpg",
         column: "right",
       },
       {
-        title: "BIKRAM YOGA",
+        title: "FAT-BURN CONDITIONING",
         description:
-          'Bikram Yoga, also known as "Hot Yoga," is a sequence of 26 postures and 2 breathing exercises performed in a high-temperature room (around 40°C). It helps the body detoxify and enhances flexibility.',
+          "Interval-based bodyweight and light-resistance circuits aimed at maximizing calorie burn and metabolic conditioning.",
         image: "/images/iVlhwcermyGyXfOgUCuaxZx4.png",
         column: "left",
       },
       {
-        title: "PRENATAL YOGA",
+        title: "RECOVERY & STRETCHING",
         description:
-          "Designed specifically for pregnant women. Helps to ease pregnancy symptoms, improve posture, and prepare for childbirth.",
+          "Guided post-workout stretching and mobility sessions to ease muscle tightness and accelerate recovery.",
         image: "/images/oGkqtb4KD1KSFXTHjuFrabLYk.png",
         column: "right",
       },
     ],
-    benefitsHeadingLines: ["UNLEASH YOUR", "INNER POWER"],
+    benefitsHeadingLines: ["UNLEASH YOUR", "STAMINA & ENERGY"],
     benefitsBgImage: "/images/qaevAzreUmx2spUV3KIGZ1ipaG4.png",
     benefits: [
-      "Enhanced Well-being: Yoga promotes overall physical and mental well-being.",
-      "Mindfulness Boost: Yoga cultivates self-awareness and mindfulness.",
-      "Healthy Lifestyle: Yoga encourages a healthier lifestyle.",
+      "Cardiovascular Endurance: Swedish & aerobics sessions boost heart health and stamina.",
+      "Fat Loss & Conditioning: High-energy group routines support steady calorie burn.",
+      "Active Recovery: Improves flexibility, coordination, and daily energy levels.",
     ],
     benefitsSlides: [
       "/images/MyI7cYNf4h3jDyEaa3KiTelyiZg.jpg",
@@ -3877,7 +3877,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "/images/PWtLuxfAysEOJCXHn0JsAEe9rC8.jpg",
     ],
     middleSection: "schedule",
-    scheduleTitle: "YOGA CLASS SCHEDULE",
+    scheduleTitle: "AEROBICS CLASS SCHEDULE",
     scheduleSlots: YOGA_SCHEDULE,
   },
   kickfit: {
@@ -3885,76 +3885,76 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     trialBgImage: "/images/AtsurXOyzElMbwhKYyWPSXWopFg.png",
     faqs: SERVICE_FAQS["kickfit"],
     slug: "kickfit",
-    title: "KICKFIT",
+    title: "CROSSFIT",
     heroImage: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
-    introHeading: "WHAT IS THE KICKFIT?",
+    introHeading: "WHAT IS CROSSFIT?",
     introDescription:
-      "Kickfit is a fitness program that combines elements of kickboxing with traditional fitness exercises to provide a full-body workout, enhancing both cardiovascular endurance and muscular strength.",
+      "CrossFit & functional training at Power Gym combines high-intensity varied movements, strength conditioning, and athletic drills to build total-body power and endurance.",
     carouselImages: [
       "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
       "/images/Mp72wOQ2oJtrXYKNvH9Ltrsk.jpg",
       "/images/APJP7Uz2JSRiFl4pV65gsq6OZDQ.jpg",
     ],
-    pillarsHeading: "WE PROVIDE THE BEST KICKFIT SERVICE FOR YOU",
+    pillarsHeading: "WE PROVIDE THE BEST CROSSFIT SERVICE FOR YOU",
     pillars: [
-      "Professional and experienced team of instructors",
-      "State-of-the-art facilities and amenities",
-      "Diverse and professional training programs",
+      "Professional and experienced team of coaches",
+      "Dedicated functional training zone and equipment",
+      "Structured strength & conditioning programs",
     ],
-    areasHeading: "DIVERSE EXERCISES FOR STUDENTS",
+    areasHeading: "FUNCTIONAL & CROSSFIT TRAINING",
     areasSubtext:
-      "We offer a variety of kickfit exercises for students such as: Shadow Boxing, Pad Work, Bag Work, Technique Drills, Sparring, Self-Defense Techniques.",
+      "Explore high-intensity functional zones designed for power, speed, agility, and muscular endurance.",
     areasBgImage: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
     areas: [
       {
-        title: "SHADOW BOXING",
+        title: "STRENGTH & BARBELLS",
         description:
-          "In Kickfit, shadow boxing trains punches, kicks, and dodges solo, refining technique and movement. It improves flexibility, reflexes, and stamina.",
+          "Compound barbell lifts and progressive overload drills to build raw strength, power, and athletic stability.",
         image: "/images/92E3TxU1uHDLd3buZZjnI8VcxU.png",
         column: "left",
       },
       {
-        title: "PAD WORK",
+        title: "KETTLEBELL & DUMBBELL",
         description:
-          "In kickfit, pad work involves punches and kicks on pads held by a partner to improve accuracy, power, speed, and reflexes.",
+          "Explosive kettlebell swings, presses, and functional dumbbell circuits for grip strength and total-body power.",
         image: "/images/dilLxujIyWQ1tUdr0rKeLK2XJ3s.png",
         column: "right",
       },
       {
-        title: "BAG WORK",
+        title: "BATTLE ROPES & SLED",
         description:
-          "Kickfit uses bag work (hitting a heavy bag) to train punches and kicks. This improves strength, technique, and stamina for kickboxing. It's essential for building power and endurance.",
+          "High-output battle rope intervals and sled pushes engineered to push anaerobic capacity and conditioning.",
         image: "/images/JFa7Bk80h1N0qOiGMwIsIJzkqo.png",
         column: "left",
       },
       {
-        title: "TECHNIQUE DRILLS",
+        title: "PLYOMETRICS & AGILITY",
         description:
-          "Kickfit technique drills: Master punches, kicks, defense, and footwork. Become faster, more precise, and agile under expert guidance. Improve your fighting ability and self-defense skills.",
+          "Box jumps, agility ladders, and explosive bodyweight drills that sharpen speed, balance, and coordination.",
         image: "/images/NF5kyWysboKBvLLt1MPad5wjTEk.png",
         column: "right",
       },
       {
-        title: "SPARRING",
+        title: "METCON CIRCUITS",
         description:
-          "Kickfit sparring puts your honed techniques to the test in a controlled fight simulation, refining your reflexes, timing, and fighting strategy.",
+          "Timed metabolic conditioning workouts combining cardio bursts and functional strength movements.",
         image: "/images/NFPoBmn9tbELZrJPpQLLq5YefY.png",
         column: "left",
       },
       {
-        title: "SELF-DEFENSE TECHNIQUES",
+        title: "ENDURANCE & ROWING",
         description:
-          "Kickfit incorporates self-defense techniques through drills that refine punches, kicks, and footwork, enhancing your ability to react and defend yourself.",
+          "High-intensity ergometer rowing, assault bike, and sustained conditioning intervals for peak stamina.",
         image: "/images/ZILPQ8EZESxIKJRAzxjwgjHrqwU.png",
         column: "right",
       },
     ],
-    benefitsHeadingLines: ["DISCOVER YOUR", "HIDDEN STRENGTH"],
+    benefitsHeadingLines: ["DISCOVER YOUR", "FUNCTIONAL POWER"],
     benefitsBgImage: "/images/izm3GnZH4Yy4STpzJ3DrYVmJ2I.jpg",
     benefits: [
-      "Enhanced Overall Health: Boosts strength, flexibility, and endurance.",
-      "Stress Reduction: Relieves stress and improves mood.",
-      "Self-defense Skills Development: Learn kickboxing techniques for self-protection.",
+      "Total-Body Strength: Builds functional power, speed, and athletic endurance.",
+      "High Calorie Burn: Intense conditioning circuits accelerate fat loss and fitness.",
+      "Coach Guidance: Structured programming tailored to your training level.",
     ],
     benefitsSlides: [
       "/images/sJQAYASfotwZA1fZScF9rI0Vd0.jpeg",
@@ -3969,76 +3969,76 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     faqs: SERVICE_FAQS["group-x"],
     schedulesByBranch: GROUPX_SCHEDULES_BY_BRANCH,
     slug: "group-x",
-    title: "GROUP-X",
+    title: "GROUP X",
     heroImage: "/images/WaKyeXJdbYuQYdYhrx7qohkC8.jpg",
-    introHeading: "WHAT IS THE GROUP-X?",
+    introHeading: "WHAT IS GROUP X?",
     introDescription:
-      "Group X is a diverse group fitness program that utilizes upbeat music and expert instructor guidance to assist you in achieving your health objectives.",
+      "Group X brings members together for high-energy group classes, spinning, and coach-led conditioning sessions designed to keep motivation high.",
     carouselImages: [
       "/images/4MjkeIda0M9QTlXJDd0bLPxdio.png",
       "/images/oq0qsD3XgiiVO7CuTQdGPgN2pQ.jpg",
       "/images/tPwLBM9InE21A02iH6qGPQahPM.png",
     ],
-    pillarsHeading: "WE PROVIDE THE BEST GROUP-X SERVICES FOR YOU",
+    pillarsHeading: "WE PROVIDE THE BEST GROUP X SERVICES FOR YOU",
     pillars: [
-      "Modern and well-equipped facilities",
-      "Professional and energetic team of instructors",
-      "Diverse and effective training programs",
+      "Modern and well-equipped group studios",
+      "Professional and energetic team of coaches",
+      "Diverse group classes & spinning programs",
     ],
-    areasHeading: "DIVERSE EXERCISES FOR STUDENTS",
+    areasHeading: "GROUP CLASSES & SPINNING",
     areasSubtext:
-      "We offer a variety of Group-X classes for students such as: Body Combat, Sh'Bam, CXWORX, BodyPump, Zumba, and Les Mills Grit.",
+      "Join energetic group workouts including spinning, conditioning circuits, core training, and endurance sessions.",
     areasBgImage: "/images/seaMeiBK4L209SvmfHiBWQ6Sk0s.jpg",
     areas: [
       {
-        title: "BODY COMBAT",
+        title: "SPINNING",
         description:
-          "BODYCOMBAT is a high-energy martial arts-inspired cardio workout that is totally non-contact. This exhilarating 55-minute class is easy to follow and suitable for all fitness levels.",
+          "High-energy indoor cycling classes driven by music and resistance intervals for intense leg strength and cardio.",
         image: "/images/crzi7IRj0oTkdGkUmnYqZIOoaM8.jpg",
         column: "left",
       },
       {
-        title: "SH'BAM",
+        title: "GROUP CONDITIONING",
         description:
-          "Sh'Bam is a fun and energetic dance fitness class where you can lose yourself in the music and groove to simple, easy-to-follow moves.",
+          "Team-based conditioning workouts combining strength and cardio stations for maximum motivation.",
         image: "/images/oq0qsD3XgiiVO7CuTQdGPgN2pQ.jpg",
         column: "right",
       },
       {
-        title: "CXWORX",
+        title: "CORE BLAST",
         description:
-          "CXWORX is a high-energy core and functional training class that strengthens your muscles, improves posture, and boosts your overall fitness.",
+          "Focused abdominal and lower-back group training to strengthen your core and improve lifting posture.",
         image: "/images/WaKyeXJdbYuQYdYhrx7qohkC8.jpg",
         column: "left",
       },
       {
-        title: "BODYPUMP",
+        title: "STRENGTH CIRCUIT",
         description:
-          "BodyPump is a barbell class that uses choreographed movements and music to sculpt and tone your entire body.",
+          "Coach-led barbell and dumbbell group circuits to tone muscles and build muscular endurance.",
         image: "/images/tsaBMg9KZgULPVL6lcOo6ZXBHg.png",
         column: "right",
       },
       {
-        title: "ZUMBA",
+        title: "CARDIO HIIT",
         description:
-          "Zumba is a high-energy dance fitness class that combines Latin rhythms and easy-to-follow choreography for a fun and calorie-burning workout.",
+          "High-intensity interval training sessions alternating explosive effort with active recovery.",
         image: "/images/JcFTcncIRASyDYp5cRH17yHr11I.jpg",
         column: "left",
       },
       {
-        title: "LES MILLS GRIT",
+        title: "ATHLETIC FLOW",
         description:
-          "LES MILLS GRIT is a high-intensity interval training (HIIT) program that alternates between bursts of intense exercise and periods of active recovery.",
+          "Dynamic group mobility and endurance sessions built to complement heavy bodybuilding workouts.",
         image: "/images/4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg",
         column: "right",
       },
     ],
-    benefitsHeadingLines: ["GET IN SHAPE,", "HAVE A BLAST"],
+    benefitsHeadingLines: ["GET IN SHAPE,", "TRAIN TOGETHER"],
     benefitsBgImage: "/images/jtX6f71t25WQMESDZitK5jvhfys.jpg",
     benefits: [
-      "Enhances fitness, endurance, and flexibility through diverse exercises",
-      "Working out in a group provides motivation, excitement, and opportunities to make friends.",
-      "Exercise helps relieve stress and improve mental well-being.",
+      "Enhances fitness, endurance, and stamina through structured group workouts.",
+      "Training in a group provides motivation, energy, and championship spirit.",
+      "Consistent coach-led sessions help you hit your fitness goals faster.",
     ],
     benefitsSlides: [
       "/images/i4dObY2xJ7rd8DMTYTS2BKyG08.png",
@@ -4046,7 +4046,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "/images/4pG0eHB74QC4SWpdvD1Fh2HSMY.png",
     ],
     middleSection: "schedule",
-    scheduleTitle: "GROUP-X CLASS SCHEDULE",
+    scheduleTitle: "GROUP X CLASS SCHEDULE",
     scheduleSlots: GROUPX_SCHEDULE,
   },
   swimming: {
