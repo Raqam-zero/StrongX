@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { GymBarScrollbar } from "./GymBarScrollbar";
 import styles from "./AllBranchesSection.module.css";
 
 interface BranchItem {
@@ -179,7 +178,6 @@ function PinIcon() {
 
 export function AllBranchesSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const branchListRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(BRANCHES[0].id);
@@ -237,10 +235,9 @@ export function AllBranchesSection() {
         transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.3 }}
       >
         <div className={styles.panel}>
-          {/* Left: Scrollable branch cards + Gym Barbell Scrollbar */}
+          {/* Left: Scrollable branch cards */}
           <div className={styles.branchListOuter}>
             <div
-              ref={branchListRef}
               className={styles.branchList}
               role="listbox"
               aria-label="Power Gym locations"
@@ -305,7 +302,6 @@ export function AllBranchesSection() {
                 );
               })}
             </div>
-            <GymBarScrollbar containerRef={branchListRef} variant="contained" />
           </div>
 
           {/* Right: Dark-styled Google Map + instant Directions bar */}

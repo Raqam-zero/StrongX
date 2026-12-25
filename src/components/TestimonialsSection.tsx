@@ -26,9 +26,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "One of the best gyms in Dammam. Excellent, available equipment, pools, cleanliness and great treatment from the staff and coaches. I recommend this gym.",
     image: {
-      src: "/images/powergym/trainers/01-hassan-alqaisoom-cover.jpg",
-      width: 1408,
-      height: 1760,
+      src: "/images/powergym/members/01-shemagh.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -38,9 +39,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "A complete gym with lots of varied equipment, pool, jacuzzi and steam. I joined two years ago and still haven't found a better place, especially after the renovations.",
     image: {
-      src: "/images/powergym/trainers/02-abdullah-buhaleem-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/02-gym-tee.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -50,9 +52,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "A great gym in terms of equipment and how the trainers and reception staff treat you. I strongly recommend it.",
     image: {
-      src: "/images/powergym/trainers/03-ali-abu-almakarem-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/03-ghutra.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -62,9 +65,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "The best gym you can join. The place is spacious, everything is clean, and the equipment is constantly being renewed.",
     image: {
-      src: "/images/powergym/trainers/04-meshaal-alhassan-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/04-casual.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -74,9 +78,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "A complete place with all the equipment, pool, jacuzzi, steam, and coaches beside you 24 hours. Best of all, the gym is open 24 hours.",
     image: {
-      src: "/images/powergym/trainers/05-mohamed-albagshi-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/05-hoodie.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -86,9 +91,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "A very special experience. Modern, varied equipment, cooperative trainers who care about details, excellent cleanliness and a motivating atmosphere.",
     image: {
-      src: "/images/powergym/trainers/06-abdullah-alboali-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/06-glasses.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -98,9 +104,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "An excellent gym. Lots of equipment, high cleanliness, large space and great prices, especially the annual membership offers.",
     image: {
-      src: "/images/powergym/trainers/07-baqer-alhassan-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/07-mature-shemagh.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -110,9 +117,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "An excellent gym, I recommend it to everyone. Lots of equipment and great coaches. In two months I lost weight, got fitter and my belly disappeared. Thank you, Power Gym.",
     image: {
-      src: "/images/powergym/trainers/08-yousef-alnuaimi-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/08-gym-bag.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -122,9 +130,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "An exceptional experience. The gym is huge with a great variety of machines for the same muscle. Excellent, clean facilities with pool, hot and cold jacuzzi and steam room.",
     image: {
-      src: "/images/powergym/trainers/09-akram-buarish-cover.jpg",
-      width: 1152,
-      height: 2096,
+      src: "/images/powergym/members/09-dark-thobe.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
   {
@@ -134,9 +143,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "A professional-level sports club, trainers at the highest level of commitment and guidance, and the cleanliness is outstanding.",
     image: {
-      src: "/images/powergym/carousel/slide-2.jpg",
-      width: 2000,
-      height: 1125,
+      src: "/images/powergym/members/10-athletic-young.jpg",
+      width: 896,
+      height: 1152,
+      objectPosition: "50% 20%",
     },
   },
 ];
