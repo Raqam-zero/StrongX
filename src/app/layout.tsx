@@ -1,8 +1,28 @@
 import type { Metadata } from "next";
-import { Unbounded, Roboto } from "next/font/google";
+import {
+  Alexandria,
+  IBM_Plex_Sans_Arabic,
+  Unbounded,
+  Roboto,
+} from "next/font/google";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
+
+const alexandria = Alexandria({
+  variable: "--font-alexandria",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-ibm-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 const unbounded = Unbounded({
   variable: "--font-unbounded",
@@ -23,23 +43,27 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Power Gym | صالات القوة الرياضية",
-    template: "%s | Power Gym",
+    default: "صالات القوة الرياضية | Power Gym",
+    template: "%s | صالات القوة الرياضية",
   },
   description:
-    "Power Gym — صالات القوة الرياضية. World-class fitness halls, bodybuilding equipment, swimming pool, recovery facilities, and group classes.",
+    "صالات القوة الرياضية (Power Gym) — 10 فروع في المنطقة الشرقية بالمملكة العربية السعودية. صالات حديد ولياقة عالمية، مسبح، جاكوزي حار وبارد، بخار، كروس فت، وحصص جماعية على مدار 24 ساعة.",
   icons: {
     icon: [
-      { url: "/images/powergym/favicon.png", type: "image/png", sizes: "512x512" },
+      {
+        url: "/images/powergym/favicon.png",
+        type: "image/png",
+        sizes: "512x512",
+      },
     ],
     shortcut: "/images/powergym/favicon.png",
     apple: "/images/powergym/apple-icon.png",
   },
   openGraph: {
-    siteName: "Power Gym",
-    title: "Power Gym | صالات القوة الرياضية",
+    siteName: "صالات القوة الرياضية | Power Gym",
+    title: "صالات القوة الرياضية | Power Gym",
     description:
-      "Power Gym — صالات القوة الرياضية. World-class fitness halls, bodybuilding equipment, swimming pool, recovery facilities, and group classes.",
+      "صالات القوة الرياضية — 10 فروع في الدمام والخبر والقطيف والأحساء. أحدث الأجهزة الرياضية، مسبح، جاكوزي، بخار، كروس فت، ومدربون معتمدون.",
     images: ["/images/powergym/logo-yellow.png"],
   },
 };
@@ -47,13 +71,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${unbounded.variable} ${roboto.variable}`}
+      lang="ar"
+      dir="rtl"
+      suppressHydrationWarning
+      className={`${alexandria.variable} ${ibmArabic.variable} ${unbounded.variable} ${roboto.variable}`}
     >
       <body>
-        <ViewportFrame />
-        <FloatingUtilities />
-        {children}
+        <LanguageProvider>
+          <ViewportFrame />
+          <FloatingUtilities />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

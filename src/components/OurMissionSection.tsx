@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { HeartPulse, UserCheck } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./OurMissionSection.module.css";
 
 function CommunityInstagramIcon() {
@@ -44,16 +45,19 @@ const MISSION_PILLARS = [
     id: "wellbeing",
     icon: HeartPulse,
     text: "Empowering a life of physical and mental well-being",
+    textAr: "تمكين أسلوب حياة صحي يجمع بين القوة البدنية والصفاء الذهني",
   },
   {
     id: "guidance",
     icon: UserCheck,
     text: "Personalized training programs with expert guidance",
+    textAr: "برامج تدريبية وغذائية مخصصة بإشراف نخبة من المدربين الخبراء",
   },
   {
     id: "community",
     icon: CommunityInstagramIcon,
     text: "Thriving online communities foster individual empowerment",
+    textAr: "مجتمع رياضي محفّز يدعم التطور المستمر لجميع الأعضاء",
   },
 ];
 
@@ -65,6 +69,7 @@ const SLIDE_SPRING = {
 };
 
 export function OurMissionSection() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -101,16 +106,19 @@ export function OurMissionSection() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 id="our-mission-heading" className={styles.heading}>
-              OUR MISSION
+              {t("رسالتنا", "OUR MISSION")}
             </h2>
             <p className={styles.paragraph}>
-              We believe that fitness is the foundation for a healthy and happy
-              life.
+              {t(
+                "نؤمن بأن اللياقة البدنية هي الأساس لحياة صحية مليئة بالنشاط والحيوية.",
+                "We believe that fitness is the foundation for a healthy and happy life."
+              )}
             </p>
             <p className={styles.paragraph}>
-              Our mission is to help people of all fitness levels achieve their
-              goals through personalized training programs, expert guidance, and
-              a supportive community.
+              {t(
+                "رسالتنا في صالات القوة الرياضية هي مساعدة جميع المستويات على تحقيق أهدافهم عبر برامج تدريبية متكاملة، إشراف احترافي، ومرافق عالمية.",
+                "Our mission is to help people of all fitness levels achieve their goals through personalized training programs, expert guidance, and a supportive community."
+              )}
             </p>
           </motion.div>
 
@@ -180,7 +188,9 @@ export function OurMissionSection() {
                 <div className={styles.iconBox} aria-hidden="true">
                   <IconComponent size={24} strokeWidth={1.75} />
                 </div>
-                <p className={styles.pillarText}>{pillar.text}</p>
+                <p className={styles.pillarText}>
+                  {isAr ? pillar.textAr : pillar.text}
+                </p>
               </div>
             );
           })}

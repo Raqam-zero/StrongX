@@ -2,9 +2,10 @@
 
 import React, { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./DoubleTicker.module.css";
 
-const ITEMS = [
+const ITEMS_EN = [
   "GYM",
   "CHEST ZONE",
   "SHOULDERS ZONE",
@@ -33,10 +34,39 @@ const ITEMS = [
   "CHAMPIONSHIPS",
 ];
 
-function TickerSequence() {
+const ITEMS_AR = [
+  "الجيم",
+  "منطقة الصدر",
+  "منطقة الأكتاف",
+  "منطقة الأرجل",
+  "الأوزان الحرة",
+  "الكارديو",
+  "الحصص الجماعية",
+  "السويدي والأيروبكس",
+  "كروس فت",
+  "التدريب الوظيفي",
+  "المسبح",
+  "الجاكوزي الحار",
+  "الجاكوزي البارد",
+  "غرفة البخار",
+  "المساج",
+  "غرفة البوزنج",
+  "فحص InBody",
+  "التغذية",
+  "جدول التدريب",
+  "إشراف المدربين",
+  "المصلى",
+  "الخزائن",
+  "الاستحمام",
+  "متجر الملابس الرياضية",
+  "مفتوح 24 ساعة",
+  "البطولات",
+];
+
+function TickerSequence({ items }: { items: string[] }) {
   return (
     <div className={styles.sequence}>
-      {ITEMS.map((label) => (
+      {items.map((label) => (
         <React.Fragment key={label}>
           <span className={styles.itemText}>{label}</span>
           <span className={styles.dot} aria-hidden="true" />
@@ -46,48 +76,57 @@ function TickerSequence() {
   );
 }
 
-function RibbonTrack({ direction }: { direction: "left" | "right" }) {
+function RibbonTrack({
+  direction,
+  items,
+}: {
+  direction: "left" | "right";
+  items: string[];
+}) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
     return (
-      <div className={styles.trackStatic}>
-        <TickerSequence />
-        <TickerSequence />
-        <TickerSequence />
+      <div className={styles.trackStatic} dir="ltr">
+        <TickerSequence items={items} />
+        <TickerSequence items={items} />
+        <TickerSequence items={items} />
       </div>
     );
   }
 
   return (
     <div
+      dir="ltr"
       className={`${styles.track} ${
         direction === "left" ? styles.trackLeft : styles.trackRight
       }`}
     >
       <div className={styles.half}>
-        <TickerSequence />
-        <TickerSequence />
+        <TickerSequence items={items} />
+        <TickerSequence items={items} />
       </div>
       <div className={styles.half} aria-hidden="true">
-        <TickerSequence />
-        <TickerSequence />
+        <TickerSequence items={items} />
+        <TickerSequence items={items} />
       </div>
     </div>
   );
 }
 
 export function DoubleTicker() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.05 });
+  const items = isAr ? ITEMS_AR : ITEMS_EN;
 
   return (
     <section
       ref={sectionRef}
       id="double-ticker"
       className={styles.section}
-      aria-label="Services marquee"
+      aria-label={t("شريط الخدمات", "Services marquee")}
     >
       <motion.div
         className={styles.stage}
@@ -102,10 +141,10 @@ export function DoubleTicker() {
         }}
       >
         <div className={`${styles.ribbon} ${styles.whiteRibbon}`}>
-          <RibbonTrack direction="left" />
+          <RibbonTrack direction="left" items={items} />
         </div>
         <div className={`${styles.ribbon} ${styles.yellowRibbon}`}>
-          <RibbonTrack direction="right" />
+          <RibbonTrack direction="right" items={items} />
         </div>
       </motion.div>
     </section>

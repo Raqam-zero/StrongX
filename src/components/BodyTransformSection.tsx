@@ -10,14 +10,19 @@ import {
   useTransform,
 } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./BodyTransformSection.module.css";
 
 interface TransformationItem {
   id: string;
   name: string;
+  nameAr: string;
   subtitle: string;
+  subtitleAr: string;
   deltaValue: string;
+  deltaValueAr: string;
   deltaLabel: string;
+  deltaLabelAr: string;
   beforeImage: {
     src: string;
     width: number;
@@ -36,63 +41,81 @@ const TRANSFORMATIONS: TransformationItem[] = [
   {
     id: "david",
     name: "DAVID",
+    nameAr: "داوود",
     subtitle: "Age 32 · 9 weeks · 84kg → 75kg",
+    subtitleAr: "العمر 32 · 9 أسابيع · 84 كجم ← 75 كجم",
     deltaValue: "-9kg",
+    deltaValueAr: "-9 كجم",
     deltaLabel: "WEIGHT",
+    deltaLabelAr: "الوزن",
     beforeImage: {
       src: "/images/C1L73jv5kSygRY7CLsvDz5CD8.png",
       width: 1536,
       height: 1536,
-      alt: "David before training at Power Gym",
+      alt: "Before training at Power Gym",
     },
     afterImage: {
       src: "/images/6SCzegXOUU039IxoWekc8Npd0A.png",
       width: 1536,
       height: 1536,
-      alt: "David after 9 weeks at Power Gym",
+      alt: "After 9 weeks at Power Gym",
     },
   },
   {
     id: "jimmy",
     name: "JIMMY",
+    nameAr: "جميل",
     subtitle: "Age 28 · 24 weeks · 25% → 12% fat",
+    subtitleAr: "العمر 28 · 24 أسبوعاً · الدهون 25% ← 12%",
     deltaValue: "-13%",
+    deltaValueAr: "-13%",
     deltaLabel: "BODY FAT",
+    deltaLabelAr: "نسبة الدهون",
     beforeImage: {
       src: "/images/62A7xQmdViJaqb0zdQf0alCGBgE.png",
       width: 1453,
       height: 1536,
-      alt: "Jimmy before training at Power Gym",
+      alt: "Before training at Power Gym",
     },
     afterImage: {
       src: "/images/DfZVAWUharKP1TLVdrdGLWV1Y.png",
       width: 1536,
       height: 1536,
-      alt: "Jimmy after 24 weeks at Power Gym",
+      alt: "After 24 weeks at Power Gym",
     },
   },
   {
     id: "johnathan",
     name: "JOHNATHAN",
+    nameAr: "يوسف",
     subtitle: "Age 25 · 36 weeks · 85kg → 74kg",
+    subtitleAr: "العمر 25 · 36 أسبوعاً · 85 كجم ← 74 كجم",
     deltaValue: "-11kg",
+    deltaValueAr: "-11 كجم",
     deltaLabel: "WEIGHT",
+    deltaLabelAr: "الوزن",
     beforeImage: {
       src: "/images/1Qo2J0STBFnLSCmgXzgjSyQTF4.png",
       width: 1384,
       height: 1536,
-      alt: "Johnathan before training at Power Gym",
+      alt: "Before training at Power Gym",
     },
     afterImage: {
       src: "/images/BmR2bK2QlcPCdG2Y7zi5uwQweIo.png",
       width: 1424,
       height: 1536,
-      alt: "Johnathan after 36 weeks at Power Gym",
+      alt: "After 36 weeks at Power Gym",
     },
   },
 ];
 
-function BeforeAfterCard({ item }: { item: TransformationItem }) {
+function BeforeAfterCard({
+  item,
+  isAr,
+}: {
+  item: TransformationItem;
+  isAr: boolean;
+}) {
   const [splitPct, setSplitPct] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -123,14 +146,20 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
     }
   };
 
+  const displayName = isAr ? item.nameAr : item.name;
+
   return (
     <article className={styles.card}>
       <div
         ref={frameRef}
+        dir="ltr"
         className={styles.compareFrame}
-        aria-label={`${item.name} before and after comparison`}
+        aria-label={
+          isAr
+            ? `مقارنة قبل وبعد لـ ${displayName}`
+            : `${item.name} before and after comparison`
+        }
       >
-        {/* Base Layer: AFTER photo */}
         <Image
           src={item.afterImage.src}
           alt={item.afterImage.alt}
@@ -141,7 +170,6 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
           draggable={false}
         />
 
-        {/* Clipped Layer: BEFORE photo */}
         <div
           className={styles.beforeClipLayer}
           style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
@@ -157,11 +185,9 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
           />
         </div>
 
-        {/* BEFORE / AFTER Corner Pills */}
-        <span className={styles.pillBefore}>BEFORE</span>
-        <span className={styles.pillAfter}>AFTER</span>
+        <span className={styles.pillBefore}>{isAr ? "قبل" : "BEFORE"}</span>
+        <span className={styles.pillAfter}>{isAr ? "بعد" : "AFTER"}</span>
 
-        {/* Draggable Yellow Divider Line + Generous Handle Hit Zone (never hijacks vertical page scroll) */}
         <div
           className={styles.dividerHitArea}
           style={{ left: `${splitPct}%` }}
@@ -170,7 +196,11 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           role="slider"
-          aria-label={`Drag to compare ${item.name} before and after`}
+          aria-label={
+            isAr
+              ? `اسحب للمقارنة قبل وبعد لـ ${displayName}`
+              : `Drag to compare ${item.name} before and after`
+          }
           aria-valuemin={8}
           aria-valuemax={92}
           aria-valuenow={Math.round(splitPct)}
@@ -188,16 +218,21 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
         </div>
       </div>
 
-      {/* Card Footer */}
       <div className={styles.cardFooter}>
         <div className={styles.memberInfo}>
-          <h3 className={styles.memberName}>{item.name}</h3>
-          <p className={styles.memberSub}>{item.subtitle}</p>
+          <h3 className={styles.memberName}>{displayName}</h3>
+          <p className={styles.memberSub}>
+            {isAr ? item.subtitleAr : item.subtitle}
+          </p>
         </div>
 
         <div className={styles.metricBlock}>
-          <span className={styles.metricDelta}>{item.deltaValue}</span>
-          <span className={styles.metricLabel}>{item.deltaLabel}</span>
+          <span className={`${styles.metricDelta} ltr-isolate`}>
+            {isAr ? item.deltaValueAr : item.deltaValue}
+          </span>
+          <span className={styles.metricLabel}>
+            {isAr ? item.deltaLabelAr : item.deltaLabel}
+          </span>
         </div>
       </div>
     </article>
@@ -205,6 +240,7 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
 }
 
 export function BodyTransformSection() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const runwayRef = useRef<HTMLElement>(null);
 
@@ -221,7 +257,7 @@ export function BodyTransformSection() {
 
   const progress = prefersReduced ? scrollYProgress : smoothProgress;
 
-  // Fitlee scroll choreography: GENUINE & RESULTS part outward as Before/After cards glide upward
+  // Keep splitHeadlineWrap dir="ltr" so leftWord moves left (-21vw) and rightWord moves right (+21vw) cleanly in both AR & EN
   const leftWordX = useTransform(progress, [0, 0.24], ["0vw", "-21vw"]);
   const rightWordX = useTransform(progress, [0, 0.24], ["0vw", "21vw"]);
   const cardsY = useTransform(progress, [0.06, 1], ["72vh", "-76vh"]);
@@ -232,40 +268,42 @@ export function BodyTransformSection() {
       ref={runwayRef}
       id="results"
       className={styles.section}
-      aria-label="Genuine Results — Before and After"
+      aria-label={t("نتائج حقيقية — قبل وبعد", "Genuine Results — Before and After")}
     >
-      {/* Desktop Sticky Scroll-Driven Runway (exact Fitlee Results choreography) */}
       <div className={styles.desktopStage}>
         <div className={styles.spotlightBeam} aria-hidden="true" />
 
-        <div className={styles.splitHeadlineWrap} aria-hidden="true">
+        <div className={styles.splitHeadlineWrap} dir="ltr" aria-hidden="true">
           <motion.span className={styles.splitWord} style={{ x: leftWordX }}>
-            GENUINE
+            {isAr ? "حقيقية" : "GENUINE"}
           </motion.span>
           <motion.span className={styles.splitWord} style={{ x: rightWordX }}>
-            RESULTS
+            {isAr ? "نتائج" : "RESULTS"}
           </motion.span>
         </div>
 
-        <h2 className={styles.srOnly}>Genuine Results — Before and After</h2>
+        <h2 className={styles.srOnly}>
+          {t("نتائج حقيقية — قبل وبعد", "Genuine Results — Before and After")}
+        </h2>
 
         <motion.div
           className={styles.desktopCardsColumn}
           style={{ y: cardsY, opacity: cardsOpacity }}
         >
           {TRANSFORMATIONS.map((item) => (
-            <BeforeAfterCard key={item.id} item={item} />
+            <BeforeAfterCard key={item.id} item={item} isAr={isAr} />
           ))}
         </motion.div>
       </div>
 
-      {/* Mobile / Tablet Clean Vertical Stack */}
       <div className={styles.mobileStage}>
         <div className={styles.spotlightBeam} aria-hidden="true" />
-        <h2 className={styles.mobileHeading}>GENUINE RESULTS</h2>
+        <h2 className={styles.mobileHeading}>
+          {t("نتائج حقيقية", "GENUINE RESULTS")}
+        </h2>
         <div className={styles.mobileCardsStack}>
           {TRANSFORMATIONS.map((item) => (
-            <BeforeAfterCard key={item.id} item={item} />
+            <BeforeAfterCard key={item.id} item={item} isAr={isAr} />
           ))}
         </div>
       </div>

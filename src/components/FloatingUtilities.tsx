@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./FloatingUtilities.module.css";
 
 export function FloatingUtilities() {
+  const { t } = useLanguage();
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -24,13 +26,13 @@ export function FloatingUtilities() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Back to top"
+      aria-label={t("العودة إلى الأعلى", "Back to top")}
       className={`${styles.backToTop} ${
         showBackToTop ? styles.backToTopVisible : ""
       }`}
     >
       <ArrowUp size={18} strokeWidth={2.5} aria-hidden="true" />
-      <span className={styles.backToTopLabel}>Top</span>
+      <span className={styles.backToTopLabel}>{t("أعلى", "Top")}</span>
     </button>
   );
 }

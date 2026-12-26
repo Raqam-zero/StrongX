@@ -3,21 +3,24 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./FeatureOneSection.module.css";
 
 interface StatConfig {
   target: number;
   prefix?: string;
   suffix?: string;
+  suffixAr?: string;
   label: string;
+  labelAr: string;
   delay: number;
 }
 
 const STATS: StatConfig[] = [
-  { target: 100, prefix: "+", suffix: "K", label: "Clients", delay: 0.05 },
-  { target: 80, label: "Expert trainers", delay: 0.1 },
-  { target: 10, label: "Branches", delay: 0.15 },
-  { target: 30, label: "Years of experience", delay: 0.2 },
+  { target: 100, prefix: "+", suffix: "K", suffixAr: " ألف", label: "Clients", labelAr: "عضو ومشترك", delay: 0.05 },
+  { target: 80, label: "Expert trainers", labelAr: "مدرباً خبيراً", delay: 0.1 },
+  { target: 10, label: "Branches", labelAr: "فروع بالشرقية", delay: 0.15 },
+  { target: 30, label: "Years of experience", labelAr: "عاماً من الخبرة", delay: 0.2 },
 ];
 
 const CAROUSEL_SLIDES = [
@@ -63,10 +66,12 @@ function StatItem({
   stat,
   active,
   prefersReduced,
+  isAr,
 }: {
   stat: StatConfig;
   active: boolean;
   prefersReduced: boolean | null;
+  isAr: boolean;
 }) {
   const [count, setCount] = useState(0);
   const hasAnimatedRef = useRef(false);
@@ -94,11 +99,12 @@ function StatItem({
   }, [active, prefersReduced, stat.target]);
 
   const displayCount = prefersReduced ? stat.target : count;
+  const suffix = isAr ? stat.suffixAr ?? stat.suffix ?? "" : stat.suffix ?? "";
 
   return (
     <motion.div
       className={styles.statItem}
-      initial={prefersReduced ? false : { opacity: 0, x: -64 }}
+      initial={prefersReduced ? false : { opacity: 0, x: isAr ? 64 : -64 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
@@ -112,14 +118,15 @@ function StatItem({
       <div className={styles.statNumber}>
         {stat.prefix ?? ""}
         {displayCount}
-        {stat.suffix ?? ""}
+        {suffix}
       </div>
-      <p className={styles.statLabel}>{stat.label}</p>
+      <p className={styles.statLabel}>{isAr ? stat.labelAr : stat.label}</p>
     </motion.div>
   );
 }
 
 export function FeatureOneSection() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const statsRef = useRef<HTMLDivElement>(null);
   const statsInView = useInView(statsRef, { once: true, amount: 0.1 });
@@ -176,7 +183,7 @@ export function FeatureOneSection() {
     <section
       id="feature-1"
       className={styles.section}
-      aria-label="Fitness journey stats and facility gallery"
+      aria-label={t("إحصائيات ومعرض الصالات", "Fitness journey stats and facility gallery")}
     >
       <div className={styles.headerBlock}>
         <motion.h2
@@ -186,9 +193,19 @@ export function FeatureOneSection() {
           viewport={{ once: true, amount: 0.1 }}
           transition={springDelay(0.1)}
         >
-          Let&apos;s us Transform Your
-          <br />
-          Fitness Journey
+          {isAr ? (
+            <>
+              دعنا نصنع فارقاً حقيقياً
+              <br />
+              في رحلتك الرياضية
+            </>
+          ) : (
+            <>
+              Let&apos;s us Transform Your
+              <br />
+              Fitness Journey
+            </>
+          )}
         </motion.h2>
 
         <motion.p
@@ -198,9 +215,10 @@ export function FeatureOneSection() {
           viewport={{ once: true, amount: 0.1 }}
           transition={springDelay(0.2)}
         >
-          We are a leading fitness system in Saudi Arabia, with 30 years of
-          experience in the fitness industry and trusted by over 100.000
-          customers.
+          {t(
+            "منظومة لياقة بدنية رائدة في المملكة العربية السعودية، بخبرة تمتد لثلاثين عاماً وثقة أكثر من 100,000 عضو ومشترك.",
+            "We are a leading fitness system in Saudi Arabia, with 30 years of experience in the fitness industry and trusted by over 100.000 customers."
+          )}
         </motion.p>
       </div>
 
@@ -211,11 +229,13 @@ export function FeatureOneSection() {
             stat={STATS[0]}
             active={statsInView}
             prefersReduced={prefersReduced}
+            isAr={isAr}
           />
           <StatItem
             stat={STATS[1]}
             active={statsInView}
             prefersReduced={prefersReduced}
+            isAr={isAr}
           />
         </div>
         <div className={styles.statsPair}>
@@ -223,11 +243,13 @@ export function FeatureOneSection() {
             stat={STATS[2]}
             active={statsInView}
             prefersReduced={prefersReduced}
+            isAr={isAr}
           />
           <StatItem
             stat={STATS[3]}
             active={statsInView}
             prefersReduced={prefersReduced}
+            isAr={isAr}
           />
         </div>
       </div>
@@ -235,6 +257,7 @@ export function FeatureOneSection() {
       {/* Infinite Carousel with Peeking Side Slides */}
       <motion.div
         ref={carouselRef}
+        dir="ltr"
         className={styles.carouselViewport}
         initial={prefersReduced ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -243,7 +266,7 @@ export function FeatureOneSection() {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         aria-roledescription="carousel"
-        aria-label="Facility gallery"
+        aria-label={t("معرض الصالات", "Facility gallery")}
       >
         <div className={styles.slidesTrack}>
           {slotOffsets.map((offset) => {

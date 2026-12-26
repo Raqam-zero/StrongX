@@ -3,19 +3,20 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./Footer.module.css";
 
 const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const EXPLORE_LINKS = [
-  { label: "Services", href: "/#our-services" },
-  { label: "Schedule", href: "/schedule" },
-  { label: "Gym", href: "/gym" },
-  { label: "About", href: "/about-us" },
-  { label: "Trainers", href: "/trainers" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Branches", href: "/#branches" },
-  { label: "Contact", href: "/contact-us" },
+  { ar: "الخدمات", en: "Services", href: "/#our-services" },
+  { ar: "مواعيد العمل", en: "Schedule", href: "/schedule" },
+  { ar: "الجيم", en: "Gym", href: "/gym" },
+  { ar: "من نحن", en: "About", href: "/about-us" },
+  { ar: "المدربون", en: "Trainers", href: "/trainers" },
+  { ar: "الباقات والأسعار", en: "Pricing", href: "/#pricing" },
+  { ar: "الفروع", en: "Branches", href: "/#branches" },
+  { ar: "تواصل معنا", en: "Contact", href: "/contact-us" },
 ];
 
 function InstagramIcon() {
@@ -48,24 +49,28 @@ function YouTubeIcon() {
 const SOCIAL_BOXES = [
   {
     platform: "Instagram",
+    platformAr: "إنستغرام",
     handle: "@powergym.sa",
     href: "https://www.instagram.com/powergym.sa/",
     icon: <InstagramIcon />,
   },
   {
     platform: "Facebook",
+    platformAr: "فيسبوك",
     handle: "/PowerGym.sa",
     href: "https://www.facebook.com/PowerGym.sa/",
     icon: <FacebookIcon />,
   },
   {
     platform: "YouTube",
+    platformAr: "يوتيوب",
     handle: "@PowerGym_sa",
     href: "https://www.youtube.com/@PowerGym_sa",
     icon: <YouTubeIcon />,
   },
   {
     platform: "WhatsApp",
+    platformAr: "واتساب",
     handle: "+966 54 447 7777",
     href: WHATSAPP_URL,
     icon: <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />,
@@ -86,15 +91,26 @@ function RollingLabel({ text }: { text: string }) {
 }
 
 export function Footer() {
+  const { isAr, t } = useLanguage();
+
   return (
     <footer className={styles.footer}>
-      {/* Row 1: Fitlee 3-Column Grid (CTA Left | Explore | Visit) */}
       <div className={styles.topGrid}>
         <div className={styles.ctaCell}>
           <h2 className={styles.ctaHeading}>
-            START YOUR JOURNEY
-            <br />
-            AT POWER GYM.
+            {isAr ? (
+              <>
+                ابدأ رحلتك الرياضية
+                <br />
+                في صالات القوة.
+              </>
+            ) : (
+              <>
+                START YOUR JOURNEY
+                <br />
+                AT POWER GYM.
+              </>
+            )}
           </h2>
           <a
             href={WHATSAPP_URL}
@@ -102,18 +118,23 @@ export function Footer() {
             rel="noopener noreferrer"
             className={styles.ctaBtn}
           >
-            <RollingLabel text="JOIN NOW" />
-            <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
+            <RollingLabel text={t("اشترك الآن", "JOIN NOW")} />
+            <ArrowRight
+              size={15}
+              strokeWidth={2.5}
+              className="rtl-flip"
+              aria-hidden="true"
+            />
           </a>
         </div>
 
         <div className={styles.navCell}>
-          <h3 className={styles.cellLabel}>EXPLORE</h3>
+          <h3 className={styles.cellLabel}>{t("تصفح الموقع", "EXPLORE")}</h3>
           <ul className={styles.linkList}>
             {EXPLORE_LINKS.map((item) => (
-              <li key={item.label}>
+              <li key={item.href}>
                 <Link href={item.href} className={styles.rollingLink}>
-                  <RollingLabel text={item.label} />
+                  <RollingLabel text={isAr ? item.ar : item.en} />
                 </Link>
               </li>
             ))}
@@ -121,18 +142,23 @@ export function Footer() {
         </div>
 
         <div className={styles.navCell}>
-          <h3 className={styles.cellLabel}>VISIT</h3>
+          <h3 className={styles.cellLabel}>{t("فروعنا والتواصل", "VISIT")}</h3>
           <ul className={styles.linkList}>
             <li>
-              <span className={styles.staticLine}>Eastern Province</span>
-            </li>
-            <li>
               <span className={styles.staticLine}>
-                Dammam · Al Khobar · Al-Ahsa · Qatif
+                {t("المنطقة الشرقية — المملكة العربية السعودية", "Eastern Province")}
               </span>
             </li>
             <li>
-              <a href="tel:+966544477777" className={styles.rollingLink}>
+              <span className={styles.staticLine}>
+                {t(
+                  "الدمام · الخبر · الأحساء · القطيف",
+                  "Dammam · Al Khobar · Al-Ahsa · Qatif"
+                )}
+              </span>
+            </li>
+            <li>
+              <a href="tel:+966544477777" className={`${styles.rollingLink} ltr-isolate`}>
                 <RollingLabel text="+966 54 447 7777" />
               </a>
             </li>
@@ -143,23 +169,34 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className={styles.rollingLink}
               >
-                <RollingLabel text="WhatsApp Support" />
+                <RollingLabel text={t("دعم واتساب المباشر", "WhatsApp Support")} />
               </a>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Row 2: Fitlee 6-Column Strip (Hours | 4 Square Social Boxes | Copyright & Credit) */}
       <div className={styles.bottomGrid}>
         <div className={styles.hoursCell}>
-          <h3 className={styles.cellLabel}>HOURS</h3>
+          <h3 className={styles.cellLabel}>{t("ساعات العمل", "HOURS")}</h3>
           <p className={styles.hoursText}>
-            Flagship branches open 24 hours.
-            <br />
-            Closed Fri 1 AM–2 PM (maintenance).
-            <br />
-            Al-Khaleej &amp; Ibn Khaldun: Sat–Thu 7 AM–12 AM, Fri 2 PM–12 AM.
+            {isAr ? (
+              <>
+                الفروع الرئيسية مفتوحة 24 ساعة.
+                <br />
+                مغلق الجمعة 1:00 ص – 2:00 م (للصيانة).
+                <br />
+                الخليج وابن خلدون: السبت–الخميس 7 ص–12 ص، الجمعة 2 م–12 ص.
+              </>
+            ) : (
+              <>
+                Flagship branches open 24 hours.
+                <br />
+                Closed Fri 1 AM–2 PM (maintenance).
+                <br />
+                Al-Khaleej &amp; Ibn Khaldun: Sat–Thu 7 AM–12 AM, Fri 2 PM–12 AM.
+              </>
+            )}
           </p>
         </div>
 
@@ -173,30 +210,39 @@ export function Footer() {
           >
             <div className={styles.socialBoxTop}>
               <span className={styles.socialIcon}>{box.icon}</span>
-              <ArrowUpRight size={15} className={styles.socialArrow} aria-hidden="true" />
+              <ArrowUpRight
+                size={15}
+                className={`${styles.socialArrow} rtl-flip`}
+                aria-hidden="true"
+              />
             </div>
             <div className={styles.socialBoxBottom}>
               <span className={styles.socialName}>
-                <RollingLabel text={box.platform} />
+                <RollingLabel text={isAr ? box.platformAr : box.platform} />
               </span>
-              <span className={styles.socialHandle}>{box.handle}</span>
+              <span className={`${styles.socialHandle} ltr-isolate`}>
+                {box.handle}
+              </span>
             </div>
           </a>
         ))}
 
         <div className={styles.metaCell}>
           <p className={styles.copyright}>
-            © 2026 POWER GYM. All rights reserved.
+            {t(
+              "© 2026 صالات القوة الرياضية (POWER GYM). جميع الحقوق محفوظة.",
+              "© 2026 POWER GYM. All rights reserved."
+            )}
           </p>
           <div className={styles.legalLinks}>
             <Link href="/support/privacy-policy" prefetch={false} className={styles.legalLink}>
-              Privacy
+              {t("الخصوصية", "Privacy")}
             </Link>
             <Link href="/support/terms-of-service" prefetch={false} className={styles.legalLink}>
-              Terms
+              {t("الشروط", "Terms")}
             </Link>
             <Link href="/support/refund-policy" prefetch={false} className={styles.legalLink}>
-              Refund
+              {t("الاسترجاع", "Refund")}
             </Link>
           </div>
           <a
@@ -205,7 +251,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className={styles.creditPill}
           >
-            <span>Created by</span>
+            <span>{t("تطوير", "Created by")}</span>
             <strong>Raqam Zero</strong>
           </a>
         </div>

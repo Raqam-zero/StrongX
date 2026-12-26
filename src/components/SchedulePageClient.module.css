@@ -632,7 +632,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding-left: 18px;
+    padding-inline-start: 18px;
   }
 
   .dayHours {

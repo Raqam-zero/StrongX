@@ -161,7 +161,7 @@
 .select {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 38px;
+  padding-inline-end: 38px;
   cursor: pointer;
 }
 
@@ -172,7 +172,7 @@
 
 .selectChevron {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 50%;
   transform: translateY(-50%);
   color: rgba(255, 255, 255, 0.7);
@@ -187,7 +187,7 @@
   border-radius: 8px;
   background-color: #efd915;
   color: #1c1c1c;
-  font-family: var(--font-plus-jakarta), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;

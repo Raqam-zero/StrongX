@@ -5,11 +5,13 @@ import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./OurServices.module.css";
 
 interface ServiceItem {
   id: string;
   label: string;
+  labelAr: string;
   href: string;
   src: string;
   mobileSrc?: string;
@@ -25,6 +27,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-gym",
     label: "GYM",
+    labelAr: "الجيم",
     href: "/gym",
     src: "/images/powergym/services/service-gym.jpg",
     width: 1152,
@@ -35,6 +38,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-yoga",
     label: "AEROBICS",
+    labelAr: "الأيروبكس",
     href: "/yoga",
     src: "/images/powergym/services/service-aerobics.jpg",
     width: 1152,
@@ -45,6 +49,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-kickfit",
     label: "CROSSFIT",
+    labelAr: "كروس فت",
     href: "/kickfit",
     src: "/images/powergym/services/service-crossfit.jpg",
     width: 1152,
@@ -55,6 +60,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-group-x",
     label: "GROUP X",
+    labelAr: "الحصص الجماعية",
     href: "/group-x",
     src: "/images/powergym/services/service-groupx.jpg",
     width: 1152,
@@ -65,6 +71,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-swimming",
     label: "SWIMMING",
+    labelAr: "المسبح",
     href: "/swimming",
     src: "/images/powergym/services/service-swimming.jpg",
     width: 1152,
@@ -75,6 +82,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-cardio",
     label: "CARDIO",
+    labelAr: "الكارديو",
     href: "/gym",
     src: "/images/powergym/services/service-cardio.jpg",
     width: 1152,
@@ -85,6 +93,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-jacuzzi",
     label: "JACUZZI",
+    labelAr: "الجاكوزي",
     href: "/swimming",
     src: "/images/powergym/services/service-jacuzzi.jpg",
     width: 1152,
@@ -95,6 +104,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-massage",
     label: "MASSAGE",
+    labelAr: "المساج",
     href: "/contact-us",
     src: "/images/powergym/services/service-massage.jpg",
     width: 1152,
@@ -105,6 +115,7 @@ const SERVICES: ServiceItem[] = [
   {
     id: "service-inbody",
     label: "INBODY",
+    labelAr: "فحص InBody",
     href: "/gym",
     src: "/images/powergym/services/service-inbody.jpg",
     width: 1099,
@@ -129,6 +140,7 @@ function springDelay(delay: number) {
 
 function ServiceColumn({
   service,
+  isAr,
   prefersReduced,
   isHovered,
   isDimmed,
@@ -138,6 +150,7 @@ function ServiceColumn({
   didDragRef,
 }: {
   service: ServiceItem;
+  isAr: boolean;
   prefersReduced: boolean | null;
   isHovered: boolean;
   isDimmed: boolean;
@@ -241,13 +254,14 @@ function ServiceColumn({
           {renderImage()}
         </motion.div>
         <div className={styles.overlay} aria-hidden="true" />
-        <span className={styles.label}>{service.label}</span>
+        <span className={styles.label}>{isAr ? service.labelAr : service.label}</span>
       </Link>
     </motion.div>
   );
 }
 
 export function OurServices() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [offset, setOffset] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -354,7 +368,7 @@ export function OurServices() {
     <section
       id="our-services"
       className={styles.section}
-      aria-label="Our services"
+      aria-label={t("خدماتنا", "Our services")}
     >
       <div className={styles.headerBlock}>
         <motion.h2
@@ -364,7 +378,7 @@ export function OurServices() {
           viewport={{ once: true, amount: 0.5 }}
           transition={springDelay(0.1)}
         >
-          Our services
+          {t("خدماتنا", "Our services")}
         </motion.h2>
 
         <motion.p
@@ -374,13 +388,16 @@ export function OurServices() {
           viewport={{ once: true, amount: 0.5 }}
           transition={springDelay(0.2)}
         >
-          Power Gym offers core training, recovery, and body-analysis services
-          to help you reach your fitness goals.
+          {t(
+            "تقدّم صالات القوة الرياضية خدمات التدريب والاستشفاء وتحليل الجسم المتكاملة لمساعدتك على تحقيق أهدافك الرياضية.",
+            "Power Gym offers core training, recovery, and body-analysis services to help you reach your fitness goals."
+          )}
         </motion.p>
       </div>
 
       <div
         ref={viewportRef}
+        dir="ltr"
         className={`${styles.carouselViewport} ${
           isDragging ? styles.carouselDragging : ""
         }`}
@@ -405,6 +422,7 @@ export function OurServices() {
             <ServiceColumn
               key={service.id}
               service={service}
+              isAr={isAr}
               prefersReduced={prefersReduced}
               isHovered={hoveredId === service.id}
               isDimmed={hoveredId !== null && hoveredId !== service.id}
@@ -421,7 +439,7 @@ export function OurServices() {
             type="button"
             onClick={handlePrev}
             className={styles.arrowBtn}
-            aria-label="Previous services"
+            aria-label={t("الخدمات السابقة", "Previous services")}
           >
             <ChevronLeft size={24} strokeWidth={2} />
           </button>
@@ -429,15 +447,15 @@ export function OurServices() {
             type="button"
             onClick={handleNext}
             className={styles.arrowBtn}
-            aria-label="Next services"
+            aria-label={t("الخدمات التالية", "Next services")}
           >
             <ChevronRight size={24} strokeWidth={2} />
           </button>
         </div>
       </div>
 
-      {/* Mobile-only Fitlee-style horizontal slider progress bar + prev/next arrows */}
-      <div className={styles.mobileSliderControls}>
+      {/* Mobile-only horizontal slider progress bar + prev/next arrows */}
+      <div className={styles.mobileSliderControls} dir="ltr">
         <div className={styles.mobileProgressTrack} aria-hidden="true">
           <div
             className={styles.mobileProgressFill}
@@ -449,7 +467,7 @@ export function OurServices() {
             type="button"
             onClick={() => scrollMobileByCard(-1)}
             className={styles.mobileArrowBtn}
-            aria-label="Previous service"
+            aria-label={t("الخدمة السابقة", "Previous service")}
           >
             <ChevronLeft size={18} strokeWidth={2} />
           </button>
@@ -457,7 +475,7 @@ export function OurServices() {
             type="button"
             onClick={() => scrollMobileByCard(1)}
             className={styles.mobileArrowBtn}
-            aria-label="Next service"
+            aria-label={t("الخدمة التالية", "Next service")}
           >
             <ChevronRight size={18} strokeWidth={2} />
           </button>

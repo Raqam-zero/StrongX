@@ -4,30 +4,35 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Play } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./AboutStatsVideoSection.module.css";
 
 interface StatItem {
   target: number;
   prefix?: string;
   suffix?: string;
+  suffixAr?: string;
   label: string;
+  labelAr: string;
 }
 
 const STATS: StatItem[] = [
-  { target: 100, prefix: "+", suffix: "K", label: "Clients" },
-  { target: 80, label: "Expert trainers" },
-  { target: 10, label: "Branches" },
-  { target: 30, label: "Years of experience" },
+  { target: 100, prefix: "+", suffix: "K", suffixAr: " ألف", label: "Clients", labelAr: "عضو ومشترك" },
+  { target: 80, label: "Expert trainers", labelAr: "مدرباً خبيراً" },
+  { target: 10, label: "Branches", labelAr: "فروع بالشرقية" },
+  { target: 30, label: "Years of experience", labelAr: "عاماً من الخبرة" },
 ];
 
 function StatCounter({
   stat,
   trigger,
   prefersReduced,
+  isAr,
 }: {
   stat: StatItem;
   trigger: boolean;
   prefersReduced: boolean | null;
+  isAr: boolean;
 }) {
   const [count, setCount] = useState(0);
 
@@ -55,20 +60,22 @@ function StatCounter({
   }, [trigger, prefersReduced, stat.target]);
 
   const shown = prefersReduced && trigger ? stat.target : count;
+  const suffix = isAr ? stat.suffixAr ?? stat.suffix ?? "" : stat.suffix ?? "";
 
   return (
     <div className={styles.statItem}>
       <h2 className={styles.statValue}>
         {stat.prefix ?? ""}
         {shown}
-        {stat.suffix ?? ""}
+        {suffix}
       </h2>
-      <p className={styles.statLabel}>{stat.label}</p>
+      <p className={styles.statLabel}>{isAr ? stat.labelAr : stat.label}</p>
     </div>
   );
 }
 
 export function AboutStatsVideoSection() {
+  const { isAr, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.15 });
   const prefersReduced = useReducedMotion();
@@ -78,7 +85,7 @@ export function AboutStatsVideoSection() {
     <section
       ref={sectionRef}
       className={styles.section}
-      aria-label="Power Gym Stats and Video"
+      aria-label={t("إحصائيات وفيديو صالات القوة", "Power Gym Stats and Video")}
     >
       <div className={styles.container}>
         <motion.div
@@ -92,15 +99,25 @@ export function AboutStatsVideoSection() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <h3 className={styles.heading}>
-            <span className={styles.headingLine}>
-              LET&apos;S US TRANSFORM YOUR
-            </span>
-            <span className={styles.headingLine}>FITNESS JOURNEY</span>
+            {isAr ? (
+              <>
+                <span className={styles.headingLine}>دعنا نصنع فارقاً حقيقياً</span>
+                <span className={styles.headingLine}>في رحلتك الرياضية</span>
+              </>
+            ) : (
+              <>
+                <span className={styles.headingLine}>
+                  LET&apos;S US TRANSFORM YOUR
+                </span>
+                <span className={styles.headingLine}>FITNESS JOURNEY</span>
+              </>
+            )}
           </h3>
           <p className={styles.subtext}>
-            We are a leading fitness system in Saudi Arabia, with 30 years
-            of experience in the fitness industry and trusted by over 100.000
-            customers.
+            {t(
+              "منظومة لياقة بدنية رائدة في المملكة العربية السعودية، بخبرة تمتد لثلاثين عاماً وثقة أكثر من 100,000 عضو ومشترك.",
+              "We are a leading fitness system in Saudi Arabia, with 30 years of experience in the fitness industry and trusted by over 100.000 customers."
+            )}
           </p>
         </motion.div>
 
@@ -111,6 +128,7 @@ export function AboutStatsVideoSection() {
               stat={stat}
               trigger={inView}
               prefersReduced={prefersReduced}
+              isAr={isAr}
             />
           ))}
         </div>

@@ -157,6 +157,10 @@
   padding: 0 64px 64px 64px;
 }
 
+:global(html[dir="rtl"]) .content {
+  padding-bottom: 116px;
+}
+
 .headlineStack {
   display: flex;
   flex-direction: column;
@@ -250,7 +254,7 @@
   justify-content: flex-start;
   width: 100%;
   margin: 0;
-  text-align: left;
+  text-align: start;
 }
 
 .headlineLine {
@@ -259,10 +263,10 @@
   font-family: var(--font-display);
   font-size: var(--type-hero);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  text-align: left;
+  text-align: start;
 }
 
 .headlineWhite {
@@ -274,23 +278,24 @@
 }
 
 .subtitle {
-  max-width: 480px;
+  max-width: 520px;
   width: 100%;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--color-off-white);
-  text-align: left;
+  text-align: start;
 }
 
 .ctaWrap {
-  width: 152px;
+  min-width: 168px;
   height: 48px;
 }
 
 .heroCtaBtn {
-  width: 152px;
+  min-width: 168px;
+  padding: 0 22px;
   height: 48px;
 }
 

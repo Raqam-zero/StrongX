@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./PrimaryButton.module.css";
 
 interface PrimaryButtonProps {
@@ -37,10 +38,12 @@ export function PrimaryButton({
   className = "",
   onClick,
 }: PrimaryButtonProps) {
+  const { isRtl } = useLanguage();
   const [hovered, setHovered] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const isRolling = rollOnHover && !prefersReduced;
+  const dirMult = isRtl ? -1 : 1;
 
   const labelContent = isRolling ? (
     <span className={styles.rollViewport}>
@@ -85,17 +88,17 @@ export function PrimaryButton({
             prefersReduced
               ? undefined
               : isRolling
-                ? { x: hovered ? 3 : 0 }
+                ? { x: hovered ? 3 * dirMult : 0 }
                 : {
                     opacity: hovered ? 0 : 1,
-                    x: hovered ? 24 : 0,
+                    x: hovered ? 24 * dirMult : 0,
                     width: hovered ? 0 : 20,
-                    marginLeft: hovered ? -8 : 0,
+                    marginInlineStart: hovered ? -8 : 0,
                   }
           }
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ArrowRight size={20} strokeWidth={2} />
+          <ArrowRight size={20} strokeWidth={2} className="rtl-flip" />
         </motion.span>
       )}
     </motion.span>

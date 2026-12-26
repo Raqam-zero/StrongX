@@ -706,7 +706,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  margin-left: 0;
+  margin-inline-start: 0;
   opacity: 1;
   transform: translateX(0px);
   overflow: hidden;
@@ -715,7 +715,7 @@
     width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-inline-start 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .planBtnOlive:hover .arrowWrap,
@@ -723,9 +723,16 @@
 .planBtnBlack:hover .arrowWrap,
 .planBtnBlack:focus-visible .arrowWrap {
   width: 0px;
-  margin-left: -8px;
+  margin-inline-start: -8px;
   opacity: 0;
   transform: translateX(24px);
+}
+
+:global(html[dir="rtl"]) .planBtnOlive:hover .arrowWrap,
+:global(html[dir="rtl"]) .planBtnOlive:focus-visible .arrowWrap,
+:global(html[dir="rtl"]) .planBtnBlack:hover .arrowWrap,
+:global(html[dir="rtl"]) .planBtnBlack:focus-visible .arrowWrap {
+  transform: translateX(-24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -738,7 +745,7 @@
   .planBtnOlive:hover .arrowWrap,
   .planBtnBlack:hover .arrowWrap {
     width: 18px;
-    margin-left: 0;
+    margin-inline-start: 0;
     opacity: 1;
     transform: none;
   }

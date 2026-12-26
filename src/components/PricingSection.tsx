@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./PricingSection.module.css";
 
 type PricingFilter = "memberships" | "massage" | "daypass";
@@ -11,8 +12,11 @@ type DurationKey = "1m" | "3m" | "6m" | "12m";
 interface MembershipPlan {
   id: string;
   title: string;
+  titleAr: string;
   badge?: string;
+  badgeAr?: string;
   branches: string;
+  branchesAr: string;
   prices: Record<DurationKey, number>;
   featured?: boolean;
   delay: number;
@@ -21,36 +25,52 @@ interface MembershipPlan {
 interface MassagePlan {
   id: string;
   title: string;
+  titleAr: string;
   badge?: string;
+  badgeAr?: string;
   subtitle: string;
+  subtitleAr: string;
   price: number;
   unit: string;
+  unitAr: string;
   features: string[];
+  featuresAr: string[];
   featured?: boolean;
   delay: number;
 }
 
 const WHATSAPP_URL = "https://wa.me/966544477777";
 
-const FILTER_OPTIONS: { key: PricingFilter; label: string }[] = [
-  { key: "memberships", label: "Memberships" },
-  { key: "massage", label: "Massage" },
-  { key: "daypass", label: "One-Day Pass" },
+const FILTER_OPTIONS: { key: PricingFilter; label: string; labelAr: string }[] = [
+  { key: "memberships", label: "Memberships", labelAr: "الاشتراكات" },
+  { key: "massage", label: "Massage", labelAr: "المساج" },
+  { key: "daypass", label: "One-Day Pass", labelAr: "تذكرة اليوم" },
 ];
 
 const DURATION_OPTIONS: {
   key: DurationKey;
   label: string;
+  labelAr: string;
   unit: string;
+  unitAr: string;
   badge?: string;
+  badgeAr?: string;
 }[] = [
-  { key: "1m", label: "1 Month", unit: "SAR / 1 month" },
-  { key: "3m", label: "3 Months", unit: "SAR / 3 months" },
-  { key: "6m", label: "6 Months", unit: "SAR / 6 months" },
-  { key: "12m", label: "12 Months", unit: "SAR / 1 year", badge: "Best Value" },
+  { key: "1m", label: "1 Month", labelAr: "شهر", unit: "SAR / 1 month", unitAr: "ر.س / شهر" },
+  { key: "3m", label: "3 Months", labelAr: "3 أشهر", unit: "SAR / 3 months", unitAr: "ر.س / 3 أشهر" },
+  { key: "6m", label: "6 Months", labelAr: "6 أشهر", unit: "SAR / 6 months", unitAr: "ر.س / 6 أشهر" },
+  {
+    key: "12m",
+    label: "12 Months",
+    labelAr: "12 شهراً",
+    unit: "SAR / 1 year",
+    unitAr: "ر.س / سنة",
+    badge: "Best Value",
+    badgeAr: "الأوفر",
+  },
 ];
 
-const SHARED_FEATURES = [
+const SHARED_FEATURES_EN = [
   "Gym, cardio and free weights",
   "Swimming pool, hot & cold jacuzzi, steam room",
   "CrossFit and Swedish group classes",
@@ -60,19 +80,34 @@ const SHARED_FEATURES = [
   "Free monthly InBody scan",
 ];
 
+const SHARED_FEATURES_AR = [
+  "صالات الحديد والكارديو والأوزان الحرة",
+  "المسبح والجاكوزي الحار والبارد وغرفة البخار",
+  "حصص الكروس فت والسويدي الجماعية",
+  "نظام غذائي شهري مجاناً",
+  "جدول تدريبي شهري مجاناً",
+  "إشراف ومتابعة المدربين مجاناً",
+  "فحص InBody شهري مجاناً",
+];
+
 const MEMBERSHIP_PLANS: MembershipPlan[] = [
   {
     id: "category-b",
     title: "CATEGORY B",
+    titleAr: "الفئة B",
     branches: "Branches: Al-Khaleej, Al-Shahabiyah, Al-Bandariyah",
+    branchesAr: "الفروع: الخليج، الشهابية، البندرية",
     prices: { "1m": 300, "3m": 600, "6m": 800, "12m": 1300 },
     delay: 0.2,
   },
   {
     id: "category-b-plus",
     title: "CATEGORY B+",
+    titleAr: "الفئة B+",
     badge: "Most Popular",
+    badgeAr: "الأكثر طلباً",
     branches: "Branches: Al-Noor, Al-Thuqba, Al-Hyper, Eastern Cities & Villages",
+    branchesAr: "الفروع: حي النور، الثقبة، الهايبر، المدن والقرى الشرقية",
     prices: { "1m": 400, "3m": 700, "6m": 1000, "12m": 1500 },
     featured: true,
     delay: 0.3,
@@ -80,7 +115,9 @@ const MEMBERSHIP_PLANS: MembershipPlan[] = [
   {
     id: "category-a",
     title: "CATEGORY A",
+    titleAr: "الفئة A",
     branches: "Branch: Al-Shati Corniche, Dammam",
+    branchesAr: "الفرع: كورنيش الشاطئ — الدمام",
     prices: { "1m": 700, "3m": 1100, "6m": 1500, "12m": 2000 },
     delay: 0.4,
   },
@@ -90,27 +127,44 @@ const MASSAGE_PLANS: MassagePlan[] = [
   {
     id: "massage-1",
     title: "1 SESSION",
+    titleAr: "جلسة واحدة",
     subtitle: "Members recovery session",
+    subtitleAr: "جلسة استشفاء للأعضاء",
     price: 115,
     unit: "SAR / session",
+    unitAr: "ر.س / جلسة",
     features: [
       "Full sports & relaxation recovery massage",
       "Muscle tension & soreness relief",
       "Available for Power Gym members",
+    ],
+    featuresAr: [
+      "مساج رياضي واسترخائي كامل للاستشفاء",
+      "تخفيف الشد العضلي وإرهاق التمرين",
+      "متاح لأعضاء صالات القوة الرياضية",
     ],
     delay: 0.2,
   },
   {
     id: "massage-5",
     title: "5 SESSIONS",
+    titleAr: "5 جلسات",
     badge: "Most Popular",
+    badgeAr: "الأكثر طلباً",
     subtitle: "100 SAR per session — Save 75 SAR",
+    subtitleAr: "100 ر.س للجلسة — وفّر 75 ر.س",
     price: 500,
     unit: "SAR / 5 sessions",
+    unitAr: "ر.س / 5 جلسات",
     features: [
       "5 sports & relaxation recovery sessions",
       "Post-workout muscle recovery support",
       "Flexible scheduling for members",
+    ],
+    featuresAr: [
+      "5 جلسات مساج رياضي واسترخائي",
+      "دعم مستمر للاستشفاء العضلي بعد التمرين",
+      "مواعيد مرنة لأعضاء النادي",
     ],
     featured: true,
     delay: 0.3,
@@ -118,13 +172,21 @@ const MASSAGE_PLANS: MassagePlan[] = [
   {
     id: "massage-10",
     title: "10 SESSIONS",
+    titleAr: "10 جلسات",
     subtitle: "90 SAR per session — Save 250 SAR",
+    subtitleAr: "90 ر.س للجلسة — وفّر 250 ر.س",
     price: 900,
     unit: "SAR / 10 sessions",
+    unitAr: "ر.س / 10 جلسات",
     features: [
       "10 sports & relaxation recovery sessions",
       "Lowest per-session member rate",
       "Ideal for ongoing athletic recovery",
+    ],
+    featuresAr: [
+      "10 جلسات مساج رياضي واسترخائي",
+      "أفضل سعر للجلسة الواحدة للأعضاء",
+      "مثالي للاستشفاء الرياضي المستمر",
     ],
     delay: 0.4,
   },
@@ -186,26 +248,27 @@ function RollingPlanButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={variant === "olive" ? styles.planBtnOlive : styles.planBtnBlack}
+      className={variant === "black" ? styles.planBtnBlack : styles.planBtnOlive}
     >
       <span className={styles.btnLabel}>{label}</span>
       <span className={styles.arrowWrap} aria-hidden="true">
-        <ArrowRight size={16} strokeWidth={2.2} />
+        <ArrowRight size={18} strokeWidth={2.2} className="rtl-flip" />
       </span>
     </a>
   );
 }
 
 export function PricingSection() {
+  const { isAr, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
-
   const [activeFilter, setActiveFilter] = useState<PricingFilter>("memberships");
   const [duration, setDuration] = useState<DurationKey>("12m");
 
   const activeDurationObj =
     DURATION_OPTIONS.find((d) => d.key === duration) ?? DURATION_OPTIONS[3];
+  const sharedFeatures = isAr ? SHARED_FEATURES_AR : SHARED_FEATURES_EN;
 
   return (
     <section
@@ -213,30 +276,30 @@ export function PricingSection() {
       id="pricing"
       className={styles.section}
       data-section="pricing"
-      aria-label="Pricing"
+      aria-label={t("الباقات والأسعار", "Pricing")}
     >
-      {/* Faint Olive Dollar Watermarks */}
       <div className={styles.bgDollars} aria-hidden="true">
-        <span className={styles.dollarTopLeft}>$</span>
-        <span className={styles.dollarTopCenter}>$</span>
-        <span className={styles.dollarTopRight}>$</span>
-        <span className={styles.dollarBottomLeft}>$</span>
-        <span className={styles.dollarBottomRight}>$</span>
+        <span className={styles.bgRingLeft} />
+        <span className={styles.bgRingCenter} />
+        <span className={styles.bgRingRight} />
       </div>
 
-      <div className={styles.inner}>
-        <motion.h3
-          className={styles.heading}
-          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
-        >
-          PRICING
-        </motion.h3>
+      <div className={styles.contentWrap}>
+        <div className={styles.headerBlock}>
+          <motion.h3
+            className={styles.heading}
+            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+            animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {t("الباقات والأسعار", "PRICING")}
+          </motion.h3>
 
-        <div className={styles.controls}>
-          {/* Clean Service Category Filter Tabs */}
-          <div className={styles.filterTabs} role="tablist" aria-label="Pricing category">
+          <div
+            className={styles.filterTabs}
+            role="tablist"
+            aria-label={t("تصفية حسب الخدمة", "Filter pricing by service")}
+          >
             {FILTER_OPTIONS.map((tab) => {
               const isActive = activeFilter === tab.key;
               return (
@@ -250,17 +313,21 @@ export function PricingSection() {
                   }`}
                   onClick={() => setActiveFilter(tab.key)}
                 >
-                  {tab.label}
+                  {isAr ? tab.labelAr : tab.label}
                 </button>
               );
             })}
           </div>
 
-          {/* Compact 4-Duration Selector (shown for Memberships) */}
           {activeFilter === "memberships" && (
-            <div className={styles.durationBar} role="group" aria-label="Membership duration">
+            <div
+              className={styles.durationBar}
+              role="group"
+              aria-label={t("مدة الاشتراك", "Membership duration")}
+            >
               {DURATION_OPTIONS.map((opt) => {
                 const isActive = duration === opt.key;
+                const badgeText = isAr ? opt.badgeAr : opt.badge;
                 return (
                   <button
                     key={opt.key}
@@ -271,9 +338,9 @@ export function PricingSection() {
                     }`}
                     onClick={() => setDuration(opt.key)}
                   >
-                    <span>{opt.label}</span>
-                    {opt.badge && (
-                      <span className={styles.durationBadge}>{opt.badge}</span>
+                    <span>{isAr ? opt.labelAr : opt.label}</span>
+                    {badgeText && (
+                      <span className={styles.durationBadge}>{badgeText}</span>
                     )}
                   </button>
                 );
@@ -282,12 +349,15 @@ export function PricingSection() {
           )}
         </div>
 
-        {/* Memberships View (Categories B, B+, A) */}
         {activeFilter === "memberships" && (
           <>
             <div className={styles.cardsGrid}>
               {MEMBERSHIP_PLANS.map((plan) => {
                 const price = plan.prices[duration];
+                const planTitle = isAr ? plan.titleAr : plan.title;
+                const planBranches = isAr ? plan.branchesAr : plan.branches;
+                const planBadge = isAr ? plan.badgeAr : plan.badge;
+                const unitLabel = isAr ? activeDurationObj.unitAr : activeDurationObj.unit;
 
                 if (plan.featured) {
                   return (
@@ -298,12 +368,12 @@ export function PricingSection() {
                       animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
                       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: plan.delay }}
                     >
-                      {plan.badge && (
-                        <span className={styles.popularBadge}>{plan.badge}</span>
+                      {planBadge && (
+                        <span className={styles.popularBadge}>{planBadge}</span>
                       )}
                       <div className={styles.cardTop}>
-                        <h4 className={styles.planTitleBlack}>{plan.title}</h4>
-                        <p className={styles.branchesLineLight}>{plan.branches}</p>
+                        <h4 className={styles.planTitleBlack}>{planTitle}</h4>
+                        <p className={styles.branchesLineLight}>{planBranches}</p>
                         <div className={styles.priceRow}>
                           <span className={styles.priceBlack}>
                             <AnimatedPriceNumber
@@ -311,12 +381,10 @@ export function PricingSection() {
                               prefersReduced={prefersReduced}
                             />
                           </span>
-                          <span className={styles.priceUnitLight}>
-                            {activeDurationObj.unit}
-                          </span>
+                          <span className={styles.priceUnitLight}>{unitLabel}</span>
                         </div>
                         <ul className={styles.featuresList}>
-                          {SHARED_FEATURES.map((feat) => (
+                          {sharedFeatures.map((feat) => (
                             <li key={feat} className={styles.featureItem}>
                               <span className={styles.featureCheckLight} aria-hidden="true">
                                 <Check size={12} strokeWidth={2.5} />
@@ -328,7 +396,7 @@ export function PricingSection() {
                       </div>
                       <RollingPlanButton
                         href={WHATSAPP_URL}
-                        label="Choose this plan"
+                        label={t("اختر هذه الباقة", "Choose this plan")}
                         variant="black"
                       />
                     </motion.div>
@@ -346,8 +414,8 @@ export function PricingSection() {
                     <div className={styles.cardBorderBeam} aria-hidden="true" />
                     <div className={styles.cardDark}>
                       <div className={styles.cardTop}>
-                        <h4 className={styles.planTitleWhite}>{plan.title}</h4>
-                        <p className={styles.branchesLineDark}>{plan.branches}</p>
+                        <h4 className={styles.planTitleWhite}>{planTitle}</h4>
+                        <p className={styles.branchesLineDark}>{planBranches}</p>
                         <div className={styles.priceRow}>
                           <span className={styles.priceYellow}>
                             <AnimatedPriceNumber
@@ -355,12 +423,10 @@ export function PricingSection() {
                               prefersReduced={prefersReduced}
                             />
                           </span>
-                          <span className={styles.priceUnitDark}>
-                            {activeDurationObj.unit}
-                          </span>
+                          <span className={styles.priceUnitDark}>{unitLabel}</span>
                         </div>
                         <ul className={styles.featuresList}>
-                          {SHARED_FEATURES.map((feat) => (
+                          {sharedFeatures.map((feat) => (
                             <li key={feat} className={styles.featureItem}>
                               <span className={styles.featureCheckDark} aria-hidden="true">
                                 <Check size={12} strokeWidth={2.5} />
@@ -372,7 +438,7 @@ export function PricingSection() {
                       </div>
                       <RollingPlanButton
                         href={WHATSAPP_URL}
-                        label="Choose this plan"
+                        label={t("اختر هذه الباقة", "Choose this plan")}
                         variant="olive"
                       />
                     </div>
@@ -382,18 +448,26 @@ export function PricingSection() {
             </div>
 
             <div className={styles.hoursStrip}>
-              <span className={styles.hoursStripHighlight}>Open 24 Hours: </span>
-              Al-Shati Corniche &amp; Al-Noor (Dammam), Al-Thuqba (Al Khobar),
-              Al-Shweikah (Qatif), Al-Shahabiyah, Al-Bandariyah, Al-Hyper &amp;
-              Eastern Cities &amp; Villages (Al-Ahsa).
+              <span className={styles.hoursStripHighlight}>
+                {t("مفتوح 24 ساعة: ", "Open 24 Hours: ")}
+              </span>
+              {t(
+                "كورنيش الشاطئ وحي النور (الدمام)، الثقبة (الخبر)، الشويكة (القطيف)، الشهابية والبندرية والهايبر والمدن والقرى الشرقية (الأحساء).",
+                "Al-Shati Corniche & Al-Noor (Dammam), Al-Thuqba (Al Khobar), Al-Shweikah (Qatif), Al-Shahabiyah, Al-Bandariyah, Al-Hyper & Eastern Cities & Villages (Al-Ahsa)."
+              )}
             </div>
           </>
         )}
 
-        {/* Massage Packages View */}
         {activeFilter === "massage" && (
           <div className={styles.cardsGrid}>
             {MASSAGE_PLANS.map((plan) => {
+              const title = isAr ? plan.titleAr : plan.title;
+              const subtitle = isAr ? plan.subtitleAr : plan.subtitle;
+              const unit = isAr ? plan.unitAr : plan.unit;
+              const badge = isAr ? plan.badgeAr : plan.badge;
+              const feats = isAr ? plan.featuresAr : plan.features;
+
               if (plan.featured) {
                 return (
                   <motion.div
@@ -403,18 +477,16 @@ export function PricingSection() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {plan.badge && (
-                      <span className={styles.popularBadge}>{plan.badge}</span>
-                    )}
+                    {badge && <span className={styles.popularBadge}>{badge}</span>}
                     <div className={styles.cardTop}>
-                      <h4 className={styles.planTitleBlack}>{plan.title}</h4>
-                      <p className={styles.branchesLineLight}>{plan.subtitle}</p>
+                      <h4 className={styles.planTitleBlack}>{title}</h4>
+                      <p className={styles.branchesLineLight}>{subtitle}</p>
                       <div className={styles.priceRow}>
                         <span className={styles.priceBlack}>{plan.price}</span>
-                        <span className={styles.priceUnitLight}>{plan.unit}</span>
+                        <span className={styles.priceUnitLight}>{unit}</span>
                       </div>
                       <ul className={styles.featuresList}>
-                        {plan.features.map((feat) => (
+                        {feats.map((feat) => (
                           <li key={feat} className={styles.featureItem}>
                             <span className={styles.featureCheckLight} aria-hidden="true">
                               <Check size={12} strokeWidth={2.5} />
@@ -426,7 +498,7 @@ export function PricingSection() {
                     </div>
                     <RollingPlanButton
                       href={WHATSAPP_URL}
-                      label="Book Massage"
+                      label={t("احجز جلسة مساج", "Book Massage")}
                       variant="black"
                     />
                   </motion.div>
@@ -444,14 +516,14 @@ export function PricingSection() {
                   <div className={styles.cardBorderBeam} aria-hidden="true" />
                   <div className={styles.cardDark}>
                     <div className={styles.cardTop}>
-                      <h4 className={styles.planTitleWhite}>{plan.title}</h4>
-                      <p className={styles.branchesLineDark}>{plan.subtitle}</p>
+                      <h4 className={styles.planTitleWhite}>{title}</h4>
+                      <p className={styles.branchesLineDark}>{subtitle}</p>
                       <div className={styles.priceRow}>
                         <span className={styles.priceYellow}>{plan.price}</span>
-                        <span className={styles.priceUnitDark}>{plan.unit}</span>
+                        <span className={styles.priceUnitDark}>{unit}</span>
                       </div>
                       <ul className={styles.featuresList}>
-                        {plan.features.map((feat) => (
+                        {feats.map((feat) => (
                           <li key={feat} className={styles.featureItem}>
                             <span className={styles.featureCheckDark} aria-hidden="true">
                               <Check size={12} strokeWidth={2.5} />
@@ -463,7 +535,7 @@ export function PricingSection() {
                     </div>
                     <RollingPlanButton
                       href={WHATSAPP_URL}
-                      label="Book Massage"
+                      label={t("احجز جلسة مساج", "Book Massage")}
                       variant="olive"
                     />
                   </div>
@@ -473,7 +545,6 @@ export function PricingSection() {
           </div>
         )}
 
-        {/* One-Day Pass View */}
         {activeFilter === "daypass" && (
           <div className={styles.singleCardWrap}>
             <motion.div
@@ -482,40 +553,64 @@ export function PricingSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className={styles.popularBadge}>Try Power Gym</span>
+              <span className={styles.popularBadge}>
+                {t("جرّب باور جيم", "Try Power Gym")}
+              </span>
               <div className={styles.cardTop}>
-                <h4 className={styles.planTitleBlack}>ONE-DAY PASS</h4>
+                <h4 className={styles.planTitleBlack}>
+                  {t("تذكرة اليوم الواحد", "ONE-DAY PASS")}
+                </h4>
                 <p className={styles.branchesLineLight}>
-                  Available at Category B+ branches (Al-Noor, Al-Thuqba, Al-Hyper, Eastern Cities &amp; Villages)
+                  {t(
+                    "متاحة في فروع الفئة B+ (حي النور، الثقبة، الهايبر، المدن والقرى الشرقية)",
+                    "Available at Category B+ branches (Al-Noor, Al-Thuqba, Al-Hyper, Eastern Cities & Villages)"
+                  )}
                 </p>
                 <div className={styles.priceRow}>
                   <span className={styles.priceBlack}>130</span>
-                  <span className={styles.priceUnitLight}>SAR / day</span>
+                  <span className={styles.priceUnitLight}>
+                    {t("ر.س / يوم", "SAR / day")}
+                  </span>
                 </div>
                 <ul className={styles.featuresList}>
                   <li className={styles.featureItem}>
                     <span className={styles.featureCheckLight} aria-hidden="true">
                       <Check size={12} strokeWidth={2.5} />
                     </span>
-                    <span className={styles.featureTextLight}>Full gym, cardio &amp; free weights access</span>
+                    <span className={styles.featureTextLight}>
+                      {t(
+                        "دخول كامل لصالات الحديد والكارديو والأوزان الحرة",
+                        "Full gym, cardio & free weights access"
+                      )}
+                    </span>
                   </li>
                   <li className={styles.featureItem}>
                     <span className={styles.featureCheckLight} aria-hidden="true">
                       <Check size={12} strokeWidth={2.5} />
                     </span>
-                    <span className={styles.featureTextLight}>Swimming pool, hot &amp; cold jacuzzi &amp; steam room</span>
+                    <span className={styles.featureTextLight}>
+                      {t(
+                        "المسبح والجاكوزي الحار والبارد وغرفة البخار",
+                        "Swimming pool, hot & cold jacuzzi & steam room"
+                      )}
+                    </span>
                   </li>
                   <li className={styles.featureItem}>
                     <span className={styles.featureCheckLight} aria-hidden="true">
                       <Check size={12} strokeWidth={2.5} />
                     </span>
-                    <span className={styles.featureTextLight}>CrossFit &amp; Swedish group classes included</span>
+                    <span className={styles.featureTextLight}>
+                      {t(
+                        "يشمل حصص الكروس فت والسويدي الجماعية",
+                        "CrossFit & Swedish group classes included"
+                      )}
+                    </span>
                   </li>
                 </ul>
               </div>
               <RollingPlanButton
                 href={WHATSAPP_URL}
-                label="Get One-Day Pass"
+                label={t("احجز تذكرة اليوم", "Get One-Day Pass")}
                 variant="black"
               />
             </motion.div>

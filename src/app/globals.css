@@ -1,4 +1,5 @@
-:root {
+:root,
+html[lang="ar"] {
   /* Power Gym Color Tokens */
   --color-yellow-bright: #f0dd35;
   --color-yellow: #efd915;
@@ -21,11 +22,11 @@
   --color-dropdown-border: rgb(34, 34, 34);
   --color-black: #000000;
 
-  /* Font Families (Gymix exact: Unbounded display + Roboto sans) */
-  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
-  --font-sans: var(--font-roboto), "Roboto", sans-serif;
+  /* Arabic Default Font Families (Alexandria athletic geometric display + IBM Plex Sans Arabic crisp body) */
+  --font-display: var(--font-alexandria), "Alexandria", sans-serif;
+  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
 
-  /* Gymix Uniform Proportional Type Scale */
+  /* Uniform Proportional Type Scale */
   --type-hero: clamp(32px, 5vw, 72px);
   --type-section: clamp(26px, 3.2vw, 46px);
   --type-subhead: clamp(20px, 2.2vw, 32px);
@@ -43,6 +44,29 @@
 
   /* Motion Timing */
   --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+html[lang="en"] {
+  /* English Font Families (Unbounded display + Roboto sans) */
+  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", sans-serif;
+}
+
+/* Preserve clean connected Arabic cursive typography in RTL */
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Directional icon helper: flips forward/diagonal arrows cleanly in RTL */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Keep phone numbers, Latin handles & numeric ranges naturally LTR */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 *,

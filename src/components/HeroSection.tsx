@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
@@ -12,13 +13,13 @@ import styles from "./HeroSection.module.css";
 const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const QUICK_NAV_LINKS = [
-  { label: "Services", href: "#our-services" },
-  { label: "Schedule", href: "/schedule" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Trainers", href: "/trainers" },
-  { label: "Branches", href: "#branches" },
-  { label: "About", href: "/about-us" },
-  { label: "Contact", href: "/contact-us" },
+  { ar: "الخدمات", en: "Services", href: "#our-services" },
+  { ar: "مواعيد العمل", en: "Schedule", href: "/schedule" },
+  { ar: "الباقات والأسعار", en: "Pricing", href: "#pricing" },
+  { ar: "المدربون", en: "Trainers", href: "/trainers" },
+  { ar: "الفروع", en: "Branches", href: "#branches" },
+  { ar: "من نحن", en: "About", href: "/about-us" },
+  { ar: "تواصل معنا", en: "Contact", href: "/contact-us" },
 ];
 
 const HERO_VIDEO_ID = "9J3gUemvjLg";
@@ -45,6 +46,7 @@ function springDelay(delay: number) {
 }
 
 export function HeroSection() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -165,24 +167,23 @@ export function HeroSection() {
       <div className={styles.mobileHeaderSpacer} aria-hidden="true" />
 
       <div className={styles.heroStage}>
-        {/* Non-sticky top quick-access navigation (scrolls away with hero) */}
-        <nav className={styles.quickNav} aria-label="Quick section links">
+        <nav className={styles.quickNav} aria-label={t("روابط سريعة", "Quick section links")}>
           {QUICK_NAV_LINKS.map((item) =>
             item.href.startsWith("#") ? (
               <a
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 className={styles.quickNavLink}
               >
-                {item.label}
+                {isAr ? item.ar : item.en}
               </a>
             ) : (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 className={styles.quickNavLink}
               >
-                {item.label}
+                {isAr ? item.ar : item.en}
               </Link>
             )
           )}
@@ -250,7 +251,7 @@ export function HeroSection() {
                 )}
                 <div className={styles.badgeInner}>
                   <span className={styles.badgeText}>
-                    Trusted by 100k+ clients
+                    {t("موثوق من أكثر من 100 ألف عضو", "Trusted by 100k+ clients")}
                   </span>
                 </div>
               </motion.div>
@@ -262,7 +263,7 @@ export function HeroSection() {
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.2)}
                 >
-                  Transform
+                  {t("غيّر جسمك", "Transform")}
                 </motion.span>
                 <motion.span
                   className={`${styles.headlineLine} ${styles.headlineYellow}`}
@@ -270,7 +271,7 @@ export function HeroSection() {
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.3)}
                 >
-                  body and mind
+                  {t("ونمط حياتك", "body and mind")}
                 </motion.span>
                 <motion.span
                   className={`${styles.headlineLine} ${styles.headlineWhite}`}
@@ -278,7 +279,7 @@ export function HeroSection() {
                   animate={HERO_ANIMATE}
                   transition={springDelay(0.4)}
                 >
-                  at Power Gym
+                  {t("في باور جيم", "at Power Gym")}
                 </motion.span>
               </h1>
             </div>
@@ -289,9 +290,10 @@ export function HeroSection() {
               animate={HERO_ANIMATE}
               transition={springDelay(0.5)}
             >
-              With thirty years of experience in the health and wellness
-              industry, our fitness solution continues to be a top option
-              throughout Saudi Arabia.
+              {t(
+                "بخبرة تمتد لثلاثين عاماً في عالم اللياقة والصحة، تواصل صالات القوة الرياضية تصدّرها كخيار أول في المملكة العربية السعودية.",
+                "With thirty years of experience in the health and wellness industry, our fitness solution continues to be a top option throughout Saudi Arabia."
+              )}
             </motion.p>
           </div>
 
@@ -303,7 +305,7 @@ export function HeroSection() {
           >
             <div className={styles.ctaDesktop}>
               <PrimaryButton
-                label="See more"
+                label={t("اكتشف المزيد", "See more")}
                 href="#our-services"
                 showIcon={true}
                 rollOnHover={false}
@@ -317,8 +319,13 @@ export function HeroSection() {
               rel="noopener noreferrer"
               className={styles.ctaMobileJoin}
             >
-              <span>Join Now</span>
-              <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+              <span>{t("اشترك الآن", "Join Now")}</span>
+              <ArrowUpRight
+                size={17}
+                strokeWidth={2.5}
+                className="rtl-flip"
+                aria-hidden="true"
+              />
             </a>
           </motion.div>
         </div>

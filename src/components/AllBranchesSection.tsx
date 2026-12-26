@@ -2,15 +2,19 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./AllBranchesSection.module.css";
 
 interface BranchItem {
   id: string;
   name: string;
+  nameAr: string;
   phone: string;
   whatsappHref: string;
   details: string;
+  detailsAr: string;
   coordinates: string;
   image: {
     src: string;
@@ -25,9 +29,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-shati-corniche-dammam",
     name: "Al-Shati Corniche — Dammam",
+    nameAr: "كورنيش الشاطئ — الدمام",
     phone: "055 982 4903",
     whatsappHref: WHATSAPP_URL,
     details: "Category A — Open 24 hours",
+    detailsAr: "الفئة A — مفتوح 24 ساعة",
     coordinates: "26.4530, 50.1190",
     image: {
       src: "/images/powergym/branches/01-alshati-cover.jpg",
@@ -38,9 +44,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-noor-dammam",
     name: "Al-Noor — Dammam",
+    nameAr: "حي النور — الدمام",
     phone: "055 918 7516",
     whatsappHref: WHATSAPP_URL,
     details: "Category B+ — Open 24 hours",
+    detailsAr: "الفئة B+ — مفتوح 24 ساعة",
     coordinates: "26.4040, 50.0360",
     image: {
       src: "/images/powergym/branches/02-alnoor-cover.jpg",
@@ -51,9 +59,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-khaleej-dammam",
     name: "Al-Khaleej — Dammam",
+    nameAr: "حي الخليج — الدمام",
     phone: "055 948 2513",
     whatsappHref: WHATSAPP_URL,
     details: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
+    detailsAr: "الفئة B — السبت–الخميس 7:00 ص–12:00 ص · الجمعة 2:00 م–12:00 ص",
     coordinates: "26.4344, 50.1235",
     image: {
       src: "/images/powergym/branches/03-alkhaleej-cover.jpg",
@@ -64,9 +74,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "ibn-khaldun-dammam",
     name: "Ibn Khaldun — Dammam",
+    nameAr: "ابن خلدون — الدمام",
     phone: "050 840 9349",
     whatsappHref: WHATSAPP_URL,
     details: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
+    detailsAr: "السبت–الخميس 7:00 ص–12:00 ص · الجمعة 2:00 م–12:00 ص",
     coordinates: "26.4207, 50.0888",
     image: {
       src: "/images/powergym/branches/04-ibnkhaldun-cover.jpg",
@@ -77,9 +89,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-thuqba-khobar",
     name: "Al-Thuqba — Al Khobar",
+    nameAr: "الثقبة — الخبر",
     phone: "055 947 3846",
     whatsappHref: WHATSAPP_URL,
     details: "Category B+ — Open 24 hours",
+    detailsAr: "الفئة B+ — مفتوح 24 ساعة",
     coordinates: "26.2794, 50.1883",
     image: {
       src: "/images/powergym/branches/05-althuqba-cover.jpg",
@@ -90,9 +104,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-shweikah-qatif",
     name: "Al-Shweikah — Qatif",
+    nameAr: "الشويكة — القطيف",
     phone: "055 947 2039",
     whatsappHref: WHATSAPP_URL,
     details: "Open 24 hours",
+    detailsAr: "مفتوح 24 ساعة",
     coordinates: "26.5567, 50.0020",
     image: {
       src: "/images/powergym/branches/06-alshweikah-cover.jpg",
@@ -103,9 +119,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-hyper-rashidiyah-ahsa",
     name: "Al-Hyper, Al-Rashidiyah — Al-Ahsa",
+    nameAr: "الهايبر، الراشدية — الأحساء",
     phone: "+966 54 447 7777",
     whatsappHref: WHATSAPP_URL,
     details: "Open 24 hours",
+    detailsAr: "مفتوح 24 ساعة",
     coordinates: "25.4080, 49.5660",
     image: {
       src: "/images/powergym/branches/07-hyper-cover.jpg",
@@ -116,9 +134,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-shahabiyah-ahsa",
     name: "Al-Shahabiyah — Al-Ahsa",
+    nameAr: "الشهابية — الأحساء",
     phone: "050 836 4367",
     whatsappHref: WHATSAPP_URL,
     details: "Category B — Open 24 hours",
+    detailsAr: "الفئة B — مفتوح 24 ساعة",
     coordinates: "25.3547, 49.5853",
     image: {
       src: "/images/powergym/branches/08-alshahabiyah-cover.jpg",
@@ -129,9 +149,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "al-bandariyah-ahsa",
     name: "Al-Bandariyah — Al-Ahsa",
+    nameAr: "البندرية — الأحساء",
     phone: "050 976 0943",
     whatsappHref: WHATSAPP_URL,
     details: "Category B — Open 24 hours",
+    detailsAr: "الفئة B — مفتوح 24 ساعة",
     coordinates: "25.3833, 49.5867",
     image: {
       src: "/images/powergym/branches/09-albandariyah-cover.jpg",
@@ -142,9 +164,11 @@ const BRANCHES: BranchItem[] = [
   {
     id: "eastern-cities-villages-ahsa",
     name: "Eastern Cities & Villages — Al-Ahsa",
+    nameAr: "المدن والقرى الشرقية — الأحساء",
     phone: "+966 54 447 7777",
     whatsappHref: WHATSAPP_URL,
     details: "Open 24 hours",
+    detailsAr: "مفتوح 24 ساعة",
     coordinates: "25.3800, 49.6500",
     image: {
       src: "/images/powergym/branches/10-eastern-villages-cover.jpg",
@@ -177,6 +201,7 @@ function PinIcon() {
 }
 
 export function AllBranchesSection() {
+  const { isAr, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion();
@@ -207,7 +232,7 @@ export function AllBranchesSection() {
       id="branches"
       className={styles.section}
       data-section="all-branches"
-      aria-label="All branches"
+      aria-label={t("جميع الفروع", "All branches")}
     >
       <div className={styles.headerBlock}>
         <motion.h3
@@ -216,7 +241,7 @@ export function AllBranchesSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
         >
-          ALL BRANCHES
+          {t("جميع الفروع", "ALL BRANCHES")}
         </motion.h3>
         <motion.p
           className={styles.subtext}
@@ -224,7 +249,10 @@ export function AllBranchesSection() {
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
-          We have 10 branches across Saudi Arabia for your convenience to choose the one closest to you.
+          {t(
+            "نخدمكم عبر 10 فروع في المنطقة الشرقية بالمملكة العربية السعودية لتختار الفرع الأقرب إليك بكل سهولة.",
+            "We have 10 branches across Saudi Arabia for your convenience to choose the one closest to you."
+          )}
         </motion.p>
       </div>
 
@@ -235,15 +263,16 @@ export function AllBranchesSection() {
         transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.3 }}
       >
         <div className={styles.panel}>
-          {/* Left: Scrollable branch cards */}
           <div className={styles.branchListOuter}>
             <div
               className={styles.branchList}
               role="listbox"
-              aria-label="Power Gym locations"
+              aria-label={t("مواقع فروع باور جيم", "Power Gym locations")}
             >
               {BRANCHES.map((branch) => {
                 const isSelected = branch.id === selectedBranch.id;
+                const branchName = isAr ? branch.nameAr : branch.name;
+                const branchDetails = isAr ? branch.detailsAr : branch.details;
                 return (
                   <div
                     key={branch.id}
@@ -260,21 +289,19 @@ export function AllBranchesSection() {
                         handleSelectBranch(branch.id);
                       }
                     }}
-                    data-branch-id={branch.id}
                   >
                     <div className={styles.thumbWrap}>
                       <Image
                         src={branch.image.src}
                         width={branch.image.width}
                         height={branch.image.height}
-                        alt={branch.name}
-                        sizes="(max-width: 809px) 104px, 192px"
+                        alt={branchName}
+                        sizes="(max-width: 809px) 264px, 160px"
                         className={styles.thumbImg}
                       />
                     </div>
-
                     <div className={styles.cardBody}>
-                      <h4 className={styles.branchName}>{branch.name}</h4>
+                      <h4 className={styles.branchName}>{branchName}</h4>
                       <div className={styles.metaGroup}>
                         <div className={styles.metaRow}>
                           <span className={styles.metaIcon}>
@@ -284,7 +311,7 @@ export function AllBranchesSection() {
                             href={branch.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={styles.metaLink}
+                            className={`${styles.metaLink} ltr-isolate`}
                             onClick={(e) => e.stopPropagation()}
                           >
                             {branch.phone}
@@ -294,7 +321,7 @@ export function AllBranchesSection() {
                           <span className={styles.metaIcon}>
                             <PinIcon />
                           </span>
-                          <p className={styles.metaText}>{branch.details}</p>
+                          <p className={styles.metaText}>{branchDetails}</p>
                         </div>
                       </div>
                     </div>
@@ -304,18 +331,21 @@ export function AllBranchesSection() {
             </div>
           </div>
 
-          {/* Right: Dark-styled Google Map + instant Directions bar */}
           <div className={styles.mapWrap}>
             {!mapLoaded && (
               <div className={styles.mapLoading} aria-hidden="true">
                 <span className={styles.mapLoadingDot} />
-                <span>Loading map…</span>
+                <span>{t("جاري تحميل الخريطة…", "Loading map…")}</span>
               </div>
             )}
             {inView && (
               <iframe
                 key={selectedBranch.id}
-                title={`Map of ${selectedBranch.name}`}
+                title={
+                  isAr
+                    ? `خريطة فرع ${selectedBranch.nameAr}`
+                    : `Map of ${selectedBranch.name}`
+                }
                 src={mapSrc}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -327,8 +357,12 @@ export function AllBranchesSection() {
             )}
             <div className={styles.mapActionBar}>
               <div className={styles.mapBranchInfo}>
-                <span className={styles.mapBranchName}>{selectedBranch.name}</span>
-                <span className={styles.mapBranchHours}>{selectedBranch.details}</span>
+                <span className={styles.mapBranchName}>
+                  {isAr ? selectedBranch.nameAr : selectedBranch.name}
+                </span>
+                <span className={styles.mapBranchHours}>
+                  {isAr ? selectedBranch.detailsAr : selectedBranch.details}
+                </span>
               </div>
               <div className={styles.mapActions}>
                 <a
@@ -337,8 +371,13 @@ export function AllBranchesSection() {
                   rel="noopener noreferrer"
                   className={styles.directionsBtn}
                 >
-                  <span>Get Directions</span>
-                  <span aria-hidden="true">↗</span>
+                  <span>{t("الاتجاهات", "Get Directions")}</span>
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={2.4}
+                    className="rtl-flip"
+                    aria-hidden="true"
+                  />
                 </a>
                 <a
                   href={selectedBranch.whatsappHref}
@@ -346,7 +385,7 @@ export function AllBranchesSection() {
                   rel="noopener noreferrer"
                   className={styles.whatsappBtn}
                 >
-                  WhatsApp
+                  {t("واتساب", "WhatsApp")}
                 </a>
               </div>
             </div>

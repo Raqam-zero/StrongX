@@ -10,28 +10,28 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { StrongXLogo } from "./StrongXLogo";
 import styles from "./ViewportFrame.module.css";
 
 const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Schedule", href: "/schedule" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Trainers", href: "/trainers" },
-  // { label: "Blog", href: "/blog" }, // Hidden per client request; route preserved
-  { label: "Contact Us", href: "/contact-us" },
+  { ar: "الرئيسية", en: "Home", href: "/" },
+  { ar: "من نحن", en: "About Us", href: "/about-us" },
+  { ar: "مواعيد العمل", en: "Schedule", href: "/schedule" },
+  { ar: "الباقات والأسعار", en: "Pricing", href: "/#pricing" },
+  { ar: "المدربون", en: "Trainers", href: "/trainers" },
+  { ar: "تواصل معنا", en: "Contact Us", href: "/contact-us" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "Gym", href: "/gym" },
-  { label: "Aerobics", href: "/yoga" },
-  { label: "CrossFit", href: "/kickfit" },
-  { label: "Group X", href: "/group-x" },
-  { label: "Swimming", href: "/swimming" },
+  { ar: "الجيم", en: "Gym", href: "/gym" },
+  { ar: "السويدي والأيروبكس", en: "Aerobics", href: "/yoga" },
+  { ar: "الكروس فت", en: "CrossFit", href: "/kickfit" },
+  { ar: "الحصص الجماعية", en: "Group X", href: "/group-x" },
+  { ar: "المسبح", en: "Swimming", href: "/swimming" },
 ];
 
 interface FrameContour {
@@ -231,16 +231,18 @@ export function ViewportFrame() {
   });
   const activeProgress = prefersReduced ? scrollYProgress : smoothScrollProgress;
 
+  const { isAr, isRtl, toggleLang, t } = useLanguage();
   const sweepEase = [0.76, 0, 0.24, 1] as const;
+  const sweepOffset = isRtl ? "100%" : "-100%";
 
   return (
     <div ref={rootRef} className={styles.frameRoot} data-component="viewport-frame">
-      {/* Mobile-only Clean Sticky Top Navbar + Fitlee Frosted Dropdown (<= 767px) */}
-      <header className={styles.mobileNavbar} aria-label="Mobile navigation">
+      {/* Mobile-only Clean Sticky Top Navbar + Frosted Dropdown (<= 767px) */}
+      <header className={styles.mobileNavbar} aria-label={t("القائمة الرئيسية", "Mobile navigation")}>
         <Link
           href="/"
           className={styles.mobileLogoLink}
-          aria-label="Power Gym Home"
+          aria-label={t("صالات القوة الرياضية — الرئيسية", "Power Gym Home")}
           onClick={() => setMenuOpen(false)}
         >
           <span className={styles.mobileLogoInner}>
@@ -248,19 +250,35 @@ export function ViewportFrame() {
           </span>
         </Link>
 
-        <button
-          type="button"
-          className={`${styles.mobileMenuBtn} ${
-            menuOpen ? styles.mobileMenuBtnOpen : ""
-          }`}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="powergym-mobile-dropdown"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span className={styles.mobileBarTop} aria-hidden="true" />
-          <span className={styles.mobileBarBottom} aria-hidden="true" />
-        </button>
+        <div className={styles.mobileHeaderActions}>
+          <button
+            type="button"
+            className={styles.mobileLangBtn}
+            onClick={toggleLang}
+            aria-label={isAr ? "Switch to English" : "التحويل إلى العربية"}
+          >
+            <Globe size={14} strokeWidth={2} aria-hidden="true" />
+            <span>{isAr ? "EN" : "عربي"}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.mobileMenuBtn} ${
+              menuOpen ? styles.mobileMenuBtnOpen : ""
+            }`}
+            aria-label={
+              menuOpen
+                ? t("إغلاق القائمة", "Close navigation menu")
+                : t("فتح القائمة", "Open navigation menu")
+            }
+            aria-expanded={menuOpen}
+            aria-controls="powergym-mobile-dropdown"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className={styles.mobileBarTop} aria-hidden="true" />
+            <span className={styles.mobileBarBottom} aria-hidden="true" />
+          </button>
+        </div>
 
         <motion.span
           className={styles.mobileProgressBar}
@@ -284,7 +302,7 @@ export function ViewportFrame() {
             <motion.nav
               id="powergym-mobile-dropdown"
               className={styles.mobileDropdownSheet}
-              aria-label="Mobile menu"
+              aria-label={t("قائمة الجوال", "Mobile menu")}
               initial={{ opacity: 0, y: -18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -18 }}
@@ -292,16 +310,17 @@ export function ViewportFrame() {
             >
               <div className={styles.mobileNavList}>
                 {[
-                  { label: "Home", href: "/" },
-                  { label: "Services", href: "/#our-services" },
-                  { label: "Trainers", href: "/trainers" },
-                  { label: "Branches", href: "/#branches" },
-                  { label: "Pricing", href: "/#pricing" },
-                  { label: "About", href: "/about-us" },
-                  { label: "Contact", href: "/contact-us" },
+                  { label: t("الرئيسية", "Home"), href: "/" },
+                  { label: t("الخدمات", "Services"), href: "/#our-services" },
+                  { label: t("مواعيد العمل", "Schedule"), href: "/schedule" },
+                  { label: t("المدربون", "Trainers"), href: "/trainers" },
+                  { label: t("الفروع", "Branches"), href: "/#branches" },
+                  { label: t("الباقات والأسعار", "Pricing"), href: "/#pricing" },
+                  { label: t("من نحن", "About"), href: "/about-us" },
+                  { label: t("تواصل معنا", "Contact"), href: "/contact-us" },
                 ].map((item, idx) => (
                   <motion.div
-                    key={item.label}
+                    key={item.href}
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -328,13 +347,29 @@ export function ViewportFrame() {
                 className={styles.mobileDropdownCta}
                 onClick={() => setMenuOpen(false)}
               >
-                <span>Join Now</span>
-                <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+                <span>{t("اشترك الآن", "Join Now")}</span>
+                <ArrowUpRight
+                  size={17}
+                  strokeWidth={2.5}
+                  className="rtl-flip"
+                  aria-hidden="true"
+                />
               </a>
             </motion.nav>
           </div>
         )}
       </AnimatePresence>
+
+      {/* Desktop/Tablet Floating Language Pill */}
+      <button
+        type="button"
+        className={styles.desktopLangBtn}
+        onClick={toggleLang}
+        aria-label={isAr ? "Switch to English" : "التحويل إلى العربية"}
+      >
+        <Globe size={14} strokeWidth={2} aria-hidden="true" />
+        <span>{isAr ? "EN" : "عربي"}</span>
+      </button>
 
       {/* 4 Fixed Viewport Bezel Edges (Desktop/Tablet) */}
       <div className={styles.edgeTop} aria-hidden="true" />
@@ -346,12 +381,12 @@ export function ViewportFrame() {
       <CornerFillet className={styles.viewportCornerBL} />
 
       {/* Top-Left Logo Notch with continuous curved wing */}
-      <div className={styles.logoNotchWrap}>
+      <div className={styles.logoNotchWrap} dir="ltr">
         <Link
           ref={logoLinkRef}
           href="/"
           className={styles.logoNotch}
-          aria-label="Power Gym Home"
+          aria-label={t("صالات القوة الرياضية — الرئيسية", "Power Gym Home")}
           onClick={() => setMenuOpen(false)}
         >
           <span className={styles.logoInner}>
@@ -363,7 +398,7 @@ export function ViewportFrame() {
       </div>
 
       {/* Top-Right Menu Toggle Notch with continuous curved wing */}
-      <div className={styles.menuNotchWrap}>
+      <div className={styles.menuNotchWrap} dir="ltr">
         <MenuWing />
         <button
           ref={menuBtnRef}
@@ -371,7 +406,11 @@ export function ViewportFrame() {
           className={`${styles.menuToggleBtn} ${
             menuOpen ? styles.menuToggleBtnOpen : ""
           }`}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen
+              ? t("إغلاق القائمة", "Close navigation menu")
+              : t("فتح القائمة", "Open navigation menu")
+          }
           aria-expanded={menuOpen}
           aria-controls="powergym-fullscreen-menu"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -383,7 +422,7 @@ export function ViewportFrame() {
       </div>
 
       {/* Bottom-Right Fixed CTA Notch hugging the slanted Join Now button */}
-      <div className={styles.ctaNotchWrap}>
+      <div className={styles.ctaNotchWrap} dir="ltr">
         <CornerFillet className={styles.ctaCornerTop} />
         <CtaWing />
         <div ref={ctaBoxRef} className={styles.ctaNotch}>
@@ -393,9 +432,14 @@ export function ViewportFrame() {
             rel="noopener noreferrer"
             className={styles.ctaBtn}
           >
-            <span className={styles.ctaBtnLabel}>
-              <span>Join Now</span>
-              <ArrowUpRight size={16} strokeWidth={2.5} aria-hidden="true" />
+            <span className={styles.ctaBtnLabel} dir={isRtl ? "rtl" : "ltr"}>
+              <span>{t("اشترك الآن", "Join Now")}</span>
+              <ArrowUpRight
+                size={16}
+                strokeWidth={2.5}
+                className="rtl-flip"
+                aria-hidden="true"
+              />
             </span>
           </a>
         </div>
@@ -438,32 +482,31 @@ export function ViewportFrame() {
             className={styles.menuOverlayRoot}
             role="dialog"
             aria-modal="true"
-            aria-label="Power Gym navigation menu"
+            aria-label={t("قائمة التنقل الرئيسية", "Power Gym navigation menu")}
           >
-            {/* Layered sweep backgrounds matching Fightness 3-layer transition */}
             <motion.div
               className={styles.menuSweepLayer3}
-              initial={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              initial={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               animate={prefersReduced ? { opacity: 1 } : { x: "0%" }}
-              exit={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              exit={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               transition={{ duration: 0.45, ease: sweepEase }}
               aria-hidden="true"
             />
             <motion.div
               className={styles.menuSweepLayer2}
-              initial={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              initial={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               animate={prefersReduced ? { opacity: 1 } : { x: "0%" }}
-              exit={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              exit={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               transition={{ duration: 0.48, delay: 0.06, ease: sweepEase }}
               aria-hidden="true"
             />
             <motion.nav
               className={styles.menuSweepLayer1}
-              initial={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              initial={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               animate={prefersReduced ? { opacity: 1 } : { x: "0%" }}
-              exit={prefersReduced ? { opacity: 0 } : { x: "-100%" }}
+              exit={prefersReduced ? { opacity: 0 } : { x: sweepOffset }}
               transition={{ duration: 0.52, delay: 0.12, ease: sweepEase }}
-              aria-label="Main navigation"
+              aria-label={t("القائمة الرئيسية", "Main navigation")}
             >
               <div className={styles.menuInner}>
                 <ul className={styles.menuNavList}>
@@ -476,7 +519,7 @@ export function ViewportFrame() {
                         }`}
                         onClick={() => setMenuOpen(false)}
                       >
-                        {item.label}
+                        {isAr ? item.ar : item.en}
                       </Link>
                     </li>
                   ))}
@@ -491,7 +534,7 @@ export function ViewportFrame() {
                       }`}
                       onClick={() => setMenuOpen(false)}
                     >
-                      Services
+                      {t("الخدمات", "Services")}
                     </Link>
                     <div className={styles.menuServicesRow}>
                       {SERVICE_LINKS.map((svc) => (
@@ -501,7 +544,7 @@ export function ViewportFrame() {
                           className={styles.menuServiceChip}
                           onClick={() => setMenuOpen(false)}
                         >
-                          {svc.label}
+                          {isAr ? svc.ar : svc.en}
                         </Link>
                       ))}
                     </div>
@@ -516,7 +559,7 @@ export function ViewportFrame() {
                         }`}
                         onClick={() => setMenuOpen(false)}
                       >
-                        {item.label}
+                        {isAr ? item.ar : item.en}
                       </Link>
                     </li>
                   ))}
@@ -524,19 +567,45 @@ export function ViewportFrame() {
 
                 <div className={styles.menuMetaCol}>
                   <div className={styles.menuMetaBlock}>
-                    <span className={styles.menuMetaLabel}>Opening Hours</span>
+                    <span className={styles.menuMetaLabel}>
+                      {t("اللغة", "Language")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleLang}
+                      className={styles.menuLangToggle}
+                    >
+                      <Globe size={15} aria-hidden="true" />
+                      <span>
+                        {isAr ? "Switch to English" : "التحويل إلى العربية"}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className={styles.menuMetaBlock}>
+                    <span className={styles.menuMetaLabel}>
+                      {t("ساعات العمل", "Opening Hours")}
+                    </span>
                     <span className={styles.menuMetaValue}>
-                      Open 24 Hours · Flagship Branches
+                      {t(
+                        "مفتوح 24 ساعة · الفروع الرئيسية",
+                        "Open 24 Hours · Flagship Branches"
+                      )}
                       <br />
-                      Closed Fri 1:00 AM–2:00 PM for maintenance
+                      {t(
+                        "مغلق الجمعة 1:00 ص – 2:00 م للصيانة",
+                        "Closed Fri 1:00 AM–2:00 PM for maintenance"
+                      )}
                     </span>
                   </div>
 
                   <div className={styles.menuMetaBlock}>
-                    <span className={styles.menuMetaLabel}>Contact</span>
+                    <span className={styles.menuMetaLabel}>
+                      {t("التواصل", "Contact")}
+                    </span>
                     <a
                       href="tel:+966544477777"
-                      className={`${styles.menuMetaValue} ${styles.menuMetaLink}`}
+                      className={`${styles.menuMetaValue} ${styles.menuMetaLink} ltr-isolate`}
                     >
                       +966 54 447 7777
                     </a>
@@ -546,12 +615,14 @@ export function ViewportFrame() {
                       rel="noopener noreferrer"
                       className={`${styles.menuMetaValue} ${styles.menuMetaLink}`}
                     >
-                      WhatsApp Support
+                      {t("دعم واتساب المباشر", "WhatsApp Support")}
                     </a>
                   </div>
 
                   <div className={styles.menuMetaBlock}>
-                    <span className={styles.menuMetaLabel}>Follow Us</span>
+                    <span className={styles.menuMetaLabel}>
+                      {t("تابعنا", "Follow Us")}
+                    </span>
                     <div className={styles.menuSocialRow}>
                       <a
                         href="https://www.instagram.com/powergym.sa/"

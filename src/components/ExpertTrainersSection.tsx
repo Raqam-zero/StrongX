@@ -12,15 +12,18 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ExpertTrainersSection.module.css";
 
 interface TrainerData {
   id: string;
+  roleKey: "IFBB Pro" | "Bodybuilding Champion" | "Personal Coach";
   verticalRole: string;
+  verticalRoleAr: string;
   verticalName: string;
-  hoverName: string;
-  hoverRole: string;
+  verticalNameAr: string;
   hoverBio: string;
+  hoverBioAr: string;
   image: {
     src: string;
     width: number;
@@ -35,12 +38,15 @@ interface TrainerData {
 const TRAINERS: TrainerData[] = [
   {
     id: "hassan-al-qaisoom",
+    roleKey: "IFBB Pro",
     verticalRole: "IFBB Pro",
+    verticalRoleAr: "محترف IFBB Pro",
     verticalName: "HASSAN AL-QAISOOM",
-    hoverName: "HASSAN AL-QAISOOM",
-    hoverRole: "IFBB Pro",
+    verticalNameAr: "حسن القيسوم",
     hoverBio:
       "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
+    hoverBioAr:
+      "بطل محترف (IFBB Pro) في صالات القوة الرياضية، حاز على تكريم النادي لإنجازه وحصوله على ميدالية في البطولات.",
     image: {
       src: "/images/powergym/trainers/01-hassan-alqaisoom-cover.jpg",
       width: 1408,
@@ -52,12 +58,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "abdullah-buhaleem",
+    roleKey: "IFBB Pro",
     verticalRole: "IFBB Pro",
+    verticalRoleAr: "محترف IFBB Pro",
     verticalName: "ABDULLAH BUHALEEM",
-    hoverName: "ABDULLAH BUHALEEM",
-    hoverRole: "IFBB Pro",
+    verticalNameAr: "عبدالله بوحليم",
     hoverBio:
       "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
+    hoverBioAr:
+      "بطل محترف حقق المركز الثالث في بطولة هونغ كونغ للمحترفين (Hong Kong Pro Show).",
     image: {
       src: "/images/powergym/trainers/02-abdullah-buhaleem-cover.jpg",
       width: 1152,
@@ -69,12 +78,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "ali-abu-al-makarem",
+    roleKey: "IFBB Pro",
     verticalRole: "IFBB Pro",
+    verticalRoleAr: "محترف IFBB Pro",
     verticalName: "ALI ABU AL-MAKAREM",
-    hoverName: "ALI ABU AL-MAKAREM",
-    hoverRole: "IFBB Pro",
+    verticalNameAr: "علي أبو المكارم",
     hoverBio:
       "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
+    hoverBioAr:
+      "بطل محترف (IFBB Pro) وحاصل على لقب بطل أبطال المملكة.",
     image: {
       src: "/images/powergym/trainers/03-ali-abu-almakarem-cover.jpg",
       width: 1152,
@@ -86,12 +98,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "meshaal-al-hassan",
+    roleKey: "IFBB Pro",
     verticalRole: "IFBB Pro",
+    verticalRoleAr: "محترف IFBB Pro",
     verticalName: "MESHAAL AL-HASSAN",
-    hoverName: "MESHAAL AL-HASSAN",
-    hoverRole: "IFBB Pro",
+    verticalNameAr: "مشعل الحسن",
     hoverBio:
       "Meshaal is a professional champion of Power Gym who competed at Saudi Classic 2026.",
+    hoverBioAr:
+      "بطل محترف في صالات القوة الرياضية وشارك في بطولة سعودي كلاسيك 2026.",
     image: {
       src: "/images/powergym/trainers/04-meshaal-alhassan-cover.jpg",
       width: 1152,
@@ -103,12 +118,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "mohamed-al-bagshi",
+    roleKey: "IFBB Pro",
     verticalRole: "IFBB Pro",
+    verticalRoleAr: "محترف IFBB Pro",
     verticalName: "MOHAMED AL-BAGSHI",
-    hoverName: "MOHAMED AL-BAGSHI",
-    hoverRole: "IFBB Pro",
+    verticalNameAr: "محمد البقشي",
     hoverBio:
       "Mohamed is an international professional champion preparing for the Evls Prague Pro.",
+    hoverBioAr:
+      "بطل دولي محترف يستعد للمشاركة في بطولة Evls Prague Pro.",
     image: {
       src: "/images/powergym/trainers/05-mohamed-albagshi-cover.jpg",
       width: 1152,
@@ -120,12 +138,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "abdullah-al-boali",
+    roleKey: "Bodybuilding Champion",
     verticalRole: "Bodybuilding Champion",
+    verticalRoleAr: "بطل كمال أجسام",
     verticalName: "ABDULLAH AL-BOALI",
-    hoverName: "ABDULLAH AL-BOALI",
-    hoverRole: "Bodybuilding Champion",
+    verticalNameAr: "عبدالله البوعلي",
     hoverBio:
       "Abdullah is a bodybuilding champion who reached the podium with Power Gym.",
+    hoverBioAr:
+      "بطل كمال أجسام صعد إلى منصات التتويج مع صالات القوة الرياضية.",
     image: {
       src: "/images/powergym/trainers/06-abdullah-alboali-cover.jpg",
       width: 1152,
@@ -137,12 +158,13 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "baqer-al-hassan",
+    roleKey: "Bodybuilding Champion",
     verticalRole: "Bodybuilding Champion",
+    verticalRoleAr: "بطل كمال أجسام",
     verticalName: "BAQER AL-HASSAN",
-    hoverName: "BAQER AL-HASSAN",
-    hoverRole: "Bodybuilding Champion",
-    hoverBio:
-      "Baqer is a bodybuilding champion with Power Gym.",
+    verticalNameAr: "باقر الحسن",
+    hoverBio: "Baqer is a bodybuilding champion with Power Gym.",
+    hoverBioAr: "بطل كمال أجسام في صالات القوة الرياضية.",
     image: {
       src: "/images/powergym/trainers/07-baqer-alhassan-cover.jpg",
       width: 1152,
@@ -154,12 +176,13 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "yousef-al-nuaimi",
+    roleKey: "Bodybuilding Champion",
     verticalRole: "Bodybuilding Champion",
+    verticalRoleAr: "بطل كمال أجسام",
     verticalName: "YOUSEF AL-NUAIMI",
-    hoverName: "YOUSEF AL-NUAIMI",
-    hoverRole: "Bodybuilding Champion",
-    hoverBio:
-      "Yousef is a bodybuilding champion with Power Gym.",
+    verticalNameAr: "يوسف النعيمي",
+    hoverBio: "Yousef is a bodybuilding champion with Power Gym.",
+    hoverBioAr: "بطل كمال أجسام في صالات القوة الرياضية.",
     image: {
       src: "/images/powergym/trainers/08-yousef-alnuaimi-cover.jpg",
       width: 1152,
@@ -171,12 +194,15 @@ const TRAINERS: TrainerData[] = [
   },
   {
     id: "akram-buarish",
+    roleKey: "Personal Coach",
     verticalRole: "Personal Coach",
+    verticalRoleAr: "مدرب شخصي معتمد",
     verticalName: "AKRAM BUARISH",
-    hoverName: "AKRAM BUARISH",
-    hoverRole: "Personal Coach",
+    verticalNameAr: "أكرم بوعريش",
     hoverBio:
       "Akram is a certified personal coach and bodybuilding champion with Power Gym.",
+    hoverBioAr:
+      "مدرب شخصي معتمد وبطل كمال أجسام في صالات القوة الرياضية.",
     image: {
       src: "/images/powergym/trainers/09-akram-buarish-cover.jpg",
       width: 1152,
@@ -223,12 +249,14 @@ function InfoCardWatermark() {
 
 function TrainerCard({
   trainer,
+  isAr,
   inView,
   prefersReduced,
   activeCardId,
   setActiveCardId,
 }: {
   trainer: TrainerData;
+  isAr: boolean;
   inView: boolean;
   prefersReduced: boolean | null;
   activeCardId: string | null;
@@ -269,6 +297,10 @@ function TrainerCard({
     updatePointer(e.clientX, e.clientY);
   };
 
+  const displayName = isAr ? trainer.verticalNameAr : trainer.verticalName;
+  const displayRole = isAr ? trainer.verticalRoleAr : trainer.verticalRole;
+  const displayBio = isAr ? trainer.hoverBioAr : trainer.hoverBio;
+
   return (
     <motion.article
       className={styles.card}
@@ -296,14 +328,13 @@ function TrainerCard({
         onMouseMove={handleMouseMove}
       >
         <div className={styles.photoInner}>
-          {/* Social link top-left (Instagram only) */}
           <div className={styles.socialRail}>
             <a
               href={trainer.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialBtn}
-              aria-label={`${trainer.verticalName} on Instagram`}
+              aria-label={`${displayName} on Instagram`}
               onClick={(e) => e.stopPropagation()}
             >
               <InstagramIcon />
@@ -314,7 +345,7 @@ function TrainerCard({
             src={trainer.image.src}
             width={trainer.image.width}
             height={trainer.image.height}
-            alt={`${trainer.verticalName} - ${trainer.verticalRole}`}
+            alt={`${displayName} - ${displayRole}`}
             sizes="(max-width: 809px) 300px, (max-width: 1199px) 360px, 417px"
             className={styles.portraitImg}
             style={
@@ -325,13 +356,12 @@ function TrainerCard({
           />
         </div>
 
-        {/* Hover / Tap Yellow Bio Card (buttery-smooth spring cursor follow + scale) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               className={styles.infoCard}
               role="region"
-              aria-label={`${trainer.hoverName} details`}
+              aria-label={`${displayName} details`}
               style={
                 hasPointer && !prefersReduced
                   ? { left: 0, top: 0, bottom: "auto", x: springX, y: springY }
@@ -355,22 +385,21 @@ function TrainerCard({
             >
               <InfoCardWatermark />
               <div className={styles.infoHeader}>
-                <h6 className={styles.infoName}>{trainer.hoverName}</h6>
-                <p className={styles.infoRole}>{trainer.hoverRole}</p>
+                <h6 className={styles.infoName}>{displayName}</h6>
+                <p className={styles.infoRole}>{displayRole}</p>
               </div>
-              <p className={styles.infoBio}>{trainer.hoverBio}</p>
+              <p className={styles.infoBio}>{displayBio}</p>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Right-hand rotated vertical role & name */}
       <div className={styles.labelTrack} aria-hidden="true">
         <div className={styles.labelRotated}>
           <div className={styles.accentLine} />
           <div className={styles.labelTextGroup}>
-            <h6 className={styles.trainerRole}>{trainer.verticalRole}</h6>
-            <h3 className={styles.trainerName}>{trainer.verticalName}</h3>
+            <h6 className={styles.trainerRole}>{displayRole}</h6>
+            <h3 className={styles.trainerName}>{displayName}</h3>
           </div>
         </div>
       </div>
@@ -379,13 +408,17 @@ function TrainerCard({
 }
 
 const ROLE_FILTERS = [
-  "All",
-  "IFBB Pro",
-  "Bodybuilding Champion",
-  "Personal Coach",
+  { key: "All", ar: "الكل", en: "All" },
+  { key: "IFBB Pro", ar: "محترف IFBB Pro", en: "IFBB Pro" },
+  {
+    key: "Bodybuilding Champion",
+    ar: "أبطال كمال الأجسام",
+    en: "Bodybuilding Champion",
+  },
+  { key: "Personal Coach", ar: "مدرب شخصي", en: "Personal Coach" },
 ] as const;
 
-type RoleFilter = (typeof ROLE_FILTERS)[number];
+type RoleFilter = (typeof ROLE_FILTERS)[number]["key"];
 
 interface ExpertTrainersSectionProps {
   mode?: "preview" | "full";
@@ -394,6 +427,7 @@ interface ExpertTrainersSectionProps {
 export function ExpertTrainersSection({
   mode = "preview",
 }: ExpertTrainersSectionProps) {
+  const { isAr, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.05 });
   const prefersReduced = useReducedMotion();
@@ -405,7 +439,7 @@ export function ExpertTrainersSection({
       ? TRAINERS.slice(0, 4)
       : selectedRole === "All"
       ? TRAINERS
-      : TRAINERS.filter((t) => t.hoverRole === selectedRole);
+      : TRAINERS.filter((tr) => tr.roleKey === selectedRole);
 
   const leftTrainers = visibleTrainers.filter((_, idx) => idx % 2 === 0);
   const rightTrainers = visibleTrainers.filter((_, idx) => idx % 2 === 1);
@@ -416,9 +450,8 @@ export function ExpertTrainersSection({
       id="trainers"
       className={styles.section}
       data-section="expert-trainers"
-      aria-label="Expert trainers"
+      aria-label={t("مدربون خبراء", "Expert trainers")}
     >
-      {/* Background portrait & 80% black overlay */}
       <div className={styles.bgMedia} aria-hidden="true">
         <Image
           src="/images/A1Yi2CbcmDfGLrAKZpFKVI8A4.jpg"
@@ -437,7 +470,7 @@ export function ExpertTrainersSection({
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
         >
-          EXPERT TRAINERS
+          {t("مدربون وأبطال خبراء", "EXPERT TRAINERS")}
         </motion.h3>
         <motion.p
           className={styles.subtext}
@@ -445,20 +478,27 @@ export function ExpertTrainersSection({
           animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
-          Achieve your fitness goals with our experienced and passionate trainers at Power Gym.
+          {t(
+            "حقّق أهدافك الرياضية بإشراف نخبة من الأبطال المحترفين والمدربين المعتمدين في صالات القوة الرياضية.",
+            "Achieve your fitness goals with our experienced and passionate trainers at Power Gym."
+          )}
         </motion.p>
 
         {mode === "full" && (
-          <div className={styles.filterBar} role="tablist" aria-label="Filter trainers by role">
+          <div
+            className={styles.filterBar}
+            role="tablist"
+            aria-label={t("تصفية المدربين", "Filter trainers by role")}
+          >
             {ROLE_FILTERS.map((role) => {
               const count =
-                role === "All"
+                role.key === "All"
                   ? TRAINERS.length
-                  : TRAINERS.filter((t) => t.hoverRole === role).length;
-              const isActive = selectedRole === role;
+                  : TRAINERS.filter((tr) => tr.roleKey === role.key).length;
+              const isActive = selectedRole === role.key;
               return (
                 <button
-                  key={role}
+                  key={role.key}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
@@ -466,11 +506,11 @@ export function ExpertTrainersSection({
                     isActive ? styles.filterPillActive : ""
                   }`}
                   onClick={() => {
-                    setSelectedRole(role);
+                    setSelectedRole(role.key);
                     setActiveCardId(null);
                   }}
                 >
-                  <span>{role}</span>
+                  <span>{isAr ? role.ar : role.en}</span>
                   <span className={styles.filterCount}>{count}</span>
                 </button>
               );
@@ -485,6 +525,7 @@ export function ExpertTrainersSection({
             <TrainerCard
               key={trainer.id}
               trainer={trainer}
+              isAr={isAr}
               inView={inView}
               prefersReduced={prefersReduced}
               activeCardId={activeCardId}
@@ -498,6 +539,7 @@ export function ExpertTrainersSection({
             <TrainerCard
               key={trainer.id}
               trainer={trainer}
+              isAr={isAr}
               inView={inView}
               prefersReduced={prefersReduced}
               activeCardId={activeCardId}
@@ -510,8 +552,18 @@ export function ExpertTrainersSection({
       {mode === "preview" && (
         <div className={styles.viewAllWrap}>
           <Link href="/trainers" className={styles.viewAllBtn}>
-            <span>View All {TRAINERS.length} Trainers</span>
-            <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
+            <span>
+              {t(
+                `عرض جميع المدربين (${TRAINERS.length})`,
+                `View All ${TRAINERS.length} Trainers`
+              )}
+            </span>
+            <ArrowRight
+              size={18}
+              strokeWidth={2.2}
+              className="rtl-flip"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       )}

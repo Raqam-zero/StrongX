@@ -4,15 +4,20 @@ import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { AMENITIES } from "@/data/services";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ServiceAmenitiesSection.module.css";
 
 export function ServiceAmenitiesSection() {
+  const { t } = useLanguage();
   const prefersReduced = useReducedMotion();
 
   return (
     <section
       className={styles.section}
-      aria-label="Enjoy the best amenities for free at Power Gym"
+      aria-label={t(
+        "استمتع بأفضل المرافق مجاناً في باور جيم",
+        "Enjoy the best amenities for free at Power Gym"
+      )}
     >
       <div className={styles.container}>
         <motion.div
@@ -23,11 +28,16 @@ export function ServiceAmenitiesSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className={styles.heading}>
-            ENJOY THE BEST AMENITIES FOR FREE AT POWER GYM
+            {t(
+              "استمتع بأفضل المرافق مجاناً في صالات القوة",
+              "ENJOY THE BEST AMENITIES FOR FREE AT POWER GYM"
+            )}
           </h2>
           <p className={styles.subtext}>
-            At Power Gym, guests enjoy comfortable access to our amenities,
-            including: steam rooms, showers, and personal lockers.
+            {t(
+              "يستمتع أعضاؤنا بدخول مجاني ومريح لأفضل المرافق، بما في ذلك غرف البخار، الاستحمام، والخزائن الشخصية.",
+              "At Power Gym, guests enjoy comfortable access to our amenities, including: steam rooms, showers, and personal lockers."
+            )}
           </p>
         </motion.div>
 
