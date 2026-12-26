@@ -361,17 +361,15 @@ export function ViewportFrame() {
         )}
       </AnimatePresence>
 
-      {/* Desktop/Tablet Glass Segmented Language Pill matching Hero Navbar */}
+      {/* Desktop/Tablet Compact Language Pill matching Back-to-Top Button */}
       <button
         type="button"
         className={styles.desktopLangBtn}
         onClick={toggleLang}
         aria-label={isAr ? "Switch to English" : "التحويل إلى العربية"}
       >
-        <Globe size={15} strokeWidth={2} className={styles.langGlobe} aria-hidden="true" />
-        <span className={isAr ? styles.langSegActive : styles.langSeg}>عربي</span>
-        <span className={styles.langSep} aria-hidden="true" />
-        <span className={!isAr ? styles.langSegActive : styles.langSeg}>EN</span>
+        <Globe size={14} strokeWidth={2.2} aria-hidden="true" />
+        <span className={styles.desktopLangLabel}>{isAr ? "EN" : "عربي"}</span>
       </button>
 
       {/* 4 Fixed Viewport Bezel Edges (Desktop/Tablet) */}
