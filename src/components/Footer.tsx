@@ -9,6 +9,7 @@ const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const EXPLORE_LINKS = [
   { label: "Services", href: "/#our-services" },
+  { label: "Schedule", href: "/schedule" },
   { label: "Gym", href: "/gym" },
   { label: "About", href: "/about-us" },
   { label: "Trainers", href: "/trainers" },

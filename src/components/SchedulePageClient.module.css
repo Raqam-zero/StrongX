@@ -1,0 +1,658 @@
+.page {
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding-top: 112px;
+  padding-bottom: 96px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Hero */
+.hero {
+  width: 100%;
+  padding-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin-bottom: 14px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--type-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin: 0 0 16px;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 620px;
+  margin: 0 0 32px;
+}
+
+/* Summary Strip */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summaryCard {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryCardHighlight {
+  border-color: rgba(239, 217, 21, 0.35);
+  background: linear-gradient(180deg, rgba(239, 217, 21, 0.06) 0%, #111114 100%);
+}
+
+.summaryTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dotYellow {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-yellow);
+}
+
+.dotMuted {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.summaryLabel {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.summaryTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.summaryMeta {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0;
+}
+
+/* Explorer */
+.explorerSection {
+  width: 100%;
+}
+
+.filterBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cityTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cityTab {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background-color: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cityTab:hover {
+  border-color: rgba(239, 217, 21, 0.45);
+  color: var(--color-white);
+}
+
+.cityTabActive {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: #070708;
+  font-weight: 700;
+}
+
+.cityTabActive:hover {
+  color: #070708;
+}
+
+.branchRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.branchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.branchPill:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+}
+
+.branchPillActive {
+  background-color: rgba(239, 217, 21, 0.12);
+  border-color: var(--color-yellow);
+  color: var(--color-white);
+}
+
+.branchPillName {
+  font-weight: 600;
+}
+
+.branchPillTag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.branchPillActive .branchPillTag {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+/* Schedule Card */
+.scheduleCard {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.cardHeader {
+  padding: 28px 28px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cardHeaderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.statusPill24 {
+  background-color: rgba(239, 217, 21, 0.16);
+  color: var(--color-yellow);
+  border: 1px solid rgba(239, 217, 21, 0.35);
+}
+
+.statusPillLtd {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.categoryPill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.branchHeading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.phoneLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: rgba(255, 255, 255, 0.76);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.phoneLink:hover {
+  color: var(--color-yellow);
+}
+
+.cardHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.directionsBtn,
+.whatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.directionsBtn {
+  background-color: var(--color-yellow);
+  color: #070708;
+}
+
+.directionsBtn:hover {
+  background-color: #f6e444;
+}
+
+.whatsappBtn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+}
+
+.whatsappBtn:hover {
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}
+
+/* 7-Day Schedule List */
+.weekList {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayRow {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dayRow:last-child {
+  border-bottom: none;
+}
+
+.dayRowFriday {
+  background-color: rgba(255, 92, 92, 0.05);
+}
+
+.dayNameCol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dayDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-yellow);
+  flex-shrink: 0;
+}
+
+.dayDotFriday {
+  background-color: #ff6b6b;
+}
+
+.dayLabel {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.dayHoursCol {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dayHours {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-yellow);
+}
+
+.dayHoursFriday {
+  color: #ff8585;
+}
+
+.dayNote {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Included Activities */
+.activitiesWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activitiesHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activitiesTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.activitiesSub {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  max-width: 680px;
+}
+
+.activitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.activityCard {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activityIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: rgba(239, 217, 21, 0.12);
+  color: var(--color-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.activityCardTitle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.activityCardDesc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0;
+}
+
+/* CTA Banner */
+.ctaBanner {
+  background-color: #141417;
+  border: 1px solid rgba(239, 217, 21, 0.28);
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-white);
+  margin: 0 0 4px;
+}
+
+.ctaSub {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background-color: var(--color-yellow);
+  color: #070708;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Mobile (<= 809px) */
+@media (max-width: 809px) {
+  .page {
+    padding-top: 84px;
+    padding-bottom: 72px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summaryTitle {
+    font-size: 16px;
+  }
+
+  .cityTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .cityTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .branchRail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .branchRail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cardHeader {
+    padding: 20px 18px;
+    gap: 16px;
+  }
+
+  .branchHeading {
+    font-size: 19px;
+  }
+
+  .cardHeaderActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .directionsBtn,
+  .whatsappBtn {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .dayRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 18px;
+  }
+
+  .dayHoursCol {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-left: 18px;
+  }
+
+  .dayHours {
+    font-size: 14px;
+  }
+
+  .dayNote {
+    font-size: 12.5px;
+  }
+
+  .activitiesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ctaBanner {
+    padding: 20px 18px;
+  }
+
+  .ctaBtn {
+    width: 100%;
+  }
+}

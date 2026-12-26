@@ -13,6 +13,7 @@ const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const QUICK_NAV_LINKS = [
   { label: "Services", href: "#our-services" },
+  { label: "Schedule", href: "/schedule" },
   { label: "Pricing", href: "#pricing" },
   { label: "Trainers", href: "/trainers" },
   { label: "Branches", href: "#branches" },
