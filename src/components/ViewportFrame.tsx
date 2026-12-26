@@ -234,7 +234,41 @@ export function ViewportFrame() {
 
   return (
     <div ref={rootRef} className={styles.frameRoot} data-component="viewport-frame">
-      {/* 4 Fixed Viewport Bezel Edges */}
+      {/* Mobile-only Clean Sticky Top Navbar (replaces cut-out frame on <= 767px) */}
+      <header className={styles.mobileNavbar} aria-label="Mobile navigation">
+        <Link
+          href="/"
+          className={styles.mobileLogoLink}
+          aria-label="Power Gym Home"
+          onClick={() => setMenuOpen(false)}
+        >
+          <span className={styles.mobileLogoInner}>
+            <StrongXLogo compact />
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className={`${styles.mobileMenuBtn} ${
+            menuOpen ? styles.menuToggleBtnOpen : ""
+          }`}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="powergym-fullscreen-menu"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span className={styles.hamburgerLineTop} aria-hidden="true" />
+          <span className={styles.hamburgerLineBottom} aria-hidden="true" />
+        </button>
+
+        <motion.span
+          className={styles.mobileProgressBar}
+          style={{ scaleX: activeProgress }}
+          aria-hidden="true"
+        />
+      </header>
+
+      {/* 4 Fixed Viewport Bezel Edges (Desktop/Tablet) */}
       <div className={styles.edgeTop} aria-hidden="true" />
       <div className={styles.edgeBottom} aria-hidden="true" />
       <div className={styles.edgeLeft} aria-hidden="true" />

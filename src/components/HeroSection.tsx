@@ -4,9 +4,12 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { Header } from "./Header";
 import { PrimaryButton } from "./PrimaryButton";
 import styles from "./HeroSection.module.css";
+
+const WHATSAPP_URL = "https://wa.me/966544477777";
 
 const QUICK_NAV_LINKS = [
   { label: "Services", href: "#our-services" },
@@ -286,13 +289,25 @@ export function HeroSection() {
             animate={HERO_ANIMATE}
             transition={springDelay(0.6)}
           >
-            <PrimaryButton
-              label="See more"
-              href="#our-services"
-              showIcon={true}
-              rollOnHover={false}
-              className={styles.heroCtaBtn}
-            />
+            <div className={styles.ctaDesktop}>
+              <PrimaryButton
+                label="See more"
+                href="#our-services"
+                showIcon={true}
+                rollOnHover={false}
+                className={styles.heroCtaBtn}
+              />
+            </div>
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaMobileJoin}
+            >
+              <span>Join Now</span>
+              <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+            </a>
           </motion.div>
         </div>
       </div>
