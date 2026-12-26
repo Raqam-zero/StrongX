@@ -65,8 +65,10 @@ function StatCounter({
   return (
     <div className={styles.statItem}>
       <h2 className={styles.statValue}>
-        {stat.prefix ?? ""}
-        {shown}
+        <span className="ltr-isolate">
+          {stat.prefix ?? ""}
+          {shown}
+        </span>
         {suffix}
       </h2>
       <p className={styles.statLabel}>{isAr ? stat.labelAr : stat.label}</p>

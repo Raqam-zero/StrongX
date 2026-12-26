@@ -53,29 +53,41 @@ export const SERVICE_SLUGS: ServiceSlug[] = [
 export const AMENITIES = [
   {
     title: "STEAM ROOMS",
+    titleAr: "غرف البخار",
     description:
       "Experience ultimate relaxation, body detoxification, and enhanced health.",
+    descriptionAr:
+      "استمتع بأقصى درجات الاسترخاء وتنقية الجسم وتعزيز الاستشفاء بعد التمرين.",
     image: "/images/idrw9f7ZtlPEK9e2MTx3xOtHo.png",
     staggered: false,
   },
   {
-    title: "BATHROOM",
+    title: "SHOWERS",
+    titleAr: "غرف الاستحمام",
     description:
       "Modern showers with warm, refreshing water. Wash away dirt, sweat, and relax muscles.",
+    descriptionAr:
+      "غرف استحمام حديثة ونظيفة بمياه دافئة ومنعشة لإراحة العضلات بعد التمرين.",
     image: "/images/m0tlC7GKapWjLi4grrmwVKjZzo.png",
     staggered: true,
   },
   {
     title: "PERSONAL LOCKER",
+    titleAr: "خزائن شخصية",
     description:
-      "Personal keyword helps you keep your property safe and convenient.",
+      "Personal lockers help you keep your belongings safe and convenient while training.",
+    descriptionAr:
+      "خزائن شخصية آمنة لحفظ أغراضك ومتعلقاتك بكل راحة أثناء التمرين.",
     image: "/images/WhcAyatP014yqabYNt6gkmKuIw.jpg",
     staggered: false,
   },
   {
     title: "LOUNGE AREA",
+    titleAr: "منطقة الاستراحة",
     description:
       "Our elegant and comfortable lounge area provides you with an ideal relaxation space.",
+    descriptionAr:
+      "مساحة استراحة أنيقة ومريحة تمنحك أجواء مثالية للاسترخاء قبل وبعد التمرين.",
     image: "/images/XnhCQw8luIteowOVsf7v64ufsgs.jpg",
     staggered: true,
   },

@@ -16,11 +16,19 @@ interface ServiceHeroSectionProps {
 const TITLE_AR_MAP: Record<string, string> = {
   "CONTACT US": "تواصل معنا",
   "EXPERT TRAINERS": "مدربون وأبطال خبراء",
+  SCHEDULE: "جدول ومواعيد العمل",
   GYM: "صالات الحديد والجيم",
   AEROBICS: "الأيروبكس والسويدي",
   CROSSFIT: "كروس فت",
   "GROUP X": "الحصص الجماعية",
   SWIMMING: "المسبح",
+  CARDIO: "الكارديو",
+  JACUZZI: "الجاكوزي الحار والبارد",
+  MASSAGE: "المساج والاستشفاء",
+  INBODY: "فحص InBody",
+  "TERMS OF SERVICE": "شروط الخدمة",
+  "PRIVACY POLICY": "سياسة الخصوصية",
+  "REFUND POLICY": "سياسة الاسترجاع",
 };
 
 export function ServiceHeroSection({

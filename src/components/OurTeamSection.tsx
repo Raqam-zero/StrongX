@@ -9,13 +9,17 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./OurTeamSection.module.css";
 
 interface TeamMember {
   id: string;
   name: string;
+  nameAr: string;
   role: string;
+  roleAr: string;
   bio: string;
+  bioAr: string;
   image: string;
   instagramUrl: string;
 }
@@ -24,24 +28,33 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "hassan-al-qaisoom",
     name: "HASSAN AL-QAISOOM",
+    nameAr: "حسن القيسوم",
     role: "IFBB Pro",
+    roleAr: "بطل محترف IFBB Pro",
     bio: "Hassan is an IFBB Pro champion with Power Gym, celebrated by the gym for winning a medal.",
+    bioAr: "حسن بطل محترف IFBB Pro مع صالات القوة الرياضية، احتفى به النادي بعد تحقيقه ميدالية مميزة.",
     image: "/images/powergym/trainers/01-hassan-alqaisoom-cover.jpg",
     instagramUrl: "https://www.instagram.com/ifbbpro_hassanq/",
   },
   {
     id: "abdullah-buhaleem",
     name: "ABDULLAH BUHALEEM",
+    nameAr: "عبدالله بوحليم",
     role: "IFBB Pro",
+    roleAr: "بطل محترف IFBB Pro",
     bio: "Abdullah is a professional champion who placed 3rd at the Hong Kong Pro Show.",
+    bioAr: "عبدالله بطل محترف حقّق المركز الثالث في بطولة هونغ كونغ للمحترفين (Hong Kong Pro Show).",
     image: "/images/powergym/trainers/02-abdullah-buhaleem-cover.jpg",
     instagramUrl: "https://www.instagram.com/abdullah_ifbb_pro/",
   },
   {
     id: "ali-abu-al-makarem",
     name: "ALI ABU AL-MAKAREM",
+    nameAr: "علي أبو المكارم",
     role: "IFBB Pro",
+    roleAr: "بطل محترف IFBB Pro",
     bio: "Ali is an IFBB Pro and Champion of Champions of the Kingdom.",
+    bioAr: "علي بطل محترف IFBB Pro وحائز على لقب بطل أبطال المملكة.",
     image: "/images/powergym/trainers/03-ali-abu-almakarem-cover.jpg",
     instagramUrl: "https://www.instagram.com/abualmakarem.92/",
   },
@@ -61,14 +74,20 @@ function TeamMemberCard({
   member,
   idx,
   prefersReduced,
+  isAr,
 }: {
   member: TeamMember;
   idx: number;
   prefersReduced: boolean | null;
+  isAr: boolean;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [hasPointer, setHasPointer] = useState(false);
+
+  const displayName = isAr ? member.nameAr : member.name;
+  const displayRole = isAr ? member.roleAr : member.role;
+  const displayBio = isAr ? member.bioAr : member.bio;
 
   const rawX = useMotionValue(20);
   const rawY = useMotionValue(200);
@@ -115,7 +134,7 @@ function TeamMemberCard({
       <div className={styles.cardMedia}>
         <Image
           src={member.image}
-          alt={`${member.name} — ${member.role}`}
+          alt={`${displayName} — ${displayRole}`}
           fill
           sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 352px"
           className={styles.portrait}
@@ -129,7 +148,7 @@ function TeamMemberCard({
             target="_blank"
             rel="noopener noreferrer"
             className={styles.socialBtn}
-            aria-label={`${member.name} on Instagram`}
+            aria-label={isAr ? `حساب ${displayName} على إنستغرام` : `${member.name} on Instagram`}
             onClick={(e) => e.stopPropagation()}
           >
             <span className={styles.socialIconMask}>
@@ -145,8 +164,8 @@ function TeamMemberCard({
         <div className={styles.cardFooter}>
           <div className={styles.yellowBar} aria-hidden="true" />
           <div className={styles.cardMeta}>
-            <h3 className={styles.memberName}>{member.name}</h3>
-            <p className={styles.memberRole}>{member.role}</p>
+            <h3 className={styles.memberName}>{displayName}</h3>
+            <p className={styles.memberRole}>{displayRole}</p>
           </div>
         </div>
       </div>
@@ -157,7 +176,7 @@ function TeamMemberCard({
           <motion.div
             className={styles.infoCard}
             role="region"
-            aria-label={`${member.name} details`}
+            aria-label={isAr ? `نبذة عن ${displayName}` : `${member.name} details`}
             style={
               hasPointer && !prefersReduced
                 ? { left: 0, top: 0, bottom: "auto", x: springX, y: springY }
@@ -179,9 +198,9 @@ function TeamMemberCard({
                   }
             }
           >
-            <h4 className={styles.infoName}>{member.name}</h4>
-            <p className={styles.infoRole}>{member.role}</p>
-            <p className={styles.infoBio}>{member.bio}</p>
+            <h4 className={styles.infoName}>{displayName}</h4>
+            <p className={styles.infoRole}>{displayRole}</p>
+            <p className={styles.infoBio}>{displayBio}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -190,6 +209,7 @@ function TeamMemberCard({
 }
 
 export function OurTeamSection() {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
 
   return (
@@ -203,11 +223,13 @@ export function OurTeamSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 id="our-team-heading" className={styles.heading}>
-            OUR TEAM
+            {t("فريقنا", "OUR TEAM")}
           </h2>
           <p className={styles.subtext}>
-            Meet our passionate team, who have been with Power Gym since the very
-            beginning.
+            {t(
+              "تعرّف على فريقنا الشغوف من الأبطال والمدربين الذين يقفون خلف نجاح صالات القوة الرياضية.",
+              "Meet our passionate team, who have been with Power Gym since the very beginning."
+            )}
           </p>
         </motion.div>
 
@@ -218,6 +240,7 @@ export function OurTeamSection() {
               member={member}
               idx={idx}
               prefersReduced={prefersReduced}
+              isAr={isAr}
             />
           ))}
         </div>
