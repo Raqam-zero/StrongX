@@ -437,8 +437,19 @@
 }
 
 @media (max-width: 767px) {
+  .heroSection {
+    height: auto;
+    min-height: 82svh;
+  }
+
+  .heroStage {
+    align-items: center;
+  }
+
   .content {
-    padding: 84px 24px 48px 24px;
+    padding: 92px 24px 56px 24px;
+    justify-content: center;
+    gap: 20px;
   }
 
   .ctaWrap {

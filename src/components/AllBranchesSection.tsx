@@ -212,16 +212,16 @@ export function AllBranchesSection() {
       <div className={styles.headerBlock}>
         <motion.h3
           className={styles.heading}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
         >
           ALL BRANCHES
         </motion.h3>
         <motion.p
           className={styles.subtext}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
           We have 10 branches across Saudi Arabia for your convenience to choose the one closest to you.
@@ -230,8 +230,8 @@ export function AllBranchesSection() {
 
       <motion.div
         className={styles.panelWrap}
-        initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-        animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+        animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.3 }}
       >
         <div className={styles.panel}>

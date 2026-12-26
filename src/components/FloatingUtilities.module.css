@@ -99,28 +99,17 @@
 }
 
 @media (max-width: 809px) {
-  .socialFloat {
-    left: 14px;
-    top: auto;
-    bottom: 84px;
-    transform: none;
-    padding: 8px 5px;
-    gap: 6px;
-  }
-
-  .railAccent {
-    display: none;
-  }
-
-  .socialBtn {
-    width: 30px;
-    height: 30px;
-  }
-
   .backToTop {
-    left: 14px;
-    bottom: 24px;
-    padding: 10px 14px;
-    font-size: 11px;
+    left: auto;
+    right: 16px;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .backToTopLabel {
+    display: none;
   }
 }

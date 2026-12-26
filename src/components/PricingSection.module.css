@@ -771,9 +771,30 @@
     padding: 72px 24px;
   }
 
+  .bgDollars {
+    display: none;
+  }
+
   .heading {
     font-size: 28px;
     line-height: 1.2;
+  }
+
+  .filterTabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .filterTab {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .dollarLeft,

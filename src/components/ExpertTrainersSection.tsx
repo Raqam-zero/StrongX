@@ -272,8 +272,8 @@ function TrainerCard({
   return (
     <motion.article
       className={styles.card}
-      initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-      animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+      animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
       transition={{
         type: "spring",
         stiffness: 100,
@@ -433,16 +433,16 @@ export function ExpertTrainersSection({
       <div className={styles.headerBlock}>
         <motion.h3
           className={styles.heading}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
         >
           EXPERT TRAINERS
         </motion.h3>
         <motion.p
           className={styles.subtext}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
-          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          animate={inView || prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.2 }}
         >
           Achieve your fitness goals with our experienced and passionate trainers at Power Gym.

@@ -100,7 +100,7 @@ function StatItem({
       className={styles.statItem}
       initial={prefersReduced ? false : { opacity: 0, x: -64 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
         type: "spring",
         stiffness: 500,
@@ -122,7 +122,7 @@ function StatItem({
 export function FeatureOneSection() {
   const prefersReduced = useReducedMotion();
   const statsRef = useRef<HTMLDivElement>(null);
-  const statsInView = useInView(statsRef, { once: true, amount: 0.4 });
+  const statsInView = useInView(statsRef, { once: true, amount: 0.1 });
 
   const carouselRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState(1080);
@@ -181,9 +181,9 @@ export function FeatureOneSection() {
       <div className={styles.headerBlock}>
         <motion.h2
           className={styles.heading}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={springDelay(0.1)}
         >
           Let&apos;s us Transform Your
@@ -193,9 +193,9 @@ export function FeatureOneSection() {
 
         <motion.p
           className={styles.subtext}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={springDelay(0.2)}
         >
           We are a leading fitness system in Saudi Arabia, with 30 years of
@@ -236,7 +236,7 @@ export function FeatureOneSection() {
       <motion.div
         ref={carouselRef}
         className={styles.carouselViewport}
-        initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+        initial={prefersReduced ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={springDelay(0.7)}

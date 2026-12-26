@@ -210,7 +210,7 @@ function ServiceColumn({
       } ${isHovered ? styles.columnActive : ""} ${
         mobileCollapsed ? styles.mobileExtraCollapsed : ""
       }`}
-      initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
       animate={forceVisible ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
@@ -359,7 +359,7 @@ export function OurServices() {
       <div className={styles.headerBlock}>
         <motion.h2
           className={styles.heading}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={springDelay(0.1)}
@@ -369,7 +369,7 @@ export function OurServices() {
 
         <motion.p
           className={styles.subtext}
-          initial={prefersReduced ? false : { opacity: 0, y: 104 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={springDelay(0.2)}
