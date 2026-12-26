@@ -189,7 +189,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           &ldquo;
         </span>
         <div className={styles.topContent}>
-          <div className={styles.starsRow} aria-label="5 out of 5 stars">
+          <div className={styles.starsRow} role="img" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
               <StarIcon key={i} />
             ))}
@@ -228,6 +228,7 @@ export function TestimonialsSection() {
           alt=""
           fill
           sizes="100vw"
+          quality={60}
           className={styles.bgImg}
         />
       </div>

@@ -173,7 +173,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 7px;
   cursor: pointer;
   border: none;
   background: transparent;
@@ -285,7 +287,9 @@
   }
 
   .dotButton {
-    padding: 4px;
+    padding: 8px;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .dotCircle {

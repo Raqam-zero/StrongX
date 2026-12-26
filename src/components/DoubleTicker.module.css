@@ -54,6 +54,32 @@
   will-change: transform;
 }
 
+.trackLeft {
+  animation: tickerLeft 78s linear infinite;
+}
+
+.trackRight {
+  animation: tickerRight 78s linear infinite;
+}
+
+@keyframes tickerLeft {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tickerRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
 .trackStatic {
   display: flex;
   flex-direction: row;

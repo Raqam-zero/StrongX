@@ -312,17 +312,19 @@ export function AllBranchesSection() {
                 <span>Loading map…</span>
               </div>
             )}
-            <iframe
-              key={selectedBranch.id}
-              title={`Map of ${selectedBranch.name}`}
-              src={mapSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              onLoad={() => setMapLoaded(true)}
-              className={`${styles.mapIframe} ${
-                mapLoaded ? styles.mapIframeLoaded : ""
-              }`}
-            />
+            {inView && (
+              <iframe
+                key={selectedBranch.id}
+                title={`Map of ${selectedBranch.name}`}
+                src={mapSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                onLoad={() => setMapLoaded(true)}
+                className={`${styles.mapIframe} ${
+                  mapLoaded ? styles.mapIframeLoaded : ""
+                }`}
+              />
+            )}
             <div className={styles.mapActionBar}>
               <div className={styles.mapBranchInfo}>
                 <span className={styles.mapBranchName}>{selectedBranch.name}</span>

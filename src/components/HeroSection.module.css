@@ -191,10 +191,30 @@
 
 .badgeShimmer {
   position: absolute;
-  inset: -4px;
-  border-radius: inherit;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 300deg,
+    rgba(255, 255, 255, 0.9) 330deg,
+    transparent 360deg
+  );
+  animation: badgeShimmerSpin 4s linear infinite;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
+}
+
+@keyframes badgeShimmerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeShimmer {
+    animation: none;
+    display: none;
+  }
 }
 
 .badgeInner {

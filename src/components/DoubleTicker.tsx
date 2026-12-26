@@ -60,19 +60,10 @@ function RibbonTrack({ direction }: { direction: "left" | "right" }) {
   }
 
   return (
-    <motion.div
-      className={styles.track}
-      animate={{
-        x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
-      }}
-      transition={{
-        x: {
-          repeat: Infinity,
-          repeatType: "loop",
-          duration: 78,
-          ease: "linear",
-        },
-      }}
+    <div
+      className={`${styles.track} ${
+        direction === "left" ? styles.trackLeft : styles.trackRight
+      }`}
     >
       <div className={styles.half}>
         <TickerSequence />
@@ -82,7 +73,7 @@ function RibbonTrack({ direction }: { direction: "left" | "right" }) {
         <TickerSequence />
         <TickerSequence />
       </div>
-    </motion.div>
+    </div>
   );
 }
 

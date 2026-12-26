@@ -32,7 +32,8 @@ export function StrongXLogo({
         alt="Power Gym — صالات القوة الرياضية"
         width={779}
         height={394}
-        priority={!compact}
+        sizes="140px"
+        priority
         style={{
           height: compact ? "42px" : "52px",
           width: "auto",

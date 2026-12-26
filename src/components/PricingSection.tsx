@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import styles from "./PricingSection.module.css";
@@ -522,13 +521,6 @@ export function PricingSection() {
             </motion.div>
           </div>
         )}
-
-        <div className={styles.fullPricingCtaWrap}>
-          <Link href="/pricing" className={styles.fullPricingCta}>
-            <span>Compare All Plans &amp; Filter by Branch</span>
-            <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

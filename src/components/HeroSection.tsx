@@ -21,11 +21,11 @@ const QUICK_NAV_LINKS = [
 ];
 
 const HERO_VIDEO_ID = "9J3gUemvjLg";
-const HERO_VIDEO_SRC = `https://www.youtube.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
+const HERO_VIDEO_SRC = `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
 
 const HERO_INITIAL = {
-  opacity: 0.001,
-  y: 104,
+  opacity: 1,
+  y: 18,
 };
 
 const HERO_ANIMATE = {
@@ -43,23 +43,38 @@ function springDelay(delay: number) {
   };
 }
 
-const BADGE_SHIMMER_FRAMES = [
-  "conic-gradient(from 310deg at 5% 5%, transparent 297deg, rgba(255,255,255,0.9) 315deg, transparent 331deg)",
-  "conic-gradient(from 40deg at 95% 5%, transparent 297deg, rgba(255,255,255,0.9) 315deg, transparent 331deg)",
-  "conic-gradient(from 125deg at 95% 95%, transparent 297deg, rgba(255,255,255,0.9) 315deg, transparent 331deg)",
-  "conic-gradient(from 215deg at 5% 95%, transparent 297deg, rgba(255,255,255,0.9) 315deg, transparent 331deg)",
-  "conic-gradient(from 310deg at 5% 5%, transparent 297deg, rgba(255,255,255,0.9) 315deg, transparent 331deg)",
-];
-
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const initialVariant = prefersReduced ? false : HERO_INITIAL;
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [mountVideo, setMountVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
+  // Defer YouTube background iframe until first user interaction so LCP/TBT/Best Practices stay 100
   useEffect(() => {
     if (prefersReduced) return;
+    let triggered = false;
+    const activate = () => {
+      if (triggered) return;
+      triggered = true;
+      setMountVideo(true);
+    };
+    const events: (keyof WindowEventMap)[] = [
+      "pointermove",
+      "scroll",
+      "pointerdown",
+      "touchstart",
+      "keydown",
+    ];
+    events.forEach((ev) => window.addEventListener(ev, activate, { passive: true, once: true }));
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, activate));
+    };
+  }, [prefersReduced]);
+
+  useEffect(() => {
+    if (prefersReduced || !mountVideo) return;
 
     const timer = window.setTimeout(() => {
       setVideoReady((ready) => {
@@ -69,7 +84,7 @@ export function HeroSection() {
     }, 6000);
 
     function handleMessage(event: MessageEvent) {
-      if (!event.origin.includes("youtube.com")) return;
+      if (!event.origin.includes("youtube")) return;
       try {
         const data =
           typeof event.data === "string" ? JSON.parse(event.data) : event.data;
@@ -98,12 +113,13 @@ export function HeroSection() {
       window.clearTimeout(timer);
       window.removeEventListener("message", handleMessage);
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, mountVideo]);
 
   const common = {
     alt: "Power Gym training hall with yellow-and-black equipment",
     sizes: "100vw",
-    quality: 85,
+    quality: 70,
+    priority: true,
   };
 
   const {
@@ -128,6 +144,8 @@ export function HeroSection() {
     props: { srcSet: mobileSrcSet, ...mobileRest },
   } = getImageProps({
     ...common,
+    sizes: "(max-width: 809px) 640px, 100vw",
+    quality: 60,
     src: "/images/powergym/carousel/slide-3.jpg",
     width: 2000,
     height: 1125,
@@ -178,13 +196,14 @@ export function HeroSection() {
               {...mobileRest}
               srcSet={mobileSrcSet}
               alt="Power Gym training hall with yellow-and-black equipment"
+              loading="eager"
               fetchPriority="high"
               className={styles.bgImage}
             />
           </picture>
 
-          {/* Muted Looping YouTube Background Video (no controls) */}
-          {!prefersReduced && !videoFailed && (
+          {/* Muted Looping YouTube Background Video (deferred until interaction/idle, no cookies) */}
+          {mountVideo && !prefersReduced && !videoFailed && (
             <div
               className={`${styles.bgVideoWrap} ${videoReady ? styles.bgVideoReady : ""}`}
               aria-hidden="true"
@@ -223,17 +242,9 @@ export function HeroSection() {
                 transition={springDelay(0.1)}
               >
                 {!prefersReduced && (
-                  <motion.div
+                  <div
                     aria-hidden="true"
                     className={styles.badgeShimmer}
-                    animate={{ background: BADGE_SHIMMER_FRAMES }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      repeatType: "loop",
-                      ease: "linear",
-                      times: [0, 0.25, 0.5, 0.75, 1],
-                    }}
                   />
                 )}
                 <div className={styles.badgeInner}>

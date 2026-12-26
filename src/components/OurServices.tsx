@@ -192,7 +192,7 @@ function ServiceColumn({
         alt={service.label}
         width={service.width}
         height={service.height}
-        sizes="(min-width: 810px) 20vw, 100vw"
+        sizes="(min-width: 810px) 20vw, 320px"
         draggable={false}
         className={styles.image}
         style={{

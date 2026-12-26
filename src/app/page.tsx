@@ -9,7 +9,6 @@ import { ExpertTrainersSection } from "@/components/ExpertTrainersSection";
 import { AllBranchesSection } from "@/components/AllBranchesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { PricingSection } from "@/components/PricingSection";
-// import { LatestBlogsSection } from "@/components/LatestBlogsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { TrialSignupSection } from "@/components/TrialSignupSection";
 import { Footer } from "@/components/Footer";
