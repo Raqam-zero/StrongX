@@ -2,7 +2,9 @@ export type ServiceSlug = "gym" | "yoga" | "kickfit" | "group-x" | "swimming";
 
 export interface ServiceAreaCard {
   title: string;
+  titleAr?: string;
   description: string;
+  descriptionAr?: string;
   image: string;
   column: "left" | "right";
 }
@@ -19,20 +21,29 @@ export interface ScheduleSlot {
 export interface ServicePageData {
   slug: ServiceSlug;
   title: string;
+  titleAr?: string;
   heroImage: string;
   introHeading: string;
+  introHeadingAr?: string;
   introDescription: string;
+  introDescriptionAr?: string;
   carouselImages: string[];
   pillarsHeading: string;
+  pillarsHeadingAr?: string;
   pillars: string[];
+  pillarsAr?: string[];
   hasBrandMarquee?: boolean;
   areasHeading: string;
+  areasHeadingAr?: string;
   areasSubtext: string;
+  areasSubtextAr?: string;
   areasBgImage: string;
   areas: ServiceAreaCard[];
   benefitsHeadingLines: [string, string];
+  benefitsHeadingLinesAr?: [string, string];
   benefitsBgImage: string;
   benefits: string[];
+  benefitsAr?: string[];
   benefitsSlides: string[];
   middleSection: "transformations" | "schedule" | "none";
   scheduleTitle?: string;
@@ -3589,76 +3600,113 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     trialBgImage: "/images/kmAvjr5zErm9krQKCtONNEZmxI4.png",
     slug: "gym",
     title: "GYM",
+    titleAr: "صالات الحديد والجيم",
     heroImage: "/images/XYhhdydDWNLISWdBY9PbjRcsjU.png",
     introHeading: "WHAT IS THE GYM?",
+    introHeadingAr: "ما هي صالات الحديد والجيم؟",
     introDescription:
       "A gym is a facility with exercise equipment and classes designed to help people improve their physical fitness and overall health.",
+    introDescriptionAr:
+      "صالات متكاملة مجهّزة بأحدث أجهزة الحديد والمقاومة والأوزان الحرة، مصممة لمساعدتك على بناء القوة العضلية وتحسين لياقتك وصحتك العامة.",
     carouselImages: [
       "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
       "/images/xi1UY2Vgw6DC8jegvqw9EfQio.png",
       "/images/jkmyDBHwY4QKHAcbt9zzaXIFQA.png",
     ],
     pillarsHeading: "WE PROVIDE THE BEST GYM SERVICES FOR YOU",
+    pillarsHeadingAr: "نقدّم لك أفضل خدمات صالات الحديد والجيم",
     pillars: [
       "Modern facilities with full equipment. Spacious and comfortable space.",
       "Professional Trainers: Receive expert guidance and tailored workout plans.",
       "Comfortable Environment: Enjoy a spacious, well-designed, and stress-relieving space.",
     ],
+    pillarsAr: [
+      "مرافق حديثة مجهّزة بالكامل بمساحات واسعة ومريحة للتمرين.",
+      "مدربون محترفون: إشراف مباشر وبرامج تدريبية وغذائية مصممة لأهدافك.",
+      "بيئة رياضية محفّزة ومصممة بعناية لتمنحك أفضل تجربة تمرين يومية.",
+    ],
     hasBrandMarquee: true,
     areasHeading: "DIVERSE WORKOUT MACHINES TO SUIT ALL CUSTOMER NEEDS",
+    areasHeadingAr: "تشكيلة واسعة من الأجهزة تناسب جميع المستويات والأهداف",
     areasSubtext:
       "At Power Gym, we provide a full range of workout machines, allowing customers to comfortably choose the exercises that best suit them.",
+    areasSubtextAr:
+      "في صالات القوة الرياضية نوفر مجموعة متكاملة من الأجهزة المتخصصة لكل عضلة، لتختار التمارين التي تناسب مستواك وهدفك بكل راحة.",
     areasBgImage: "/images/oYpXgSOOmf03zfwW0aPbyt0iC4.jpg",
     areas: [
       {
         title: "CHEST WORKOUT AREA",
+        titleAr: "منطقة تمارين الصدر",
         description:
           "Build a powerful chest with our state-of-the-art equipment in the Chest Workout Area. Perfect for strength and definition.",
+        descriptionAr:
+          "ابنِ عضلات صدر قوية ومتناسقة باستخدام أحدث أجهزة الدفع والتجميع المخصصة للقوة والتفصيل العضلي.",
         image: "/images/NZ5mtXMFrCieYuCSQgo5JErV65A.png",
         column: "left",
       },
       {
         title: "BACK WORKOUT AREA",
+        titleAr: "منطقة تمارين الظهر",
         description:
           "Strengthen your back and improve posture in our Back Workout Area. Comprehensive equipment for a complete back workout.",
+        descriptionAr:
+          "قوّ عضلات ظهرك وحسّن قوامك مع أجهزة السحب والصف المتكاملة لتغطية كافة زوايا الظهر.",
         image: "/images/Fa5OxDVMpIqdwzQ6cTvJHDX0RSI.png",
         column: "right",
       },
       {
         title: "SHOULDER WORKOUT AREA",
+        titleAr: "منطقة تمارين الأكتاف",
         description:
-          "Build a powerful chest with our state-of-the-art equipment in the Chest Workout Area. Perfect for strength and definition.",
+          "Sculpt strong, balanced shoulders with dedicated press and lateral raise machines designed for safe, effective training.",
+        descriptionAr:
+          "أجهزة متخصصة لتطوير عضلات الأكتاف الأمامية والجانبية والخلفية بأعلى درجات الأمان والدقة.",
         image: "/images/qai4kh3jxRIOn9TOHFKm254Jw.png",
         column: "left",
       },
       {
         title: "LEG WORKOUT AREA",
+        titleAr: "منطقة تمارين الأرجل",
         description:
           "Get ready to feel the burn in our Leg Workout Area. Sculpt and strengthen your legs with the best machines and exercises.",
+        descriptionAr:
+          "جهّز نفسك لتمرين أرجل قوي مع أفضل أجهزة السكوات والدفع والتمديد لبناء قوة سفلية متكاملة.",
         image: "/images/kSnxq30TLopTY7oSUH742EsgDV4.png",
         column: "right",
       },
       {
         title: "ABDOMINAL WORKOUT AREA",
+        titleAr: "منطقة تمارين البطن والكور",
         description:
           "Achieve those six-pack abs in our Abdominal Workout Area. Focused equipment and exercises for a strong core.",
+        descriptionAr:
+          "أجهزة وتمارين مركّزة لتقوية عضلات البطن والثبات الجذعي لتحقيق قوام مشدود وقوي.",
         image: "/images/AdkEtTpyfJGpDu86xwjZ1qUEFs.png",
         column: "left",
       },
       {
         title: "CARDIO WORKOUT AREA",
+        titleAr: "منطقة الكارديو",
         description:
           "Boost your endurance and burn calories in our Cardio Workout Area. Enjoy a variety of machines to keep your heart pumping.",
+        descriptionAr:
+          "ارفع لياقتك القلبية واحرق السعرات الحرارية عبر تشكيلة حديثة من أجهزة السير والدراجات والأوربتراك.",
         image: "/images/1sh79MINUSAwLetWnCEDJw2Ukk.jpg",
         column: "right",
       },
     ],
     benefitsHeadingLines: ["ENHANCE FITNESS,", "UNLEASH ENERGY"],
+    benefitsHeadingLinesAr: ["ارفع لياقتك،", "وأطلق طاقتك"],
     benefitsBgImage: "/images/BVn9j2Panc63oHZrv9EqWXnenbc.jpg",
     benefits: [
       "Gym exercise improves cardiovascular health, muscle strength, endurance, and flexibility.",
       "Weight loss, calorie burning, maintains a balanced physique.",
       "Improves mood, reduces stress, anxiety, boosts energy, better sleep.",
+    ],
+    benefitsAr: [
+      "تعزيز صحة القلب والقوة العضلية والقدرة على التحمل والمرونة البدنية.",
+      "حرق السعرات الحرارية وإنقاص الوزن والحفاظ على جسم متناسق وصحي.",
+      "تحسين المزاج وتقليل التوتر ورفع مستويات الطاقة وجودة النوم.",
     ],
     benefitsSlides: [
       "/images/qzDmHBPJfce9mVTvZxwX1jQtGo.jpg",
@@ -3673,75 +3721,112 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     schedulesByBranch: YOGA_SCHEDULES_BY_BRANCH,
     slug: "yoga",
     title: "AEROBICS",
+    titleAr: "الأيروبكس والسويدي",
     heroImage: "/images/MVepaKBwhGM7GZtdO6F0pv4pMrA.png",
     introHeading: "WHAT IS AEROBICS?",
+    introHeadingAr: "ما هي حصص الأيروبكس والسويدي؟",
     introDescription:
       "Swedish & Aerobics classes combine rhythmic cardio movements, bodyweight conditioning, and structured group routines to boost stamina, flexibility, and overall fitness.",
+    introDescriptionAr:
+      "حصص السويدي والأيروبكس تجمع بين الحركات الإيقاعية والكارديو وتمارين وزن الجسم الجماعية لرفع التحمل والمرونة وحرق الدهون بأجواء حماسية.",
     carouselImages: [
       "/images/g6miVJN8rT1ZehSYPVkuGNXTck.png",
       "/images/MVepaKBwhGM7GZtdO6F0pv4pMrA.png",
       "/images/4odJZo6iCrmGJkDTwL6UllQ4c0U.png",
     ],
     pillarsHeading: "WE PROVIDE THE BEST AEROBICS SERVICES FOR YOU",
+    pillarsHeadingAr: "نقدّم لك أفضل حصص الأيروبكس والسويدي",
     pillars: [
       "Modern and well-equipped studio facilities.",
       "Professional and dedicated team of coaches.",
       "Diverse and structured Swedish & aerobics class schedule.",
     ],
+    pillarsAr: [
+      "استوديوهات حديثة ومجهّزة بالكامل للحصص الجماعية.",
+      "فريق مدربين محترف ومتخصص لمتابعة الأداء والحركة.",
+      "جدول حصص متنوع ومنظم يناسب جميع المستويات.",
+    ],
     areasHeading: "AEROBICS & SWEDISH CLASSES",
+    areasHeadingAr: "برامج وحصص الأيروبكس والسويدي",
     areasSubtext:
       "We offer structured Swedish & Aerobics sessions designed for endurance, mobility, and conditioning.",
+    areasSubtextAr:
+      "نوفر حصصاً منظمة ومتنوعة مصممة لرفع اللياقة القلبية، المرونة الحركية، وحرق السعرات.",
     areasBgImage: "/images/qaevAzreUmx2spUV3KIGZ1ipaG4.png",
     areas: [
       {
         title: "SWEDISH FITNESS",
+        titleAr: "التمارين السويدية",
         description:
           "Classic Swedish group exercises focusing on full-body conditioning, posture, flexibility, and muscular endurance for all fitness levels.",
+        descriptionAr:
+          "تمارين سويدية جماعية تركز على لياقة كامل الجسم، تحسين القوام، المرونة، والتحمل العضلي لجميع المستويات.",
         image: "/images/rzfR5rJLf14IqbbtKiy7T4Rc.jpg",
         column: "left",
       },
       {
         title: "HIGH-ENERGY AEROBICS",
+        titleAr: "أيروبكس عالي الحماس",
         description:
           "Upbeat rhythmic cardio sessions that elevate heart rate, burn calories, and improve cardiovascular stamina.",
+        descriptionAr:
+          "حصص كارديو إيقاعية نشطة ترفع نبضات القلب وتضاعف حرق السعرات وتعزز التحمل القلبي.",
         image: "/images/00iSBtJKDnHBSnIwlPqO9Fv8Hg0.png",
         column: "right",
       },
       {
         title: "CORE & MOBILITY",
+        titleAr: "تقوية الكور والمرونة",
         description:
           "Targeted core stability and joint mobility drills that strengthen your midsection and support heavy gym training.",
+        descriptionAr:
+          "تمارين موجهة لتقوية عضلات الجذع ومرونة المفاصل لدعم أدائك في تمارين الحديد والأوزان.",
         image: "/images/nyROXNQPZ267wFUx1rxHurQREec.png",
         column: "left",
       },
       {
         title: "STEP AEROBICS",
+        titleAr: "أيروبكس الستيب",
         description:
           "Dynamic step-platform routines designed to build lower-body power, coordination, and aerobic conditioning.",
+        descriptionAr:
+          "تمارين ديناميكية على منصة الستيب لتقوية الجزء السفلي وتحسين التوافق العضلي واللياقة الهوائية.",
         image: "/images/wbFElAcmzzKBFCFT3UsGTNWzU.jpg",
         column: "right",
       },
       {
         title: "FAT-BURN CONDITIONING",
+        titleAr: "تنشيف وحرق الدهون",
         description:
           "Interval-based bodyweight and light-resistance circuits aimed at maximizing calorie burn and metabolic conditioning.",
+        descriptionAr:
+          "دوائر تدريبية متقطعة بوزن الجسم ومقاومة خفيفة لتحقيق أعلى معدل حرق دهون وتحسين الأيض.",
         image: "/images/iVlhwcermyGyXfOgUCuaxZx4.png",
         column: "left",
       },
       {
         title: "RECOVERY & STRETCHING",
+        titleAr: "الإطالة والاستشفاء",
         description:
           "Guided post-workout stretching and mobility sessions to ease muscle tightness and accelerate recovery.",
+        descriptionAr:
+          "جلسات إطالة ومرونة موجّهة بعد التمرين لتخفيف الشد العضلي وتسريع الاستشفاء.",
         image: "/images/oGkqtb4KD1KSFXTHjuFrabLYk.png",
         column: "right",
       },
     ],
     benefitsHeadingLines: ["UNLEASH YOUR", "STAMINA & ENERGY"],
+    benefitsHeadingLinesAr: ["أطلق طاقتك", "وقدرتك على التحمل"],
     benefitsBgImage: "/images/qaevAzreUmx2spUV3KIGZ1ipaG4.png",
     benefits: [
       "Cardiovascular Endurance: Swedish & aerobics sessions boost heart health and stamina.",
       "Fat Loss & Conditioning: High-energy group routines support steady calorie burn.",
       "Active Recovery: Improves flexibility, coordination, and daily energy levels.",
+    ],
+    benefitsAr: [
+      "تحمل قلبي أعلى: حصص السويدي والأيروبكس تقوي القلب وترفع كفاءة التنفس.",
+      "حرق دهون مستمر: تمارين جماعية عالية الطاقة تدعم إنقاص الوزن بفعالية.",
+      "مرونة ونشاط يومي: تحسّن التوافق الحركي والمرونة وتجدد طاقتك اليومية.",
     ],
     benefitsSlides: [
       "/images/MyI7cYNf4h3jDyEaa3KiTelyiZg.jpg",
@@ -3757,75 +3842,112 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     trialBgImage: "/images/AtsurXOyzElMbwhKYyWPSXWopFg.png",
     slug: "kickfit",
     title: "CROSSFIT",
+    titleAr: "كروس فت",
     heroImage: "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
     introHeading: "WHAT IS CROSSFIT?",
+    introHeadingAr: "ما هو الكروس فت والتدريب الوظيفي؟",
     introDescription:
       "CrossFit & functional training at Power Gym combines high-intensity varied movements, strength conditioning, and athletic drills to build total-body power and endurance.",
+    introDescriptionAr:
+      "يجمع الكروس فت والتدريب الوظيفي في صالات القوة بين التمارين المتنوعة عالية الشدة، القوة البدنية، والتدريبات الرياضية لبناء قوة شاملة ولياقة عالية.",
     carouselImages: [
       "/images/Nwpxc7wyCpWIf8SpIOerBWlWAuE.png",
       "/images/Mp72wOQ2oJtrXYKNvH9Ltrsk.jpg",
       "/images/APJP7Uz2JSRiFl4pV65gsq6OZDQ.jpg",
     ],
     pillarsHeading: "WE PROVIDE THE BEST CROSSFIT SERVICE FOR YOU",
+    pillarsHeadingAr: "نقدّم لك أفضل تجربة كروس فت وتدريب وظيفي",
     pillars: [
       "Professional and experienced team of coaches",
       "Dedicated functional training zone and equipment",
       "Structured strength & conditioning programs",
     ],
+    pillarsAr: [
+      "فريق مدربين محترف وذو خبرة عالية في التدريب الوظيفي.",
+      "منطقة كروس فت وتدريب وظيفي مخصصة ومجهّزة بالكامل.",
+      "برامج قوة ولياقة منظمة تتدرج حسب مستواك الرياضي.",
+    ],
     areasHeading: "FUNCTIONAL & CROSSFIT TRAINING",
+    areasHeadingAr: "مناطق الكروس فت والتدريب الوظيفي",
     areasSubtext:
       "Explore high-intensity functional zones designed for power, speed, agility, and muscular endurance.",
+    areasSubtextAr:
+      "استكشف مناطق التدريب الوظيفي المصممة لتطوير القوة الانفجارية، السرعة، الرشاقة، والتحمل العضلي.",
     areasBgImage: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
     areas: [
       {
         title: "STRENGTH & BARBELLS",
+        titleAr: "القوة ورفع الأثقال",
         description:
           "Compound barbell lifts and progressive overload drills to build raw strength, power, and athletic stability.",
+        descriptionAr:
+          "تمارين البار المركّبة والتدرج في الأوزان لبناء القوة الأساسية والثبات الرياضي.",
         image: "/images/92E3TxU1uHDLd3buZZjnI8VcxU.png",
         column: "left",
       },
       {
         title: "KETTLEBELL & DUMBBELL",
+        titleAr: "الكيتل بيل والدامبلز",
         description:
           "Explosive kettlebell swings, presses, and functional dumbbell circuits for grip strength and total-body power.",
+        descriptionAr:
+          "تمارين الكيتل بيل والدامبلز الوظيفية لتعزيز قوة القبضة وتناسق القوة لكامل الجسم.",
         image: "/images/dilLxujIyWQ1tUdr0rKeLK2XJ3s.png",
         column: "right",
       },
       {
         title: "BATTLE ROPES & SLED",
+        titleAr: "الحبال القتالية والزلاجات",
         description:
           "High-output battle rope intervals and sled pushes engineered to push anaerobic capacity and conditioning.",
+        descriptionAr:
+          "جولات الحبال القتالية ودفع الزلاجات لرفع اللياقة اللاهوائية والقدرة البدنية القصوى.",
         image: "/images/JFa7Bk80h1N0qOiGMwIsIJzkqo.png",
         column: "left",
       },
       {
         title: "PLYOMETRICS & AGILITY",
+        titleAr: "البليومترك والرشاقة",
         description:
           "Box jumps, agility ladders, and explosive bodyweight drills that sharpen speed, balance, and coordination.",
+        descriptionAr:
+          "قفزات الصندوق وسلالم الرشاقة وتمارين القوة الانفجارية لتحسين السرعة والتوازن.",
         image: "/images/NF5kyWysboKBvLLt1MPad5wjTEk.png",
         column: "right",
       },
       {
         title: "METCON CIRCUITS",
+        titleAr: "دوائر التحمل الأيضي",
         description:
           "Timed metabolic conditioning workouts combining cardio bursts and functional strength movements.",
+        descriptionAr:
+          "دوائر تدريبية موقّتة تجمع بين الكارديو السريع وحركات القوة الوظيفية.",
         image: "/images/NFPoBmn9tbELZrJPpQLLq5YefY.png",
         column: "left",
       },
       {
         title: "ENDURANCE & ROWING",
+        titleAr: "التجديف والتحمل",
         description:
           "High-intensity ergometer rowing, assault bike, and sustained conditioning intervals for peak stamina.",
+        descriptionAr:
+          "أجهزة التجديف والدراجات الهوائية وجلسات التحمل المستمر للوصول لأعلى لياقة.",
         image: "/images/ZILPQ8EZESxIKJRAzxjwgjHrqwU.png",
         column: "right",
       },
     ],
     benefitsHeadingLines: ["DISCOVER YOUR", "FUNCTIONAL POWER"],
+    benefitsHeadingLinesAr: ["اكتشف قوتك", "الوظيفية الحقيقية"],
     benefitsBgImage: "/images/izm3GnZH4Yy4STpzJ3DrYVmJ2I.jpg",
     benefits: [
       "Total-Body Strength: Builds functional power, speed, and athletic endurance.",
       "High Calorie Burn: Intense conditioning circuits accelerate fat loss and fitness.",
       "Coach Guidance: Structured programming tailored to your training level.",
+    ],
+    benefitsAr: [
+      "قوة شاملة للجسم: بناء القوة الوظيفية والسرعة والتحمل الرياضي.",
+      "حرق عالٍ للسعرات: دوائر لياقة عالية الشدة تسرّع خسارة الدهون.",
+      "إشراف وتوجيه مباشر: برامج تدريبية منظمة تلائم مستواك بدقة.",
     ],
     benefitsSlides: [
       "/images/sJQAYASfotwZA1fZScF9rI0Vd0.jpeg",
@@ -3840,75 +3962,112 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     schedulesByBranch: GROUPX_SCHEDULES_BY_BRANCH,
     slug: "group-x",
     title: "GROUP X",
+    titleAr: "الحصص الجماعية",
     heroImage: "/images/WaKyeXJdbYuQYdYhrx7qohkC8.jpg",
     introHeading: "WHAT IS GROUP X?",
+    introHeadingAr: "ما هي الحصص الجماعية (Group X)؟",
     introDescription:
       "Group X brings members together for high-energy group classes and coach-led conditioning sessions designed to keep motivation high.",
+    introDescriptionAr:
+      "تجمع الحصص الجماعية الأعضاء في تمارين حماسية بقيادة مدربين متخصصين لرفع الدافعية وتحقيق نتائج ملموسة بروح الفريق.",
     carouselImages: [
       "/images/4MjkeIda0M9QTlXJDd0bLPxdio.png",
       "/images/oq0qsD3XgiiVO7CuTQdGPgN2pQ.jpg",
       "/images/tPwLBM9InE21A02iH6qGPQahPM.png",
     ],
     pillarsHeading: "WE PROVIDE THE BEST GROUP X SERVICES FOR YOU",
+    pillarsHeadingAr: "نقدّم لك أفضل برامج الحصص الجماعية",
     pillars: [
       "Modern and well-equipped group studios",
       "Professional and energetic team of coaches",
       "Diverse group classes & conditioning programs",
     ],
+    pillarsAr: [
+      "صالات جماعية حديثة ومجهّزة بالكامل.",
+      "فريق مدربين محترف يبث الحماس والطاقة في كل حصة.",
+      "برامج وحصص جماعية متنوعة تناسب كل الأهداف.",
+    ],
     areasHeading: "GROUP CLASSES & CONDITIONING",
+    areasHeadingAr: "الحصص الجماعية وبرامج اللياقة",
     areasSubtext:
       "Join energetic group workouts including conditioning circuits, core training, and endurance sessions.",
+    areasSubtextAr:
+      "انضم لحصص جماعية مليئة بالحماس تشمل دوائر اللياقة، تمارين الكور، وجلسات التحمل.",
     areasBgImage: "/images/seaMeiBK4L209SvmfHiBWQ6Sk0s.jpg",
     areas: [
       {
         title: "FUNCTIONAL CIRCUIT",
+        titleAr: "دوائر التدريب الوظيفي",
         description:
           "High-energy station-based circuit training combining bodyweight, kettlebells, and cardio intervals.",
+        descriptionAr:
+          "تمارين محطات جماعية عالية الحماس تجمع بين وزن الجسم والكيتل بيل والكارديو.",
         image: "/images/crzi7IRj0oTkdGkUmnYqZIOoaM8.jpg",
         column: "left",
       },
       {
         title: "GROUP CONDITIONING",
+        titleAr: "اللياقة الجماعية",
         description:
           "Team-based conditioning workouts combining strength and cardio stations for maximum motivation.",
+        descriptionAr:
+          "تمارين لياقة جماعية تجمع بين محطات القوة والكارديو بأعلى درجات التحفيز.",
         image: "/images/oq0qsD3XgiiVO7CuTQdGPgN2pQ.jpg",
         column: "right",
       },
       {
         title: "CORE BLAST",
+        titleAr: "تحدي البطن والكور",
         description:
           "Focused abdominal and lower-back group training to strengthen your core and improve lifting posture.",
+        descriptionAr:
+          "حصة مركّزة لعضلات البطن وأسفل الظهر لتقوية الجذع وتحسين الأداء الرياضي.",
         image: "/images/WaKyeXJdbYuQYdYhrx7qohkC8.jpg",
         column: "left",
       },
       {
         title: "STRENGTH CIRCUIT",
+        titleAr: "دوائر القوة العضلية",
         description:
           "Coach-led barbell and dumbbell group circuits to tone muscles and build muscular endurance.",
+        descriptionAr:
+          "دوائر جماعية بالبار والدامبلز تحت إشراف المدرب لشد العضلات ورفع التحمل.",
         image: "/images/tsaBMg9KZgULPVL6lcOo6ZXBHg.png",
         column: "right",
       },
       {
         title: "CARDIO HIIT",
+        titleAr: "كارديو عالي الشدة HIIT",
         description:
           "High-intensity interval training sessions alternating explosive effort with active recovery.",
+        descriptionAr:
+          "حصص تدريب متقطع عالي الشدة تجمع بين الجهد الانفجاري والاستشفاء النشط.",
         image: "/images/JcFTcncIRASyDYp5cRH17yHr11I.jpg",
         column: "left",
       },
       {
         title: "ATHLETIC FLOW",
+        titleAr: "المرونة والأداء الرياضي",
         description:
           "Dynamic group mobility and endurance sessions built to complement heavy bodybuilding workouts.",
+        descriptionAr:
+          "حصص جماعية ديناميكية للمرونة والتحمل مصممة لتكميل تمارين كمال الأجسام.",
         image: "/images/4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg",
         column: "right",
       },
     ],
     benefitsHeadingLines: ["GET IN SHAPE,", "TRAIN TOGETHER"],
+    benefitsHeadingLinesAr: ["تدرّب بروح الفريق،", "وحقّق أفضل فورمة"],
     benefitsBgImage: "/images/jtX6f71t25WQMESDZitK5jvhfys.jpg",
     benefits: [
       "Enhances fitness, endurance, and stamina through structured group workouts.",
       "Training in a group provides motivation, energy, and championship spirit.",
       "Consistent coach-led sessions help you hit your fitness goals faster.",
+    ],
+    benefitsAr: [
+      "رفع اللياقة والتحمل والنشاط البدني عبر حصص جماعية منظمة.",
+      "أجواء جماعية محفّزة تمنحك طاقة مضاعفة وروح التحدي.",
+      "الانتظام مع المدربين يساعدك على الوصول لأهدافك بسرعة وثبات.",
     ],
     benefitsSlides: [
       "/images/i4dObY2xJ7rd8DMTYTS2BKyG08.png",
@@ -3924,61 +4083,92 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
     trialBgImage: "/images/3NQ2hTKw8x848o2BXtnEqeKOFt8.jpg",
     slug: "swimming",
     title: "SWIMMING",
+    titleAr: "المسبح",
     heroImage: "/images/KPzxnIfLutfAwrnEMpfW2mU.jpg",
     introHeading: "BEAT THE WEATHER, LOVE SWIMMING ALL YEAR",
+    introHeadingAr: "استمتع بالسباحة طوال العام في أجواء مثالية",
     introDescription:
       "Love swimming, hate the weather? Our 4-season pool keeps the fun going year-round.",
+    introDescriptionAr:
+      "مسبح داخلي متكامل مجهّز للعمل طوال فصول السنة، يمنحك تجربة سباحة واستشفاء مريحة ومنعشة في أي وقت.",
     carouselImages: [
       "/images/9dsV1bwZDNxi33tWHxtEErBk.png",
       "/images/7BFZsyFhnhVxHlxmenigPepSQQs.png",
       "/images/uN6mczPo2gabHReMmO5cKBhbU.png",
     ],
     pillarsHeading: "WE PROVIDE THE BEST SWIMMING SERVICE FOR YOU",
+    pillarsHeadingAr: "نقدّم لك أفضل تجربة سباحة واستشفاء مائي",
     pillars: [
       "Swim Anytime: Enjoy refreshing dips regardless of the weather.",
       "Clean and Safe Water: Advanced filtration system ensures pristine and germ-free water.",
       "Diverse Services: Indulge in swimming, workouts, and relaxation with various amenities",
     ],
+    pillarsAr: [
+      "سباحة طوال العام: استمتع بالسباحة والانتعاش في أي موسم.",
+      "مياه نقية وآمنة: أنظمة فلترة وتعقيم متطورة تضمن أعلى معايير النظافة.",
+      "مرافق استشفاء متكاملة: مسبح وجاكوزي حار وبارد وغرفة بخار لراحة كاملة.",
+    ],
     areasHeading: "SWIMMING CLASSES",
+    areasHeadingAr: "برامج ومرافق السباحة",
     areasSubtext:
-      "We offer 4 popular swimming services to meet the diverse needs of our customers: Swimming lessons, Swim training, Water Therapy, Swimming for children",
+      "We offer swimming facilities and programs to meet the diverse needs of our members.",
+    areasSubtextAr:
+      "نوفر بيئة سباحة متكاملة تلبي احتياجات الأعضاء من اللياقة المائية والاستشفاء وتطوير المهارات.",
     areasBgImage: "/images/3KxR7KLfExe917RLDbSMFVZttLA.jpg",
     areas: [
       {
         title: "SWIMMING LESSONS",
+        titleAr: "تعلّم السباحة",
         description:
-          "Swim lessons for all ages and abilities! Learn the basics, improve your technique, or train for more. We offer a variety of programs, including lifeguarding and competitive swimming.",
+          "Swim lessons for all abilities! Learn the basics, improve your technique, or train for more.",
+        descriptionAr:
+          "برامج تعلّم أساسيات السباحة وتطوير الأداء الحركي والتنفس لمختلف المستويات.",
         image: "/images/KB4yhtWFtWim0wwmisuIAlpOXY.jpg",
         column: "left",
       },
       {
         title: "SWIM TRAINING",
+        titleAr: "تدريب السباحة واللياقة",
         description:
-          "Take your swimming to the next level. Our coaches will design a personalized program to help you achieve your goals, whether you want to refine your technique, build endurance, or train for a competition.",
+          "Take your swimming to the next level. Refine your technique and build full-body endurance in the water.",
+        descriptionAr:
+          "تمارين سباحة منظمة لرفع التحمل القلبي والعضلي وتحسين التكنيك والسرعة في الماء.",
         image: "/images/7iP2zPdbVOguf0rv0B7NaCIxw.jpg",
         column: "right",
       },
       {
         title: "WATER THERAPY",
+        titleAr: "الاستشفاء المائي",
         description:
-          "Improves mobility, reduces pain, and strengthens muscles for rehabilitation and general health. Requires qualified instruction.",
+          "Improves mobility, reduces pain, and strengthens muscles for rehabilitation and post-workout recovery.",
+        descriptionAr:
+          "تخفيف إجهاد المفاصل والعضلات وتعزيز المرونة والاستشفاء بعد التمارين الشاقة.",
         image: "/images/L2CeSnhIgm7Xdkshs0sZEk1aLE0.jpg",
         column: "left",
       },
       {
-        title: "SWIMMING FOR CHILDREN",
+        title: "HOT & COLD JACUZZI",
+        titleAr: "الجاكوزي الحار والبارد",
         description:
-          "Swimming programs for children with special needs help them improve motor skills, communication, and self-confidence, with guidance from specialized instructors.",
+          "Complement your swim with hot and cold jacuzzi sessions for muscle recovery and deep relaxation.",
+        descriptionAr:
+          "أكمل جلستك بالانتقال بين الجاكوزي الحار والبارد لتنشيط الدورة الدموية واسترخاء العضلات.",
         image: "/images/VzWe5dmNxPW5zF1KVAnAiecjdBA.jpg",
         column: "right",
       },
     ],
     benefitsHeadingLines: ["DIVE INTO", "A HEALTHIER LIFE"],
+    benefitsHeadingLinesAr: ["انطلق نحو حياة", "أكثر صحة ونشاطاً"],
     benefitsBgImage: "/images/TAWneoja8qNtp6ZeGp0WojAdVsA.jpg",
     benefits: [
       "Strengthens the heart, improves blood circulation, and reduces the risk of heart diseases.",
       "Effectively burns calories, aids in weight loss, and maintains a balanced physique.",
-      "Reduces stress and anxiety, improves mood, induces feelings of euphoria and relaxation.",
+      "Reduces stress and anxiety, improves mood, induces feelings of relaxation.",
+    ],
+    benefitsAr: [
+      "تقوية عضلة القلب وتنشيط الدورة الدموية بتمارين منخفضة الضغط على المفاصل.",
+      "حرق فعّال للسعرات الحرارية ودعم إنقاص الوزن وتناسق الجسم.",
+      "تخفيف التوتر والإجهاد الذهني ومنحك شعوراً عميقاً بالراحة والاسترخاء.",
     ],
     benefitsSlides: [
       "/images/NIo6HCp5OQCc10D46yeOWSReI.jpg",

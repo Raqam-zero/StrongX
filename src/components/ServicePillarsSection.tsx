@@ -13,11 +13,14 @@ import {
   ShieldCheck,
   Radio,
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ServicePillarsSection.module.css";
 
 interface ServicePillarsSectionProps {
   heading: string;
+  headingAr?: string;
   pillars: string[];
+  pillarsAr?: string[];
   hasBrandMarquee?: boolean;
 }
 
@@ -34,13 +37,18 @@ const BRAND_LOGOS = [
 
 export function ServicePillarsSection({
   heading,
+  headingAr,
   pillars,
+  pillarsAr,
   hasBrandMarquee = false,
 }: ServicePillarsSectionProps) {
+  const { isAr, t } = useLanguage();
   const prefersReduced = useReducedMotion();
+  const displayHeading = isAr && headingAr ? headingAr : heading;
+  const displayPillars = isAr && pillarsAr ? pillarsAr : pillars;
 
   return (
-    <section className={styles.section} aria-label={heading}>
+    <section className={styles.section} aria-label={displayHeading}>
       <div className={styles.container}>
         <motion.h2
           className={styles.heading}
@@ -49,11 +57,11 @@ export function ServicePillarsSection({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          {heading}
+          {displayHeading}
         </motion.h2>
 
         <div className={styles.pillarsGrid}>
-          {pillars.map((text, idx) => {
+          {displayPillars.map((text, idx) => {
             const IconComp = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             return (
               <motion.div
@@ -80,9 +88,12 @@ export function ServicePillarsSection({
         {hasBrandMarquee && (
           <div className={styles.brandsBlock}>
             <p className={styles.brandsSubheading}>
-              State-of-the-art gym equipment from world-leading brands.
+              {t(
+                "أحدث أجهزة اللياقة والحديد من أبرز العلامات العالمية.",
+                "State-of-the-art gym equipment from world-leading brands."
+              )}
             </p>
-            <div className={styles.marqueeWrap}>
+            <div className={styles.marqueeWrap} dir="ltr">
               <div
                 className={
                   prefersReduced ? styles.marqueeTrackStatic : styles.marqueeTrack

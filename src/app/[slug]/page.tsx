@@ -56,11 +56,17 @@ export default async function ServicePage({
     <main>
       <Header variant="sticky" />
 
-      <ServiceHeroSection title={service.title} heroImage={service.heroImage} />
+      <ServiceHeroSection
+        title={service.title}
+        titleAr={service.titleAr}
+        heroImage={service.heroImage}
+      />
 
       <ServiceIntroCarousel
         heading={service.introHeading}
+        headingAr={service.introHeadingAr}
         description={service.introDescription}
+        descriptionAr={service.introDescriptionAr}
         images={service.carouselImages}
         title={service.title}
       />
@@ -69,7 +75,9 @@ export default async function ServicePage({
 
       <ServicePillarsSection
         heading={service.pillarsHeading}
+        headingAr={service.pillarsHeadingAr}
         pillars={service.pillars}
+        pillarsAr={service.pillarsAr}
         hasBrandMarquee={service.hasBrandMarquee}
       />
 
@@ -77,15 +85,19 @@ export default async function ServicePage({
 
       <ServiceAreasGrid
         heading={service.areasHeading}
+        headingAr={service.areasHeadingAr}
         subtext={service.areasSubtext}
+        subtextAr={service.areasSubtextAr}
         bgImage={service.areasBgImage}
         areas={service.areas}
       />
 
       <ServiceBenefitsSection
         headingLines={service.benefitsHeadingLines}
+        headingLinesAr={service.benefitsHeadingLinesAr}
         bgImage={service.benefitsBgImage}
         benefits={service.benefits}
+        benefitsAr={service.benefitsAr}
         slides={service.benefitsSlides}
         title={service.title}
       />

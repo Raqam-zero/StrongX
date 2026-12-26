@@ -4,12 +4,15 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { HeartPulse, Flame, Smile } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ServiceBenefitsSection.module.css";
 
 interface ServiceBenefitsSectionProps {
   headingLines: [string, string];
+  headingLinesAr?: [string, string];
   bgImage: string;
   benefits: string[];
+  benefitsAr?: string[];
   slides: string[];
   title: string;
 }
@@ -25,14 +28,20 @@ const SLIDE_SPRING = {
 
 export function ServiceBenefitsSection({
   headingLines,
+  headingLinesAr,
   bgImage,
   benefits,
+  benefitsAr,
   slides,
   title,
 }: ServiceBenefitsSectionProps) {
+  const { isAr } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+
+  const displayLines = isAr && headingLinesAr ? headingLinesAr : headingLines;
+  const displayBenefits = isAr && benefitsAr ? benefitsAr : benefits;
 
   const total = slides.length;
   const prevIndex = (activeIndex - 1 + total) % total;
@@ -48,7 +57,7 @@ export function ServiceBenefitsSection({
   return (
     <section
       className={styles.section}
-      aria-label={`${headingLines[0]} ${headingLines[1]}`}
+      aria-label={`${displayLines[0]} ${displayLines[1]}`}
     >
       <Image
         src={bgImage}
@@ -68,12 +77,12 @@ export function ServiceBenefitsSection({
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className={styles.headingLine}>{headingLines[0]}</span>
-            <span className={styles.headingLine}>{headingLines[1]}</span>
+            <span className={styles.headingLine}>{displayLines[0]}</span>
+            <span className={styles.headingLine}>{displayLines[1]}</span>
           </motion.h2>
 
           <div className={styles.list}>
-            {benefits.map((text, idx) => {
+            {displayBenefits.map((text, idx) => {
               const IconComp = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
               return (
                 <motion.div

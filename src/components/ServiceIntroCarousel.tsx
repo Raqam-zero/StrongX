@@ -3,11 +3,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ServiceIntroCarousel.module.css";
 
 interface ServiceIntroCarouselProps {
   heading: string;
+  headingAr?: string;
   description: string;
+  descriptionAr?: string;
   images: string[];
   title: string;
 }
@@ -23,15 +26,21 @@ const CAROUSEL_SPRING = {
 
 export function ServiceIntroCarousel({
   heading,
+  headingAr,
   description,
+  descriptionAr,
   images,
   title,
 }: ServiceIntroCarouselProps) {
+  const { isAr } = useLanguage();
   const prefersReduced = useReducedMotion();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [slideWidth, setSlideWidth] = useState(1080);
   const [virtualIndex, setVirtualIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
+
+  const displayHeading = isAr && headingAr ? headingAr : heading;
+  const displayDesc = isAr && descriptionAr ? descriptionAr : description;
 
   const count = images.length;
   const activeIndex = count > 0 ? ((virtualIndex % count) + count) % count : 0;
@@ -77,7 +86,7 @@ export function ServiceIntroCarousel({
   const slotOffsets = [-2, -1, 0, 1, 2];
 
   return (
-    <section className={styles.section} aria-label={heading}>
+    <section className={styles.section} aria-label={displayHeading}>
       <div className={styles.headerBlock}>
         <motion.h2
           className={styles.heading}
@@ -86,7 +95,7 @@ export function ServiceIntroCarousel({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          {heading}
+          {displayHeading}
         </motion.h2>
         <motion.p
           className={styles.description}
@@ -95,7 +104,7 @@ export function ServiceIntroCarousel({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          {description}
+          {displayDesc}
         </motion.p>
       </div>
 
