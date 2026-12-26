@@ -129,6 +129,7 @@ export function DoubleTicker() {
       aria-label={t("شريط الخدمات", "Services marquee")}
     >
       <motion.div
+        dir="ltr"
         className={styles.stage}
         initial={prefersReduced ? false : { opacity: 0, y: 64 }}
         animate={prefersReduced || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 64 }}
@@ -140,10 +141,10 @@ export function DoubleTicker() {
           delay: 0.05,
         }}
       >
-        <div className={`${styles.ribbon} ${styles.whiteRibbon}`}>
+        <div dir="ltr" className={`${styles.ribbon} ${styles.whiteRibbon}`}>
           <RibbonTrack direction="left" items={items} />
         </div>
-        <div className={`${styles.ribbon} ${styles.yellowRibbon}`}>
+        <div dir="ltr" className={`${styles.ribbon} ${styles.yellowRibbon}`}>
           <RibbonTrack direction="right" items={items} />
         </div>
       </motion.div>

@@ -257,8 +257,9 @@ export function ViewportFrame() {
             onClick={toggleLang}
             aria-label={isAr ? "Switch to English" : "التحويل إلى العربية"}
           >
-            <Globe size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{isAr ? "EN" : "عربي"}</span>
+            <span className={isAr ? styles.langSegActive : styles.langSeg}>عربي</span>
+            <span className={styles.langSep} aria-hidden="true" />
+            <span className={!isAr ? styles.langSegActive : styles.langSeg}>EN</span>
           </button>
 
           <button
@@ -360,15 +361,17 @@ export function ViewportFrame() {
         )}
       </AnimatePresence>
 
-      {/* Desktop/Tablet Floating Language Pill */}
+      {/* Desktop/Tablet Glass Segmented Language Pill matching Hero Navbar */}
       <button
         type="button"
         className={styles.desktopLangBtn}
         onClick={toggleLang}
         aria-label={isAr ? "Switch to English" : "التحويل إلى العربية"}
       >
-        <Globe size={14} strokeWidth={2} aria-hidden="true" />
-        <span>{isAr ? "EN" : "عربي"}</span>
+        <Globe size={15} strokeWidth={2} className={styles.langGlobe} aria-hidden="true" />
+        <span className={isAr ? styles.langSegActive : styles.langSeg}>عربي</span>
+        <span className={styles.langSep} aria-hidden="true" />
+        <span className={!isAr ? styles.langSegActive : styles.langSeg}>EN</span>
       </button>
 
       {/* 4 Fixed Viewport Bezel Edges (Desktop/Tablet) */}

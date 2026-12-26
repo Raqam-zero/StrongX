@@ -53,25 +53,21 @@ html[lang="en"] {
 }
 
 /* Strong, unmistakable bold section headings in both Arabic & English */
-section > h2,
-section > h3,
-section > div > h2,
-section > div > h3,
-section > div > div > h2,
-section > div > div > h3,
 section h1,
-section h1 span {
+section h1 span,
+section h2,
+section h2 span,
+section h3,
+footer h2 {
   font-weight: 800 !important;
 }
 
-html[lang="en"] section > h2,
-html[lang="en"] section > h3,
-html[lang="en"] section > div > h2,
-html[lang="en"] section > div > h3,
-html[lang="en"] section > div > div > h2,
-html[lang="en"] section > div > div > h3,
 html[lang="en"] section h1,
-html[lang="en"] section h1 span {
+html[lang="en"] section h1 span,
+html[lang="en"] section h2,
+html[lang="en"] section h2 span,
+html[lang="en"] section h3,
+html[lang="en"] footer h2 {
   font-weight: 700 !important;
 }
 

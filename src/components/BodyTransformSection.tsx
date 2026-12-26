@@ -278,10 +278,10 @@ export function BodyTransformSection() {
 
   const progress = prefersReduced ? scrollYProgress : smoothProgress;
 
-  const leftWordX = useTransform(progress, [0, 0.24], ["0vw", "-21vw"]);
-  const rightWordX = useTransform(progress, [0, 0.24], ["0vw", "21vw"]);
-  const cardsY = useTransform(progress, [0.06, 1], ["72vh", "-76vh"]);
-  const cardsOpacity = useTransform(progress, [0.04, 0.14], [0, 1]);
+  const leftWordX = useTransform(progress, [0, 0.18], ["0vw", "-31vw"]);
+  const rightWordX = useTransform(progress, [0, 0.18], ["0vw", "31vw"]);
+  const cardsY = useTransform(progress, [0.14, 1], ["112vh", "-92vh"]);
+  const cardsOpacity = useTransform(progress, [0.11, 0.22], [0, 1]);
 
   return (
     <section

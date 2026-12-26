@@ -200,6 +200,19 @@ function PinIcon() {
   );
 }
 
+function getBranchPhoneLinks(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  const intl = digits.startsWith("0")
+    ? `966${digits.slice(1)}`
+    : digits.startsWith("966")
+    ? digits
+    : `966${digits}`;
+  return {
+    telHref: `tel:+${intl}`,
+    waHref: `https://wa.me/${intl}`,
+  };
+}
+
 export function AllBranchesSection() {
   const { isAr, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
@@ -210,6 +223,7 @@ export function AllBranchesSection() {
 
   const selectedBranch =
     BRANCHES.find((b) => b.id === selectedId) ?? BRANCHES[0];
+  const selectedPhoneLinks = getBranchPhoneLinks(selectedBranch.phone);
 
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
     selectedBranch.coordinates
@@ -273,6 +287,7 @@ export function AllBranchesSection() {
                 const isSelected = branch.id === selectedBranch.id;
                 const branchName = isAr ? branch.nameAr : branch.name;
                 const branchDetails = isAr ? branch.detailsAr : branch.details;
+                const { telHref } = getBranchPhoneLinks(branch.phone);
                 return (
                   <div
                     key={branch.id}
@@ -308,9 +323,7 @@ export function AllBranchesSection() {
                             <PhoneIcon />
                           </span>
                           <a
-                            href={branch.whatsappHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={telHref}
                             className={`${styles.metaLink} ltr-isolate`}
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -380,7 +393,7 @@ export function AllBranchesSection() {
                   />
                 </a>
                 <a
-                  href={selectedBranch.whatsappHref}
+                  href={selectedPhoneLinks.waHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.whatsappBtn}

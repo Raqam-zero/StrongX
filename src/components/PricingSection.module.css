@@ -65,7 +65,8 @@
   top: 643px;
 }
 
-.inner {
+.inner,
+.contentWrap {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -73,26 +74,34 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 44px;
+}
+
+.headerBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
 .heading {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 800;
   font-size: var(--type-section);
-  line-height: 0.96;
+  line-height: 1.05;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--color-yellow);
   text-align: center;
-  margin: 0;
+  margin: 0 0 6px;
 }
 
 .controls {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
   width: 100%;
 }
 
@@ -575,12 +584,12 @@
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
 }
 
 .priceYellow {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 800;
   font-size: 44px;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -589,7 +598,7 @@
 
 .priceBlack {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 800;
   font-size: 44px;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -598,14 +607,14 @@
 
 .priceUnitDark {
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 16px;
   color: var(--color-text-light);
 }
 
 .priceUnitLight {
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 16px;
   color: #121212;
 }
