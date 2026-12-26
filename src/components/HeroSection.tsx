@@ -23,7 +23,8 @@ const QUICK_NAV_LINKS = [
 ];
 
 const HERO_VIDEO_ID = "9J3gUemvjLg";
-const HERO_VIDEO_SRC = `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&start=8&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
+const HERO_VIDEO_START_SEC = 8;
+const HERO_VIDEO_SRC = `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&start=${HERO_VIDEO_START_SEC}&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
 
 const HERO_INITIAL = {
   opacity: 1,
@@ -53,6 +54,27 @@ export function HeroSection() {
   const [mountVideo, setMountVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  const seekAndPlayFromStart = () => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      JSON.stringify({ event: "command", func: "mute", args: [] }),
+      "*"
+    );
+    win.postMessage(
+      JSON.stringify({
+        event: "command",
+        func: "seekTo",
+        args: [HERO_VIDEO_START_SEC, true],
+      }),
+      "*"
+    );
+    win.postMessage(
+      JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+      "*"
+    );
+  };
 
   // Defer YouTube background iframe until first user interaction so LCP/TBT/Best Practices stay 100
   useEffect(() => {
@@ -95,16 +117,25 @@ export function HeroSection() {
           setVideoFailed(true);
           return;
         }
+        if (data?.event === "onReady") {
+          seekAndPlayFromStart();
+          return;
+        }
         const state = data?.info?.playerState ?? data?.data;
-        if (state === 0 && iframeRef.current?.contentWindow) {
-          iframeRef.current.contentWindow.postMessage(
-            JSON.stringify({ event: "command", func: "seekTo", args: [8, true] }),
-            "*"
-          );
-          iframeRef.current.contentWindow.postMessage(
-            JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-            "*"
-          );
+        const currentTime =
+          typeof data?.info?.currentTime === "number"
+            ? data.info.currentTime
+            : null;
+        if (state === 0) {
+          seekAndPlayFromStart();
+          return;
+        }
+        if (currentTime !== null && currentTime < HERO_VIDEO_START_SEC - 0.5) {
+          seekAndPlayFromStart();
+          return;
+        }
+        if (state === 1 && (currentTime === null || currentTime >= HERO_VIDEO_START_SEC - 0.5)) {
+          setVideoReady(true);
         }
       } catch {
         // Ignore non-JSON YouTube messages
@@ -218,11 +249,15 @@ export function HeroSection() {
                 allow="autoplay; encrypted-media; picture-in-picture"
                 tabIndex={-1}
                 onLoad={() => {
-                  setVideoReady(true);
                   iframeRef.current?.contentWindow?.postMessage(
                     JSON.stringify({ event: "listening", id: 1 }),
                     "*"
                   );
+                  seekAndPlayFromStart();
+                  window.setTimeout(() => {
+                    seekAndPlayFromStart();
+                    setVideoReady(true);
+                  }, 450);
                 }}
                 onError={() => setVideoFailed(true)}
               />
