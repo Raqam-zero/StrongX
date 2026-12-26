@@ -7,6 +7,7 @@
   align-items: center;
   padding: 112px 40px 112px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  scroll-margin-top: 64px;
   overflow: hidden;
 }
 
