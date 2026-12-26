@@ -438,8 +438,8 @@
 
 .desktopLangBtn {
   position: fixed;
-  left: 24px;
-  top: 88px;
+  top: 20px;
+  right: 118px;
   z-index: 125;
   pointer-events: auto;
   display: inline-flex;
