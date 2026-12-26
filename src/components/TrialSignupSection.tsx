@@ -37,7 +37,7 @@ interface TrialSignupSectionProps {
 }
 
 export function TrialSignupSection({
-  bgImage = "/images/kmAvjr5zErm9krQKCtONNEZmxI4.png",
+  bgImage = "/images/powergym/carousel/slide-1.jpg",
   defaultService = "Gym",
 }: TrialSignupSectionProps = {}) {
   const prefersReducedMotion = useReducedMotion();

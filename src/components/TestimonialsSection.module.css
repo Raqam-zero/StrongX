@@ -219,12 +219,21 @@
   }
 
   .bodyCol {
+    flex: none;
+    height: auto;
+    width: 100%;
     padding: 20px;
     gap: 16px;
+    overflow: visible;
+  }
+
+  .topContent {
+    gap: 12px;
   }
 
   .quoteText {
     max-width: 100%;
     font-size: 15px;
+    line-height: 1.55;
   }
 }

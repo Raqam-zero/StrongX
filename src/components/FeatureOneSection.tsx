@@ -14,10 +14,10 @@ interface StatConfig {
 }
 
 const STATS: StatConfig[] = [
-  { target: 100, prefix: "+", suffix: "K", label: "Clients", delay: 0.3 },
-  { target: 80, label: "Expert trainers", delay: 0.4 },
-  { target: 10, label: "Branches", delay: 0.5 },
-  { target: 30, label: "Years of experience", delay: 0.6 },
+  { target: 100, prefix: "+", suffix: "K", label: "Clients", delay: 0.05 },
+  { target: 80, label: "Expert trainers", delay: 0.1 },
+  { target: 10, label: "Branches", delay: 0.15 },
+  { target: 30, label: "Years of experience", delay: 0.2 },
 ];
 
 const CAROUSEL_SLIDES = [
@@ -238,8 +238,8 @@ export function FeatureOneSection() {
         className={styles.carouselViewport}
         initial={prefersReduced ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={springDelay(0.7)}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={springDelay(0.2)}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         aria-roledescription="carousel"

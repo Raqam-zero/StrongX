@@ -128,20 +128,7 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
       <div
         ref={frameRef}
         className={styles.compareFrame}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        role="slider"
         aria-label={`${item.name} before and after comparison`}
-        aria-valuemin={8}
-        aria-valuemax={92}
-        aria-valuenow={Math.round(splitPct)}
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(8, p - 5));
-          if (e.key === "ArrowRight") setSplitPct((p) => Math.min(92, p + 5));
-        }}
       >
         {/* Base Layer: AFTER photo */}
         <Image
@@ -174,13 +161,27 @@ function BeforeAfterCard({ item }: { item: TransformationItem }) {
         <span className={styles.pillBefore}>BEFORE</span>
         <span className={styles.pillAfter}>AFTER</span>
 
-        {/* Draggable Yellow Divider Line + Handle */}
+        {/* Draggable Yellow Divider Line + Generous Handle Hit Zone (never hijacks vertical page scroll) */}
         <div
-          className={styles.dividerLine}
+          className={styles.dividerHitArea}
           style={{ left: `${splitPct}%` }}
-          aria-hidden="true"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          role="slider"
+          aria-label={`Drag to compare ${item.name} before and after`}
+          aria-valuemin={8}
+          aria-valuemax={92}
+          aria-valuenow={Math.round(splitPct)}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(8, p - 5));
+            if (e.key === "ArrowRight") setSplitPct((p) => Math.min(92, p + 5));
+          }}
         >
-          <div className={styles.dividerHandle}>
+          <div className={styles.dividerLine} aria-hidden="true" />
+          <div className={styles.dividerHandle} aria-hidden="true">
             <ChevronLeft size={14} strokeWidth={2.6} />
             <ChevronRight size={14} strokeWidth={2.6} />
           </div>
