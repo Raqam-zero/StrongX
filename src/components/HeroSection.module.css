@@ -474,7 +474,20 @@
   .content {
     padding: 92px 24px 56px 24px;
     justify-content: center;
+    align-items: center;
     gap: 20px;
+  }
+
+  .headlineStack,
+  .badgeGroup,
+  .headline {
+    align-items: center;
+    text-align: center;
+  }
+
+  .headlineLine,
+  .subtitle {
+    text-align: center;
   }
 
   .ctaWrap {

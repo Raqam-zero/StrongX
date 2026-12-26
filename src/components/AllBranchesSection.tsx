@@ -63,7 +63,7 @@ const BRANCHES: BranchItem[] = [
     phone: "055 948 2513",
     whatsappHref: WHATSAPP_URL,
     details: "Category B — Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
-    detailsAr: "الفئة B — السبت–الخميس 7:00 ص–12:00 ص · الجمعة 2:00 م–12:00 ص",
+    detailsAr: "الفئة B — السبت–الخميس 7:00\u00A0ص–12:00\u00A0ص · الجمعة 2:00\u00A0م–12:00\u00A0ص",
     coordinates: "26.4344, 50.1235",
     image: {
       src: "/images/powergym/branches/03-alkhaleej-cover.jpg",
@@ -78,7 +78,7 @@ const BRANCHES: BranchItem[] = [
     phone: "050 840 9349",
     whatsappHref: WHATSAPP_URL,
     details: "Sat-Thu 7:00 AM-12:00 AM, Fri 2:00 PM-12:00 AM",
-    detailsAr: "السبت–الخميس 7:00 ص–12:00 ص · الجمعة 2:00 م–12:00 ص",
+    detailsAr: "السبت–الخميس 7:00\u00A0ص–12:00\u00A0ص · الجمعة 2:00\u00A0م–12:00\u00A0ص",
     coordinates: "26.4207, 50.0888",
     image: {
       src: "/images/powergym/branches/04-ibnkhaldun-cover.jpg",

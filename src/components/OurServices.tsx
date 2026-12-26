@@ -261,7 +261,7 @@ function ServiceColumn({
 }
 
 export function OurServices() {
-  const { isAr, t } = useLanguage();
+  const { isAr, isRtl, t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [offset, setOffset] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -284,14 +284,15 @@ export function OurServices() {
       setMobileProgress(0);
       return;
     }
-    setMobileProgress(Math.max(0, Math.min(1, el.scrollLeft / maxScroll)));
+    setMobileProgress(Math.max(0, Math.min(1, Math.abs(el.scrollLeft) / maxScroll)));
   };
 
   const scrollMobileByCard = (dir: -1 | 1) => {
     const el = viewportRef.current;
     if (!el) return;
     const step = Math.round(el.clientWidth * 0.82);
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    const signedStep = isRtl ? -dir * step : dir * step;
+    el.scrollBy({ left: signedStep, behavior: "smooth" });
   };
 
   const handlePrev = () => {
@@ -315,7 +316,8 @@ export function OurServices() {
       }, 160);
     }
 
-    const cardsMoved = Math.round(-deltaX / Math.max(cardW * 0.65, 80));
+    const signedDelta = isRtl ? -deltaX : deltaX;
+    const cardsMoved = Math.round(-signedDelta / Math.max(cardW * 0.65, 80));
     if (cardsMoved !== 0) {
       setOffset((prev) => Math.max(0, Math.min(MAX_OFFSET, prev + cardsMoved)));
     }
@@ -357,12 +359,17 @@ export function OurServices() {
     }
     if (wheelLockRef.current) return;
     wheelLockRef.current = true;
-    if (e.deltaX > 0) handleNext();
+    const forward = isRtl ? e.deltaX < 0 : e.deltaX > 0;
+    if (forward) handleNext();
     else handlePrev();
     window.setTimeout(() => {
       wheelLockRef.current = false;
     }, 320);
   };
+
+  const desktopX = isRtl
+    ? `calc(${offset * 20}% + ${dragOffsetPx}px)`
+    : `calc(-${offset * 20}% + ${dragOffsetPx}px)`;
 
   return (
     <section
@@ -397,7 +404,6 @@ export function OurServices() {
 
       <div
         ref={viewportRef}
-        dir="ltr"
         className={`${styles.carouselViewport} ${
           isDragging ? styles.carouselDragging : ""
         }`}
@@ -411,7 +417,7 @@ export function OurServices() {
       >
         <motion.div
           className={styles.columns}
-          animate={{ x: `calc(-${offset * 20}% + ${dragOffsetPx}px)` }}
+          animate={{ x: desktopX }}
           transition={
             isDragging || prefersReduced
               ? { duration: 0 }
@@ -441,7 +447,11 @@ export function OurServices() {
             className={styles.arrowBtn}
             aria-label={t("الخدمات السابقة", "Previous services")}
           >
-            <ChevronLeft size={24} strokeWidth={2} />
+            {isRtl ? (
+              <ChevronRight size={24} strokeWidth={2} />
+            ) : (
+              <ChevronLeft size={24} strokeWidth={2} />
+            )}
           </button>
           <button
             type="button"
@@ -449,13 +459,17 @@ export function OurServices() {
             className={styles.arrowBtn}
             aria-label={t("الخدمات التالية", "Next services")}
           >
-            <ChevronRight size={24} strokeWidth={2} />
+            {isRtl ? (
+              <ChevronLeft size={24} strokeWidth={2} />
+            ) : (
+              <ChevronRight size={24} strokeWidth={2} />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile-only horizontal slider progress bar + prev/next arrows */}
-      <div className={styles.mobileSliderControls} dir="ltr">
+      {/* Mobile-only horizontal slider progress bar + prev/next arrows (native RTL in Arabic) */}
+      <div className={styles.mobileSliderControls}>
         <div className={styles.mobileProgressTrack} aria-hidden="true">
           <div
             className={styles.mobileProgressFill}
@@ -469,7 +483,11 @@ export function OurServices() {
             className={styles.mobileArrowBtn}
             aria-label={t("الخدمة السابقة", "Previous service")}
           >
-            <ChevronLeft size={18} strokeWidth={2} />
+            {isRtl ? (
+              <ChevronRight size={18} strokeWidth={2} />
+            ) : (
+              <ChevronLeft size={18} strokeWidth={2} />
+            )}
           </button>
           <button
             type="button"
@@ -477,7 +495,11 @@ export function OurServices() {
             className={styles.mobileArrowBtn}
             aria-label={t("الخدمة التالية", "Next service")}
           >
-            <ChevronRight size={18} strokeWidth={2} />
+            {isRtl ? (
+              <ChevronLeft size={18} strokeWidth={2} />
+            ) : (
+              <ChevronRight size={18} strokeWidth={2} />
+            )}
           </button>
         </div>
       </div>

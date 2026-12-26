@@ -19,8 +19,9 @@ interface TransformationItem {
   nameAr: string;
   subtitle: string;
   subtitleAr: string;
-  deltaValue: string;
-  deltaValueAr: string;
+  deltaNum: string;
+  deltaUnit: string;
+  deltaUnitAr: string;
   deltaLabel: string;
   deltaLabelAr: string;
   beforeImage: {
@@ -43,9 +44,10 @@ const TRANSFORMATIONS: TransformationItem[] = [
     name: "DAVID",
     nameAr: "داوود",
     subtitle: "Age 32 · 9 weeks · 84kg → 75kg",
-    subtitleAr: "العمر 32 · 9 أسابيع · 84 كجم ← 75 كجم",
-    deltaValue: "-9kg",
-    deltaValueAr: "-9 كجم",
+    subtitleAr: "العمر 32 · 9\u00A0أسابيع · 84\u00A0كجم ← 75\u00A0كجم",
+    deltaNum: "-9",
+    deltaUnit: "kg",
+    deltaUnitAr: " كجم",
     deltaLabel: "WEIGHT",
     deltaLabelAr: "الوزن",
     beforeImage: {
@@ -66,9 +68,10 @@ const TRANSFORMATIONS: TransformationItem[] = [
     name: "JIMMY",
     nameAr: "جميل",
     subtitle: "Age 28 · 24 weeks · 25% → 12% fat",
-    subtitleAr: "العمر 28 · 24 أسبوعاً · الدهون 25% ← 12%",
-    deltaValue: "-13%",
-    deltaValueAr: "-13%",
+    subtitleAr: "العمر 28 · 24\u00A0أسبوعاً · الدهون 25% ← 12%",
+    deltaNum: "-13%",
+    deltaUnit: "",
+    deltaUnitAr: "",
     deltaLabel: "BODY FAT",
     deltaLabelAr: "نسبة الدهون",
     beforeImage: {
@@ -89,9 +92,10 @@ const TRANSFORMATIONS: TransformationItem[] = [
     name: "JOHNATHAN",
     nameAr: "يوسف",
     subtitle: "Age 25 · 36 weeks · 85kg → 74kg",
-    subtitleAr: "العمر 25 · 36 أسبوعاً · 85 كجم ← 74 كجم",
-    deltaValue: "-11kg",
-    deltaValueAr: "-11 كجم",
+    subtitleAr: "العمر 25 · 36\u00A0أسبوعاً · 85\u00A0كجم ← 74\u00A0كجم",
+    deltaNum: "-11",
+    deltaUnit: "kg",
+    deltaUnitAr: " كجم",
     deltaLabel: "WEIGHT",
     deltaLabelAr: "الوزن",
     beforeImage: {
@@ -147,6 +151,11 @@ function BeforeAfterCard({
   };
 
   const displayName = isAr ? item.nameAr : item.name;
+  // In English (LTR): BEFORE on LEFT (0..splitPct), AFTER on RIGHT (splitPct..100).
+  // In Arabic (RTL):  BEFORE on RIGHT (splitPct..100), AFTER on LEFT (0..splitPct).
+  const beforeClip = isAr
+    ? `inset(0 0 0 ${splitPct}%)`
+    : `inset(0 ${100 - splitPct}% 0 0)`;
 
   return (
     <article className={styles.card}>
@@ -172,7 +181,7 @@ function BeforeAfterCard({
 
         <div
           className={styles.beforeClipLayer}
-          style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+          style={{ clipPath: beforeClip }}
         >
           <Image
             src={item.beforeImage.src}
@@ -185,8 +194,19 @@ function BeforeAfterCard({
           />
         </div>
 
-        <span className={styles.pillBefore}>{isAr ? "قبل" : "BEFORE"}</span>
-        <span className={styles.pillAfter}>{isAr ? "بعد" : "AFTER"}</span>
+        {/* Pills: in Arabic BEFORE is top-right, AFTER is top-left */}
+        <span
+          className={styles.pillBefore}
+          style={isAr ? { left: "auto", right: 16 } : undefined}
+        >
+          {isAr ? "قبل" : "BEFORE"}
+        </span>
+        <span
+          className={styles.pillAfter}
+          style={isAr ? { right: "auto", left: 16 } : undefined}
+        >
+          {isAr ? "بعد" : "AFTER"}
+        </span>
 
         <div
           className={styles.dividerHitArea}
@@ -227,8 +247,9 @@ function BeforeAfterCard({
         </div>
 
         <div className={styles.metricBlock}>
-          <span className={`${styles.metricDelta} ltr-isolate`}>
-            {isAr ? item.deltaValueAr : item.deltaValue}
+          <span className={styles.metricDelta}>
+            <span className="ltr-isolate">{item.deltaNum}</span>
+            {isAr ? item.deltaUnitAr : item.deltaUnit}
           </span>
           <span className={styles.metricLabel}>
             {isAr ? item.deltaLabelAr : item.deltaLabel}
@@ -257,7 +278,6 @@ export function BodyTransformSection() {
 
   const progress = prefersReduced ? scrollYProgress : smoothProgress;
 
-  // Keep splitHeadlineWrap dir="ltr" so leftWord moves left (-21vw) and rightWord moves right (+21vw) cleanly in both AR & EN
   const leftWordX = useTransform(progress, [0, 0.24], ["0vw", "-21vw"]);
   const rightWordX = useTransform(progress, [0, 0.24], ["0vw", "21vw"]);
   const cardsY = useTransform(progress, [0.06, 1], ["72vh", "-76vh"]);

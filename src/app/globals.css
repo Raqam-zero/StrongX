@@ -22,8 +22,8 @@ html[lang="ar"] {
   --color-dropdown-border: rgb(34, 34, 34);
   --color-black: #000000;
 
-  /* Arabic Default Font Families (Alexandria athletic geometric display + IBM Plex Sans Arabic crisp body) */
-  --font-display: var(--font-alexandria), "Alexandria", sans-serif;
+  /* Arabic Default Font Families (Cairo heavy geometric display + IBM Plex Sans Arabic crisp body) */
+  --font-display: var(--font-cairo), "Cairo", sans-serif;
   --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
 
   /* Uniform Proportional Type Scale */
@@ -50,6 +50,29 @@ html[lang="en"] {
   /* English Font Families (Unbounded display + Roboto sans) */
   --font-display: var(--font-unbounded), "Unbounded", sans-serif;
   --font-sans: var(--font-roboto), "Roboto", sans-serif;
+}
+
+/* Strong, unmistakable bold section headings in both Arabic & English */
+section > h2,
+section > h3,
+section > div > h2,
+section > div > h3,
+section > div > div > h2,
+section > div > div > h3,
+section h1,
+section h1 span {
+  font-weight: 800 !important;
+}
+
+html[lang="en"] section > h2,
+html[lang="en"] section > h3,
+html[lang="en"] section > div > h2,
+html[lang="en"] section > div > h3,
+html[lang="en"] section > div > div > h2,
+html[lang="en"] section > div > div > h3,
+html[lang="en"] section h1,
+html[lang="en"] section h1 span {
+  font-weight: 700 !important;
 }
 
 /* Preserve clean connected Arabic cursive typography in RTL */

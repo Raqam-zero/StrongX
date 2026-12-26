@@ -101,7 +101,9 @@
 @media (max-width: 809px) {
   .backToTop {
     left: auto;
-    right: 16px;
+    right: auto;
+    inset-inline-start: auto;
+    inset-inline-end: 16px;
     bottom: 18px;
     width: 42px;
     height: 42px;

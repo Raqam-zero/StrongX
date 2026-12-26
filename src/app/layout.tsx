@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Alexandria,
+  Cairo,
   IBM_Plex_Sans_Arabic,
   Unbounded,
   Roboto,
@@ -10,10 +10,10 @@ import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
 
-const alexandria = Alexandria({
-  variable: "--font-alexandria",
+const cairo = Cairo({
+  variable: "--font-cairo",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${alexandria.variable} ${ibmArabic.variable} ${unbounded.variable} ${roboto.variable}`}
+      className={`${cairo.variable} ${ibmArabic.variable} ${unbounded.variable} ${roboto.variable}`}
     >
       <body>
         <LanguageProvider>

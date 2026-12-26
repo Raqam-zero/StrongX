@@ -116,8 +116,10 @@ function StatItem({
       }}
     >
       <div className={styles.statNumber}>
-        {stat.prefix ?? ""}
-        {displayCount}
+        <span className="ltr-isolate">
+          {stat.prefix ?? ""}
+          {displayCount}
+        </span>
         {suffix}
       </div>
       <p className={styles.statLabel}>{isAr ? stat.labelAr : stat.label}</p>
