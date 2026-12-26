@@ -201,7 +201,7 @@
   transform: translate(-50%, -50%) scale(1.06);
 }
 
-.mobileToggleWrap {
+.mobileSliderControls {
   display: none;
 }
 
@@ -222,11 +222,11 @@
   }
 }
 
-/* Mobile (<= 809px) */
+/* Mobile (<= 809px): Fitlee-style horizontal swipeable tall portrait cards */
 @media (max-width: 809px) {
   .section {
     padding: 64px 0 72px;
-    gap: 32px;
+    gap: 28px;
   }
 
   .headerBlock {
@@ -240,11 +240,28 @@
 
   .subtext {
     font-size: 16px;
-    line-height: 180%;
+    line-height: 170%;
+  }
+
+  .carouselViewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: default;
+  }
+
+  .carouselViewport::-webkit-scrollbar {
+    display: none;
   }
 
   .columns {
-    flex-direction: column;
+    flex-direction: row;
+    width: max-content;
+    padding: 0 20px;
+    gap: 14px;
     transform: none !important;
   }
 
@@ -253,94 +270,71 @@
   }
 
   .columnOuter {
-    flex: none;
+    flex: 0 0 80vw;
+    width: 80vw;
+    max-width: 318px;
     aspect-ratio: unset;
-    width: 100%;
-    height: 186px;
+    height: 62vh;
+    min-height: 430px;
+    max-height: 520px;
+    border-radius: 16px;
     overflow: hidden;
-    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.35s ease,
-      filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mobileExtraCollapsed {
-    height: 0 !important;
-    opacity: 0 !important;
-    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    scroll-snap-align: center;
   }
 
   .label {
-    font-size: 24px;
+    font-size: 26px;
     line-height: 120%;
   }
 
-  .mobileToggleWrap {
+  .mobileSliderControls {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 20px;
     width: 100%;
-    padding: 4px 16px 0;
+    padding: 4px 24px 0;
   }
 
-  .mobileToggleBtn {
+  .mobileProgressTrack {
+    flex: 1;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mobileProgressFill {
+    height: 100%;
+    background-color: var(--color-yellow);
+    border-radius: 999px;
+    transition: width 0.16s ease-out;
+  }
+
+  .mobileArrowGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobileArrowBtn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #141417;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    height: 44px;
-    padding: 0 22px;
-    border-radius: 999px;
-    background: rgba(18, 18, 22, 0.92);
-    border: 1px solid rgba(239, 217, 21, 0.42);
-    color: #ffffff;
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    transition: background-color 0.22s ease,
-      border-color 0.22s ease,
-      color 0.22s ease,
-      transform 0.22s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
 
-  .mobileToggleBtn:hover,
-  .mobileToggleBtn:active {
+  .mobileArrowBtn:active {
     background-color: var(--color-yellow);
     border-color: var(--color-yellow);
     color: #070708;
-    transform: translateY(-1px);
-  }
-
-  .mobileToggleCount {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background-color: rgba(239, 217, 21, 0.16);
-    color: var(--color-yellow);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    transition: background-color 0.22s ease, color 0.22s ease;
-  }
-
-  .mobileToggleBtn:hover .mobileToggleCount,
-  .mobileToggleBtn:active .mobileToggleCount {
-    background-color: rgba(7, 7, 8, 0.14);
-    color: #070708;
-  }
-
-  .mobileToggleChevron {
-    display: inline-flex;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mobileToggleChevronOpen {
-    transform: rotate(180deg);
   }
 }

@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./OurServices.module.css";
 
 interface ServiceItem {
@@ -115,7 +115,6 @@ const SERVICES: ServiceItem[] = [
 ];
 
 const VISIBLE_COUNT = 5;
-const MOBILE_INITIAL_COUNT = 4;
 const MAX_OFFSET = SERVICES.length - VISIBLE_COUNT;
 
 function springDelay(delay: number) {
@@ -254,22 +253,31 @@ export function OurServices() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [mobileProgress, setMobileProgress] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragStartX = useRef<number | null>(null);
   const didDragRef = useRef(false);
   const wheelLockRef = useRef(false);
 
-  const handleMobileToggle = () => {
-    if (mobileExpanded) {
-      setMobileExpanded(false);
-      window.setTimeout(() => {
-        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
-    } else {
-      setMobileExpanded(true);
+  const isMobileViewport = () =>
+    typeof window !== "undefined" && window.innerWidth <= 809;
+
+  const handleMobileScroll = () => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) {
+      setMobileProgress(0);
+      return;
     }
+    setMobileProgress(Math.max(0, Math.min(1, el.scrollLeft / maxScroll)));
+  };
+
+  const scrollMobileByCard = (dir: -1 | 1) => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.82);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   const handlePrev = () => {
@@ -304,7 +312,7 @@ export function OurServices() {
   };
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || isMobileViewport()) return;
     dragStartX.current = e.clientX;
     didDragRef.current = false;
     setIsDragging(true);
@@ -329,6 +337,7 @@ export function OurServices() {
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (isMobileViewport()) return;
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) {
       return;
     }
@@ -341,11 +350,8 @@ export function OurServices() {
     }, 320);
   };
 
-  const hiddenCount = SERVICES.length - MOBILE_INITIAL_COUNT;
-
   return (
     <section
-      ref={sectionRef}
       id="our-services"
       className={styles.section}
       aria-label="Our services"
@@ -378,30 +384,12 @@ export function OurServices() {
         className={`${styles.carouselViewport} ${
           isDragging ? styles.carouselDragging : ""
         }`}
+        onScroll={handleMobileScroll}
         onDragStart={(e) => e.preventDefault()}
         onMouseDown={handleMouseDown}
         onWheel={handleWheel}
         onMouseLeave={() => {
           setHoveredId(null);
-        }}
-        onTouchStart={(e) => {
-          const x = e.touches[0]?.clientX;
-          if (x !== undefined) {
-            dragStartX.current = x;
-            didDragRef.current = false;
-            setIsDragging(true);
-          }
-        }}
-        onTouchMove={(e) => {
-          if (dragStartX.current === null) return;
-          const x = e.touches[0]?.clientX;
-          if (x !== undefined) {
-            setDragOffsetPx(x - dragStartX.current);
-          }
-        }}
-        onTouchEnd={(e) => {
-          const x = e.changedTouches[0]?.clientX;
-          if (x !== undefined) finishDrag(x);
         }}
       >
         <motion.div
@@ -413,15 +401,15 @@ export function OurServices() {
               : { type: "spring", stiffness: 260, damping: 32 }
           }
         >
-          {SERVICES.map((service, index) => (
+          {SERVICES.map((service) => (
             <ServiceColumn
               key={service.id}
               service={service}
               prefersReduced={prefersReduced}
               isHovered={hoveredId === service.id}
               isDimmed={hoveredId !== null && hoveredId !== service.id}
-              mobileCollapsed={index >= MOBILE_INITIAL_COUNT && !mobileExpanded}
-              forceVisible={index >= MOBILE_INITIAL_COUNT && mobileExpanded}
+              mobileCollapsed={false}
+              forceVisible={false}
               onHoverChange={setHoveredId}
               didDragRef={didDragRef}
             />
@@ -448,29 +436,33 @@ export function OurServices() {
         </div>
       </div>
 
-      {hiddenCount > 0 && (
-        <div className={styles.mobileToggleWrap}>
+      {/* Mobile-only Fitlee-style horizontal slider progress bar + prev/next arrows */}
+      <div className={styles.mobileSliderControls}>
+        <div className={styles.mobileProgressTrack} aria-hidden="true">
+          <div
+            className={styles.mobileProgressFill}
+            style={{ width: `${Math.max(14, Math.round(mobileProgress * 100))}%` }}
+          />
+        </div>
+        <div className={styles.mobileArrowGroup}>
           <button
             type="button"
-            onClick={handleMobileToggle}
-            className={styles.mobileToggleBtn}
-            aria-expanded={mobileExpanded}
+            onClick={() => scrollMobileByCard(-1)}
+            className={styles.mobileArrowBtn}
+            aria-label="Previous service"
           >
-            <span>{mobileExpanded ? "Show Less" : "See All"}</span>
-            {!mobileExpanded && (
-              <span className={styles.mobileToggleCount}>+{hiddenCount}</span>
-            )}
-            <span
-              className={`${styles.mobileToggleChevron} ${
-                mobileExpanded ? styles.mobileToggleChevronOpen : ""
-              }`}
-              aria-hidden="true"
-            >
-              <ChevronDown size={15} strokeWidth={2.2} />
-            </span>
+            <ChevronLeft size={18} strokeWidth={2} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollMobileByCard(1)}
+            className={styles.mobileArrowBtn}
+            aria-label="Next service"
+          >
+            <ChevronRight size={18} strokeWidth={2} />
           </button>
         </div>
-      )}
+      </div>
     </section>
   );
 }

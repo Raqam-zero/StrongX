@@ -234,7 +234,7 @@ export function ViewportFrame() {
 
   return (
     <div ref={rootRef} className={styles.frameRoot} data-component="viewport-frame">
-      {/* Mobile-only Clean Sticky Top Navbar (replaces cut-out frame on <= 767px) */}
+      {/* Mobile-only Clean Sticky Top Navbar + Fitlee Frosted Dropdown (<= 767px) */}
       <header className={styles.mobileNavbar} aria-label="Mobile navigation">
         <Link
           href="/"
@@ -250,15 +250,15 @@ export function ViewportFrame() {
         <button
           type="button"
           className={`${styles.mobileMenuBtn} ${
-            menuOpen ? styles.menuToggleBtnOpen : ""
+            menuOpen ? styles.mobileMenuBtnOpen : ""
           }`}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
-          aria-controls="powergym-fullscreen-menu"
+          aria-controls="powergym-mobile-dropdown"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          <span className={styles.hamburgerLineTop} aria-hidden="true" />
-          <span className={styles.hamburgerLineBottom} aria-hidden="true" />
+          <span className={styles.mobileBarTop} aria-hidden="true" />
+          <span className={styles.mobileBarBottom} aria-hidden="true" />
         </button>
 
         <motion.span
@@ -267,6 +267,73 @@ export function ViewportFrame() {
           aria-hidden="true"
         />
       </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <div className={styles.mobileDropdownRoot}>
+            <motion.div
+              className={styles.mobileDropdownBackdrop}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <motion.nav
+              id="powergym-mobile-dropdown"
+              className={styles.mobileDropdownSheet}
+              aria-label="Mobile menu"
+              initial={{ opacity: 0, y: -18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -18 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className={styles.mobileNavList}>
+                {[
+                  { label: "Home", href: "/" },
+                  { label: "Services", href: "/#our-services" },
+                  { label: "Trainers", href: "/trainers" },
+                  { label: "Branches", href: "/#branches" },
+                  { label: "Pricing", href: "/#pricing" },
+                  { label: "About", href: "/about-us" },
+                  { label: "Contact", href: "/contact-us" },
+                ].map((item, idx) => (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.24,
+                      delay: 0.03 * idx,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      className={styles.mobileNavLink}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.mobileDropdownCta}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>Join Now</span>
+                <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+              </a>
+            </motion.nav>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* 4 Fixed Viewport Bezel Edges (Desktop/Tablet) */}
       <div className={styles.edgeTop} aria-hidden="true" />

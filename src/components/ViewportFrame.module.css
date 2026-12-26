@@ -544,11 +544,12 @@
   }
 }
 
-.mobileNavbar {
+.mobileNavbar,
+.mobileDropdownRoot {
   display: none;
 }
 
-/* Mobile (<= 767px): Replace cut-out bezel frame with clean sticky top navbar */
+/* Mobile (<= 767px): Replace cut-out bezel frame with Fitlee-exact sticky top navbar + frosted dropdown */
 @media (max-width: 767px) {
   .edgeTop,
   .edgeBottom,
@@ -558,7 +559,8 @@
   .logoNotchWrap,
   .menuNotchWrap,
   .ctaNotchWrap,
-  .frameStrokeSvg {
+  .frameStrokeSvg,
+  .menuOverlayRoot {
     display: none !important;
   }
 
@@ -569,14 +571,14 @@
     right: 0;
     height: 60px;
     padding: 0 20px;
-    background-color: rgba(9, 9, 11, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(9, 9, 11, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    z-index: 130;
+    z-index: 140;
     pointer-events: auto;
   }
 
@@ -596,26 +598,47 @@
     width: auto !important;
   }
 
+  /* Fitlee-exact equal-width 2-line menu icon morphing cleanly into X */
   .mobileMenuBtn {
-    width: 44px;
-    height: 44px;
+    position: relative;
+    width: 40px;
+    height: 40px;
     display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: 8px;
     background: transparent;
     border: none;
     cursor: pointer;
     padding: 0;
   }
 
-  .hamburgerLineTop {
-    width: 20px;
+  .mobileBarTop,
+  .mobileBarBottom {
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease;
   }
 
-  .hamburgerLineBottom {
-    width: 28px;
+  .mobileBarTop {
+    transform: translateY(-4px);
+  }
+
+  .mobileBarBottom {
+    transform: translateY(4px);
+  }
+
+  .mobileMenuBtnOpen .mobileBarTop {
+    transform: translateY(0) rotate(45deg);
+    background-color: var(--color-yellow);
+  }
+
+  .mobileMenuBtnOpen .mobileBarBottom {
+    transform: translateY(0) rotate(-45deg);
+    background-color: var(--color-yellow);
   }
 
   .mobileProgressBar {
@@ -629,11 +652,82 @@
     pointer-events: none;
   }
 
-  .menuOverlayRoot {
+  /* Fitlee-exact frosted glass dropdown sheet */
+  .mobileDropdownRoot {
+    display: block;
+    position: fixed;
     inset: 0;
+    z-index: 135;
+    pointer-events: auto;
   }
 
-  .menuContent {
-    padding: 88px 24px 36px;
+  .mobileDropdownBackdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  .mobileDropdownSheet {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    padding: 20px 24px 28px;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 12, 15, 0.92) 0%,
+      rgba(14, 13, 10, 0.86) 100%
+    );
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 136;
+  }
+
+  .mobileNavList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mobileNavLink {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 2px 0;
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+
+  .mobileNavLink:hover,
+  .mobileNavLink:active {
+    color: var(--color-yellow);
+    transform: translateX(4px);
+  }
+
+  .mobileDropdownCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 50px;
+    border-radius: 6px;
+    background-color: var(--color-yellow);
+    color: #070708;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgba(239, 217, 21, 0.28);
   }
 }
