@@ -320,9 +320,13 @@
 }
 
 @media (max-width: 640px) {
+  .footer {
+    padding-bottom: 92px;
+  }
+
   .ctaCell,
   .navCell {
-    padding: 36px 24px;
+    padding: 36px 26px;
   }
 
   .topGrid {
@@ -340,6 +344,6 @@
 
   .hoursCell,
   .metaCell {
-    padding: 24px;
+    padding: 28px 26px;
   }
 }

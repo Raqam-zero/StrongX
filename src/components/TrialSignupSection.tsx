@@ -162,7 +162,7 @@ export function TrialSignupSection({
                 </label>
 
                 <label className={styles.field}>
-                  <span className={styles.label}>Sevices</span>
+                  <span className={styles.label}>Services</span>
                   <div className={styles.selectWrap}>
                     <select
                       name="services"

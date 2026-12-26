@@ -890,7 +890,22 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 96px 24px 48px;
+    min-height: auto;
+    padding: 76px 24px 56px;
+    gap: 24px;
+  }
+
+  .heroTitle {
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.12;
+  }
+
+  .heroPortraitWrap {
+    width: 100%;
+    max-width: 342px;
+    height: 320px;
+    margin-top: 4px;
+    margin-bottom: 4px;
   }
 
   .heroBottomRow {
@@ -902,10 +917,10 @@
   .compareSection,
   .smallPrintSection,
   .faqSection {
-    padding: 72px 24px;
+    padding: 64px 24px;
   }
 
   .bottomCta {
-    padding: 88px 24px;
+    padding: 72px 24px;
   }
 }

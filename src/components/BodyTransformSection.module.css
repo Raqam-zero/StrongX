@@ -472,31 +472,36 @@
 /* Mobile breakpoint matching Framer (<= 809px) */
 @media (max-width: 809px) {
   .section {
-    padding: 32px 16px;
+    padding: 72px 24px;
   }
 
   .heading {
     font-size: 28px;
     line-height: 1.2;
-    margin-bottom: 32px;
+    margin-bottom: 36px;
   }
 
   .viewportClip {
-    width: calc(100% + 32px);
-    margin: -48px -16px -16px;
-    padding: 48px 16px 16px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .track {
+    gap: 0;
   }
 
   .slideRow {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 40px;
+    gap: 36px;
   }
 
   .statsCol {
     width: 100%;
-    gap: 40px;
+    gap: 32px;
   }
 
   .personHeader {
@@ -505,11 +510,11 @@
   }
 
   .yellowBar {
-    height: 64px;
+    height: 60px;
   }
 
   .personMeta {
-    gap: 32px;
+    gap: 28px;
   }
 
   .metricsHeaderRow,
@@ -525,18 +530,18 @@
 
   .colBefore,
   .metricValColBefore {
-    width: 35%;
+    width: 34%;
     flex: none;
   }
 
   .colAfter,
   .metricValColAfter {
-    width: 20%;
+    width: 24%;
     flex: none;
   }
 
   .metricNum {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .photosCol {
@@ -548,21 +553,21 @@
 
   .photoCard {
     width: 100%;
-    gap: 20px;
+    gap: 16px;
   }
 
   .photoFrame {
     width: 100%;
-    max-width: 358px;
+    max-width: 342px;
   }
 
   .photoCaption {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .badgeWrap {
-    right: 0;
-    top: -24px;
+    right: 8px;
+    top: 8px;
   }
 
   .arrowBtn {

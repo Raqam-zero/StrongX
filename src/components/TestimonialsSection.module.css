@@ -197,17 +197,18 @@
 /* Mobile breakpoint matching Framer (<= 809px) */
 @media (max-width: 809px) {
   .section {
-    gap: 32px;
-    padding: 40px 0;
+    gap: 36px;
+    padding: 72px 0;
   }
 
   .heading {
     font-size: 28px;
     line-height: 1.2;
+    padding: 0 24px;
   }
 
   .card {
-    width: 340px;
+    width: 318px;
     height: auto;
     flex-direction: column;
   }

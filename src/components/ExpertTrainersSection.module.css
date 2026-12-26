@@ -365,8 +365,8 @@
 /* Mobile breakpoint matching Framer (<= 809px) */
 @media (max-width: 809px) {
   .section {
-    gap: 32px;
-    padding: 16px 16px 24px;
+    gap: 36px;
+    padding: 72px 24px;
   }
 
   .headerBlock {
@@ -381,26 +381,26 @@
   .grid {
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 36px;
     width: 100%;
   }
 
   .colLeft {
     width: 100%;
-    gap: 32px;
+    gap: 36px;
     padding-bottom: 0;
   }
 
   .colRight {
     width: 100%;
-    gap: 32px;
+    gap: 36px;
     padding-top: 0;
   }
 
   .card {
     width: 100%;
-    max-width: 358px;
-    gap: 24px;
+    max-width: 100%;
+    gap: 14px;
   }
 
   .photoBox {
@@ -409,42 +409,42 @@
   }
 
   .socialRail {
-    top: 16px;
-    left: 16px;
+    top: 14px;
+    left: 14px;
   }
 
   .labelTrack {
-    width: 50px;
+    width: 40px;
     height: auto;
-    min-height: 360px;
+    min-height: 300px;
     align-self: stretch;
   }
 
   .labelRotated {
-    left: calc(48% - 170px);
-    top: 145px;
-    width: 340px;
-    height: 50px;
-    gap: 12px;
+    left: calc(50% - 140px);
+    top: 120px;
+    width: 280px;
+    height: 40px;
+    gap: 10px;
   }
 
   .accentLine {
-    width: 4px;
-    height: 50px;
+    width: 3px;
+    height: 40px;
   }
 
   .trainerRole {
-    font-size: 16px;
+    font-size: 13px;
   }
 
   .trainerName {
-    font-size: 24px;
+    font-size: 19px;
     line-height: 1.2;
   }
 
   .infoCard {
     left: 10px;
-    right: -12px;
+    right: 0;
     bottom: 10px;
     width: auto;
     max-width: none;
@@ -452,7 +452,7 @@
   }
 
   .infoName {
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 

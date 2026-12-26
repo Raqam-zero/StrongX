@@ -225,12 +225,12 @@
 /* Mobile (<= 809px) */
 @media (max-width: 809px) {
   .section {
-    padding: 40px 0 48px;
-    gap: 28px;
+    padding: 64px 0 72px;
+    gap: 32px;
   }
 
   .headerBlock {
-    padding: 0 16px;
+    padding: 0 24px;
   }
 
   .heading {
